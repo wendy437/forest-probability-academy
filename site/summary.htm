@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的直覺總結｜森林機率學院</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.htm">森林機率學院</a>
+    <nav><a href="game.htm">關卡</a><a href="summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>哪一類問題，我的直覺錯得最離譜？</h1>
+  <p>誤差倍數 = max(猜測 ÷ 正確答案, 正確答案 ÷ 猜測)。1 倍代表完全猜中，數字越大差越多。</p>
+
+  <div class="owl-say">
+    <img src="assets/img/owl_teacher.svg" alt="呼呼老師">
+    <p id="owl-summary">呼呼老師：載入中…</p>
+  </div>
+
+  <h2>前測與後測對照</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th scope="col">關卡</th><th scope="col">前測</th><th scope="col">前測誤差</th><th scope="col">後測（變化題）</th><th scope="col">後測誤差</th></tr>
+      </thead>
+      <tbody id="summary-rows"></tbody>
+    </table>
+  </div>
+
+  <p class="pending" id="storage-note"></p>
+  <p>你的猜測只存在這台裝置的瀏覽器，不會上傳，也不使用 cookie。</p>
+  <p><button class="btn btn-secondary" id="clear-btn" type="button">清除我的紀錄</button></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="game.htm">回關卡選單</a>｜<a href="index.htm">回成果首頁</a></p></div>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/summary.js"></script>
+</body>
+</html>

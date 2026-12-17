@@ -50,3 +50,16 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# ---- 本專題新增 ----
+# Python 虛擬環境與快取
+.venv/
+__pycache__/
+.pytest_cache/
+# 打包輸出（ZIP、G07/ 成果包）不進 git，改附在 GitHub Release
+dist/
+# Claude Code 個人設定（可能含本機路徑）
+.claude/settings.local.json
+# renv 套件庫（renv 自己的 R/renv/.gitignore 也會排除）
+R/renv/library/
+R/renv/staging/

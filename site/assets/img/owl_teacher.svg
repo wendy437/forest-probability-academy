@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-labelledby="owlTitle owlDesc">
+  <title id="owlTitle">呼呼老師</title>
+  <desc id="owlDesc">森林機率學院的貓頭鷹老師：棕色圓身體、米色肚子、大眼睛、戴著學士帽（本組原創繪製）。</desc>
+  <!-- 學士帽 -->
+  <polygon points="100,8 170,30 100,52 30,30" fill="#1f4d3a"/>
+  <rect x="70" y="34" width="60" height="16" fill="#1f4d3a"/>
+  <line x1="160" y1="30" x2="166" y2="62" stroke="#E69F00" stroke-width="4"/>
+  <circle cx="166" cy="66" r="6" fill="#E69F00"/>
+  <!-- 耳羽 -->
+  <polygon points="45,62 60,40 72,70" fill="#6b4a2b"/>
+  <polygon points="155,62 140,40 128,70" fill="#6b4a2b"/>
+  <!-- 身體 -->
+  <ellipse cx="100" cy="135" rx="70" ry="78" fill="#8a5a33"/>
+  <ellipse cx="100" cy="158" rx="44" ry="50" fill="#f1e2c4"/>
+  <!-- 肚子羽毛紋 -->
+  <path d="M80 150 q5 6 10 0 q5 6 10 0 q5 6 10 0 q5 6 10 0" fill="none" stroke="#c9a978" stroke-width="3"/>
+  <path d="M84 170 q5 6 10 0 q5 6 10 0 q5 6 10 0" fill="none" stroke="#c9a978" stroke-width="3"/>
+  <!-- 眼睛 -->
+  <circle cx="72" cy="98" r="26" fill="#ffffff" stroke="#6b4a2b" stroke-width="4"/>
+  <circle cx="128" cy="98" r="26" fill="#ffffff" stroke="#6b4a2b" stroke-width="4"/>
+  <circle cx="76" cy="100" r="11" fill="#1d1d1d"/>
+  <circle cx="124" cy="100" r="11" fill="#1d1d1d"/>
+  <circle cx="80" cy="96" r="4" fill="#ffffff"/>
+  <circle cx="128" cy="96" r="4" fill="#ffffff"/>
+  <!-- 嘴巴 -->
+  <polygon points="92,116 108,116 100,132" fill="#E69F00"/>
+  <!-- 翅膀 -->
+  <ellipse cx="38" cy="150" rx="14" ry="36" fill="#6b4a2b" transform="rotate(12 38 150)"/>
+  <ellipse cx="162" cy="150" rx="14" ry="36" fill="#6b4a2b" transform="rotate(-12 162 150)"/>
+  <!-- 腳 -->
+  <path d="M80 210 l-6 8 M80 210 l0 9 M80 210 l6 8" stroke="#E69F00" stroke-width="4" stroke-linecap="round"/>
+  <path d="M120 210 l-6 8 M120 210 l0 9 M120 210 l6 8" stroke="#E69F00" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,82 @@
+/* 森林機率學院 共用樣式：手機優先、單欄、高對比 */
+:root {
+  --forest: #1f4d3a;      /* 深森林綠：標題、按鈕 */
+  --leaf:   #2e7d5b;
+  --bark:   #6b4a2b;
+  --cream:  #fbf7ee;      /* 背景 */
+  --ink:    #1d1d1d;      /* 內文 */
+  --muted:  #555555;
+  --blue:   #0072B2;      /* 色盲友善：模擬 */
+  --orange: #D55E00;      /* 色盲友善：理論 */
+  --card:   #ffffff;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.7;
+}
+a { color: var(--blue); }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--orange); outline-offset: 2px;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+
+/* 頁首 */
+.site-header { background: var(--forest); color: #fff; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 56px; gap: 1rem; }
+.site-header a { color: #fff; text-decoration: none; font-weight: bold; }
+.site-header nav a { margin-left: 1rem; font-weight: normal; }
+
+/* 首頁主視覺 */
+.hero { text-align: center; padding: 2rem 0 1.5rem; }
+.hero img { width: 140px; height: auto; }
+.hero h1 { margin: 0.5rem 0; color: var(--forest); font-size: 2rem; }
+.hero p { max-width: 40em; margin: 0.5rem auto 1.25rem; }
+
+/* 按鈕：至少 44×44 px */
+.btn {
+  display: inline-block; min-height: 48px; min-width: 44px;
+  padding: 0.6rem 1.4rem; border: none; border-radius: 999px;
+  background: var(--forest); color: #fff; font-size: 1.1rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--leaf); }
+.btn-big { font-size: 1.3rem; padding: 0.8rem 2.2rem; }
+.btn-secondary { background: #fff; color: var(--forest); border: 2px solid var(--forest); }
+
+/* 卡片 */
+.cards { display: grid; grid-template-columns: 1fr; gap: 1rem; padding: 1rem 0 2rem; }
+@media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 1rem 1.2rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+.card h2 { margin: 0 0 0.3rem; font-size: 1.15rem; color: var(--forest); }
+.card p { margin: 0.3rem 0; }
+.card ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+.pending { color: var(--muted); font-size: 0.9rem; }
+
+/* 關卡選單 */
+.level-list { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.level-list li { background: var(--card); border-radius: var(--radius); padding: 1rem 1.2rem; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+.tag { display: inline-block; font-size: 0.8rem; padding: 0 0.6rem; border-radius: 999px; background: #e6efe9; color: var(--forest); }
+.tag-optional { background: #f3ead9; color: var(--bark); }
+
+/* 表格 */
+table { border-collapse: collapse; width: 100%; background: var(--card); }
+th, td { border: 1px solid #ccc; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+th { background: #e6efe9; }
+.table-scroll { overflow-x: auto; }
+
+/* 呼呼老師對話框 */
+.owl-say { display: flex; gap: 0.8rem; align-items: flex-start; background: #fff; border-radius: var(--radius); padding: 0.8rem; border-left: 6px solid var(--forest); }
+.owl-say img { width: 64px; height: auto; flex: none; }
+
+/* 頁尾 */
+.site-footer { border-top: 1px solid #ddd; padding: 1rem 0 2rem; color: var(--muted); font-size: 0.9rem; }
+.site-footer a { color: var(--forest); }

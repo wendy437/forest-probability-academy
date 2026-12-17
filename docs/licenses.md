@@ -1,0 +1,39 @@
+# 引用來源、素材授權與公開範圍
+
+> 更新日期：2026-12-17
+
+## 授權
+
+| 項目 | 授權 |
+|---|---|
+| 程式碼（`R/`、`python/`、`site/assets/js/`、`.claude/skills/`） | MIT（見 repo 根目錄 `LICENSE`） |
+| 文件（`docs/`、`AIReview/`、`site/docs/`） | CC BY-NC 4.0（https://creativecommons.org/licenses/by-nc/4.0/） |
+| 原創圖片（`site/assets/img/` 中的角色 SVG） | CC BY-NC 4.0 |
+| 模擬資料（`R/output/`） | 由本組程式產生，CC BY-NC 4.0 |
+
+## 素材清單
+
+| 素材 | 來源 | 授權 | 備註 |
+|---|---|---|---|
+| 呼呼老師（`owl_teacher.svg`） | 本組原創（Claude Code 依本人描述以 SVG 基本圖形產生） | CC BY-NC 4.0 | 未參考任何既有卡通角色 |
+| 字型 | 使用者電腦的系統字型（微軟正黑體等），網站不附字型檔 | — | |
+| 音樂、音效、影片素材 | 無 | — | |
+| 第三方程式庫 | 網站不使用；R 只用 base R 與 renv；Python 使用 pytest、markdown | 各自授權（MIT／BSD） | 只用於開發與建置，不隨網站散布 |
+
+## 引用文獻
+
+（待本人查核後確認，見 `todo_for_me.md`）
+
+- Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. *Science, 185*(4157), 1124–1131.
+- Gigerenzer, G., & Hoffrage, U. (1995). How to improve Bayesian reasoning without instruction: Frequency formats. *Psychological Review, 102*(4), 684–704.
+- 國立政治大學統計學系（2026）。115 學年度第 1 學期 程式設計與統計軟體 分組期末報告指引 v1.1。
+
+## 公開範圍
+
+- 公開：網站、程式、文件、模擬資料、去識別化的 AI 對話紀錄。
+- 不公開：個人反思、作品公開同意書、試用者身分（不蒐集）。
+
+## 已知問題
+
+- 開發中：關卡頁、方法與結果頁、部分文件頁尚未完成。
+- 網站上的即時模擬使用瀏覽器的 `Math.random()`，無法設定種子，每次結果略有不同；正式結果以 R 固定種子的輸出為準。

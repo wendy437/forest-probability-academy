@@ -134,3 +134,76 @@
   - 提案與里程碑改為中性描述「本專題於 2026-12-17 開始，12/17–12/20 壓縮開發」，同步修改 PLAN 第 8.2 節、第 11.3 節 7c 與 requirements_checklist 第 15 章（15-1～15-5 狀態改為「專題於 12/17 開始」）。
   - 工具清單補上 Claude 對話：Claude Fable 5.2；Claude 訂閱方案（付費），未使用外部 API。
   - 授權方式：程式 MIT；文件與原創圖片 CC BY-NC 4.0（寫入 PLAN 第 8.4 節與第 11.3 節）。
+
+### 第 1 筆補充欄位（依附錄 B 補齊，2026-12-17 階段 1 補寫）
+
+#### 工具與任務
+- 工具／模型：Claude Code（Claude Opus 5.5）；之二另有 Claude 對話（Claude Fable 5.2）
+- 操作者：許伃萱
+- 任務：專題規劃（PLAN v0.1 → v1.0）、課程指引對照
+- 費用或 API 依賴：Claude 訂閱方案（付費）；未使用外部 API
+
+#### 輸入與回應
+- 提示原文：見 `docs/transcripts/stage0_planning.md`（Claude Code 部分，全文未改寫）；Claude 對話的審查原文由本人另行整理。
+- 提供的資料類型：專題構想與規格（文字）、課程指引 PDF（公開文件，由 AI 下載閱讀）；未提供任何個資。
+- 主要回應：PLAN 各版本、`requirements_checklist.md`、決定事項與落差清單（G-01～G-21）。
+- 對話或檔案連結：`docs/transcripts/stage0_planning.md`、`docs/PLAN.md`、`docs/requirements_checklist.md`
+
+#### 人類判斷
+- 原先想法：題目、四關、技術限制與資料夾規定由本人先寫好（見逐字紀錄第一則訊息），再請 AI 規劃。
+- 接受、修改或拒絕：見上方第 1 筆之一～之三各欄。
+
+#### 驗證與修正
+- 獨立證據：理論值由 Claude 對話獨立核對；AI 以 Python 精確分數核算（同一份紀錄中可見）；指引要求以 PDF 原文逐條對照。
+- 修正紀錄：`docs/debug_log.md` D01（`.gitignore` 排除 docs/）、D02（替換腳本編碼錯誤）。
+- 其他如實揭露：AI 在一次更新 PLAN 時誤呼叫了一個與任務無關的文件工具的說明功能（唯讀，未建立、修改或傳送任何內容），已在對話中說明。
+- commit：`0d73401`（plan: 專題規劃 v1.0；v0.1～v0.3 未分別 commit）
+
+#### 公開處理
+- 已刪除的個資或敏感欄位類型：email、本機使用者名稱與路徑、系統自動附加內容；不輸出 AI 隱藏思考內容。
+- 公開摘要與私密紀錄位置：公開版為 `docs/transcripts/stage0_planning.md`；原始對話檔留在本機 Claude Code 資料夾，不放入 repo。
+
+---
+
+## 第 2 筆｜階段 1：環境與共用骨架
+
+### 工具與任務
+- 日期：2026-12-17
+- 工具／模型：Claude Code（VS Code 擴充套件）；Claude Opus 5.5（`claude-opus-5-5`）
+- 操作者：許伃萱
+- 任務：依 PLAN 第 10 節完成階段 1；commit 與 push 授權
+- 費用或 API 依賴：Claude 訂閱方案（付費）；未使用外部 API。安裝套件時從 PyPI 與 CRAN 下載（經本人同意）。
+
+### 輸入與回應
+- 提示原文：見 `docs/transcripts/`（階段 1 結束後匯出）。重點：
+  - 授權 Claude Code 代為 commit 與 push：先 commit「plan: 專題規劃 v1.0」並 push；之後每個階段結束時先給變更摘要與建議的 commit 訊息，本人回覆「可以」後才 commit 並 push，沒有本人同意不得自行 commit；此授權記在 ai_log 與 meeting_notes。
+  - 階段 1 一次做完再停；安裝套件、刪除檔案、建立 GitHub Issues、push 以外的任何網路傳送須先問本人。
+  - 完成後跑所有測試並附實際輸出、更新 ai_log 與 todo_for_me、列出本人要做的事與建議的 commit 訊息。
+- 提供的資料類型：無新資料。
+- 主要回應（AI 實際做的事）：
+  - commit `0d73401`；push 失敗（本機 GitHub 驗證失敗，訊息：Invalid username or token），未嘗試其他驗證方式，列入本人待辦。
+  - 經本人同意：建立 `.venv` 並安裝 pytest 8.3.4、markdown 3.7；安裝 renv 1.3.1 並在 `R/` 執行 `renv::init()`。
+  - 新增：`.gitignore` 補項、`.env.example`、`LICENSE`（MIT）、`CHANGELOG.md`、`pytest.ini`、`python/requirements.txt`。
+  - R：`forest_probability.Rproj`、`utils.R`（mc_summary、make_result_row、check_results、plot_convergence、coverage_check、plot_coverage）、`renv.lock`、`.Rprofile`、`renv/`。
+  - 網站：`site/index.htm`（作品介紹＋開始遊戲＋8 張卡片＋頁尾評分表連結）、`game.htm`、`summary.htm`、`media/G07_Video_Link.htm`、`assets/css/style.css`、`assets/js/common.js`、`progress.js`、`summary.js`、`assets/img/owl_teacher.svg`。
+  - 測試：`test_site_files.py`、`test_no_secrets.py`、`pending_links.txt`。
+  - skill：`.claude/skills/sim-validation/SKILL.md`（指引要求的所有欄位）。
+  - 文件：`proposal.md`、`meeting_notes.md`（12/17 起 5 則）、`roles.md`、`consent_notice.md`、`rubric.md`、`licenses.md`、`data_notes.md`、`test_report.md`、`debug_log.md`、`prompt_quality.md`（草稿）、`skill_usage.md`、`vibe_coding.md`、`agent_workflow.md`、`user_testing.md`、`rerun_log.md`、`final_check.md`；`AIReview/review_claude_chat.md`、`AIReview/summary.md`；README 骨架。
+  - `python/export_transcript.py` 並匯出 `docs/transcripts/stage0_planning.md`。
+- 對話或檔案連結：`docs/transcripts/`、本階段 commit（待本人同意）
+
+### 人類判斷
+- 原先想法：本人要求階段 1 一次做完，並訂出必須先詢問的操作類型。
+- 接受的內容與理由：同意安裝 pytest、markdown、renv；接受階段 1 的全部產出。
+- 修改或拒絕的內容與理由：角色圖之後改用我自己以 ChatGPT 生成的 PNG，取代 SVG 版本（圖檔稍後提供）。
+- 我自己的驗證方式：自己開啟 site/index.htm 確認首頁有作品介紹、開始遊戲按鈕與 8 張卡片；自己對照兩篇引用文獻的期刊、卷期與頁碼；自己閱讀 meeting_notes、debug_log、prompt_quality，確認內容符合今天實際發生的事。
+- 其他決定：Claude 對話規劃審查只保留摘要，不放原文；push 改由我用 GitHub Desktop 執行，Claude Code 只 commit。
+
+### 驗證與修正
+- 使用的獨立證據：pytest 實際執行輸出、R 自我測試輸出（`docs/test_report.md` T01–T03）；匯出的對話紀錄以 `grep` 檢查不含使用者名稱、email 與 AI 思考內容。
+- 預期與實際結果：pytest 14 項全部通過；R 自我測試三種錯誤輸入都被攔下。
+- 修改前後與 commit：本人回覆「可以」後 commit（`chore: 階段 1 環境與共用骨架`）
+
+### 公開處理
+- 已刪除的個資或敏感欄位類型：對話紀錄同第 1 筆；測試報告中的本機路徑以 ~ 代替。
+- 公開摘要與私密紀錄位置：同第 1 筆。

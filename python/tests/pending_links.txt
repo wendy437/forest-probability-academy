@@ -1,0 +1,24 @@
+# 開發期間允許「尚未產生」的連結目標（相對於 site/）。
+# 交件模式（環境變數 FPA_RELEASE=1）不允許任何缺檔。
+# 完成一個檔案就把它從清單刪掉。
+level1_monty.htm
+level2_birthday.htm
+level3_coupon.htm
+level4_bayes.htm
+about.htm
+report/G07_Report.pdf
+report/G07_Report.docx
+slides/G07_Slides.pdf
+slides/G07_Slides.pptx
+media/G07_Subtitles.srt
+media/G07_Transcript.pdf
+repro/reproduce.htm
+docs/proposal.htm
+docs/roles.htm
+docs/test_report.htm
+docs/data_notes.htm
+docs/meeting_notes.htm
+docs/changelog.htm
+docs/ai.htm
+docs/licenses.htm
+docs/rubric.htm
