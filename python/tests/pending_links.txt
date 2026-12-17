@@ -1,7 +1,6 @@
 # 開發期間允許「尚未產生」的連結目標（相對於 site/）。
 # 交件模式（環境變數 FPA_RELEASE=1）不允許任何缺檔。
 # 完成一個檔案就把它從清單刪掉。
-level1_monty.htm
 level2_birthday.htm
 level3_coupon.htm
 level4_bayes.htm

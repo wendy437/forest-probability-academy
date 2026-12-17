@@ -63,3 +63,5 @@ dist/
 # renv 套件庫（renv 自己的 R/renv/.gitignore 也會排除）
 R/renv/library/
 R/renv/staging/
+# VS Code 個人編輯器設定
+.vscode/

@@ -2,7 +2,7 @@
 
 > 第 07 組　許伃萱
 > 每個階段結束時由 Claude Code 更新；完成的項目打勾並保留，方便回顧。
-> 最後更新：2026-12-17（階段 1 環境與共用骨架結束）
+> 最後更新：2026-12-17（階段 2 第 1 關切片 ①～④ 完成）
 
 ---
 
@@ -14,27 +14,30 @@
 - [x] 補上 Claude 對話資訊：Claude Fable 5.2，訂閱方案（付費），未使用外部 API
 - [x] 決定授權方式：程式 MIT；文件與原創圖片 CC BY-NC 4.0
 
-## 現在（階段 1 結束，開始階段 2 之前）
+## 階段 1（已完成）
 
-- [ ] **重新登入 GitHub，讓 push 可以成功**：push 失敗訊息是「Invalid username or token」，代表電腦裡存的 GitHub 登入資料已失效。做法（擇一）：
-  - 在 VS Code 左側「原始檔控制」按「同步變更」或「推送」，依畫面指示用瀏覽器登入 GitHub；或
-  - 在終端機執行 `git push origin main`，跳出 Git Credential Manager 視窗時登入。
-  - 登入後告訴我，我再 push（目前 `0d73401` 尚未上傳到 GitHub）。**不要把 token 或密碼貼給我。**
-- [ ] 用瀏覽器打開 `site/index.htm`、`game.htm`、`summary.htm` 看一下（電腦和手機各一次），覺得版面或文字要改的地方告訴我
-- [ ] 檢查呼呼老師（`site/assets/img/owl_teacher.svg`）的造型是否接受
-- [ ] 閱讀本階段變更（git diff），在 `docs/ai_log.md` 第 2 筆填「接受的內容與理由」「修改或拒絕的內容與理由」
-- [ ] 確認 `docs/meeting_notes.md` 12/17 的五則紀錄符合事實
-- [ ] 確認 `docs/debug_log.md` 的 D01、D02 是否同意列為正式除錯紀錄
-- [ ] 確認 `docs/prompt_quality.md` 評量 1 的草稿分數（可以自己改分數）
-- [ ] 查核 `docs/proposal.md` 與 `docs/licenses.md` 中兩篇引用文獻（作者、年份、期刊、頁碼）是否正確，或告訴我刪掉
-- [ ] 把 Claude 對話（claude.ai）規劃審查的對話整理成文字（刪掉個資），交給我放進 `AIReview/review_claude_chat.md`；或告訴我只保留目前的摘要
-- [ ] 回覆「可以」讓我 commit 並 push 階段 1
+- [x] 回覆「可以」讓 Claude Code commit 階段 1（`aa666ea`）
+- [x] 填寫 ai_log 第 2 筆人類判斷；決定 Claude 對話審查只保留摘要
+- [x] 決定 push 改用 GitHub Desktop 自己做
 
-## 階段 2：第 1 關切片
+## 現在（階段 2 步驟 ①～④ 完成，vibe coding 之前）
 
-- [ ] 用手機試玩第 1 關原型，**用自己的話**描述想改的地方（這段原文會記進 `docs/vibe_coding.md`）
-- [ ] 截圖：修改前、修改後各一張（存到 `docs/img/`）
-- [ ] 檢查 skill 案例 1 的驗證報告，在 ai_log 寫下採納或拒絕的理由
+- [ ] **用 GitHub Desktop push**：目前 `0d73401`、`aa666ea` 都還沒上傳（階段 2 commit 後也一起 push）
+- [ ] **用手機和電腦試玩第 1 關**（`site/level1_monty.htm`，從首頁 → 開始遊戲 → 第 1 關進入）。手機版面請特別注意：表 1-2 在窄螢幕上欄位會擠在一起；我無法用 375 px 實際測試（測試報告 T09）。
+  - 用**自己的話**記下想改的地方，告訴我（這段原文會記進 `docs/vibe_coding.md`）
+  - 改之前先截圖，存到 `docs/img/`（例如 `level1_before.png`）
+  - 試玩完想重來：到總結頁按「清除我的紀錄」
+- [ ] **提供角色 PNG**：呼呼老師、松鼠栗栗（之後還有蜜蜜、橘探長）。檔名請用英文小寫加底線，例如 `owl_teacher.png`、`squirrel_lili.png`；並告訴我 ChatGPT 的模型名稱與大概的提示內容（要寫進 licenses 與 ai_log）
+- [ ] **檢查 skill 案例 1 報告**（`docs/skill_usage.md` 最下方），填「結論（本人判斷）」與「後續處理」
+- [ ] 在 `docs/ai_log.md` 第 3 筆填「人類判斷」四欄
+- [ ] 看 `docs/debug_log.md` D03、D04 是否同意列為正式紀錄
+- [ ] 看兩張 R 圖（`R/figures/`）：圖 1-1 中藍線在 50–600 次之間跑到灰帶外面，這是單一條累積路徑的正常現象（前後相關），我在網頁說明中沒有特別解釋，要不要加，試玩時一起決定
+- [ ] `.vscode/settings.json` 是 VS Code 自己產生的，我沒有放進 commit；要不要加進 `.gitignore`，告訴我
+- [ ] 回覆「可以」讓我 commit 階段 2 ①～④
+
+## 階段 2 之後（vibe coding 與檢查點）
+
+- [ ] 截圖：vibe coding 修改後一張（存到 `docs/img/`）
 - [ ] 確認第 1 關流程可行，才開始第 2 關（檢查點）
 
 ## 每個階段都要做
@@ -42,7 +45,7 @@
 - [ ] 閱讀 AI 改了哪些檔案（看 git diff），能用自己的話說明
 - [ ] 在 `docs/ai_log.md` 填「人類判斷」欄
 - [ ] 確認 `docs/meeting_notes.md` 當天的決策紀錄符合事實
-- [ ] 看完變更摘要後回覆「可以」，Claude Code 才會 commit 並 push
+- [ ] 看完變更摘要後回覆「可以」，Claude Code 才會 commit（push 由本人用 GitHub Desktop 執行）
 
 ## 12/19 檢查點
 

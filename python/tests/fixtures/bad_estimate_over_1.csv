@@ -1,0 +1,2 @@
+"level","scenario","n","k","d","n_sim","estimate","se","ci_low","ci_high","theory","seed"
+1,"switch",3,1,NA,10000,1.2,0.004,1.19,1.21,0.666666666666667,115007

@@ -207,3 +207,42 @@
 ### 公開處理
 - 已刪除的個資或敏感欄位類型：對話紀錄同第 1 筆；測試報告中的本機路徑以 ~ 代替。
 - 公開摘要與私密紀錄位置：同第 1 筆。
+
+---
+
+## 第 3 筆｜階段 2：第 1 關切片（步驟 ①～④）
+
+### 工具與任務
+- 日期：2026-12-17
+- 工具／模型：Claude Code（VS Code 擴充套件）；Claude Opus 5.5（`claude-opus-5-5`）
+- 操作者：許伃萱
+- 任務：第 1 關的 Python 精確值與測試、R 模擬與涵蓋率、交叉驗證與 skill 案例 1、關卡頁與 summary 接上；做到 ④ 就停，vibe coding 等本人試玩
+- 費用或 API 依賴：Claude 訂閱方案（付費）；未使用外部 API；本階段沒有安裝任何套件，也沒有網路傳送
+
+### 輸入與回應
+- 提示原文：「commit 後請開始階段 2「第 1 關切片」的步驟 ① 到 ④（Python 與測試、R 模擬與涵蓋率、交叉驗證與 skill 案例 1、關卡頁與 summary 接上）。做到 ④ 完成就停，先不要做 vibe coding，那一步要等我試玩。完成後一樣附上測試實際輸出、需要我親自做的事、建議的 commit 訊息。」
+- 提供的資料類型：無新資料（全部是模擬資料）
+- 主要回應（AI 實際做的事）：
+  - ① `python/forest_prob/monty.py`：Fraction 精確公式、窮舉所有情況、Python 模擬；`python/tests/test_monty.py` 61 項。
+  - ② `R/level1_monty.R`（for 迴圈＋`sample`，處理 `sample(x, 1)` 在 x 只有一個值時的陷阱）、`R/run_all.R`（含 sessionInfo）；輸出 `R/output/level1_monty.csv`、`level1_coverage.csv`、`session_info.txt`，圖 1-1 收斂圖、圖 1-2 涵蓋率圖。
+  - ③ `python/forest_prob/validate.py`、`python/cross_validate.py`、`python/tests/fixtures/`（1 個正常、7 個故意做壞的 csv）、`test_cross_validation.py` 21 項；以 Skill 工具呼叫 `sim-validation` 執行案例 1，報告貼在 `skill_usage.md`。
+  - ④ `python/build_site.py`（先驗證、失敗就停；複製 R 圖；產生 `results_data.js`）、`site/level1_monty.htm`、`assets/js/level1_monty.js`、`assets/img/squirrel_lili.svg`（暫用）、CSS；`test_build_site.py` 4 項、`test_site_js.py`＋`python/tests/js/`（用電腦上已有的 node 執行頁面 JS 的煙霧測試）。
+  - 自己發現並修正 2 個錯誤（`debug_log.md` D03、D04）。
+  - 更新 `test_report.md`（T04–T09）、`data_notes.md`（SHA-256、比對表）、`agent_workflow.md`、`licenses.md`、`meeting_notes.md` ⑥ 追蹤欄、`todo_for_me.md`、`pending_links.txt`。
+  - docs 轉 HTML 依 PLAN 排在階段 5，本階段沒有做。
+- 對話或檔案連結：`docs/transcripts/`（之後匯出）、本階段 commit（待本人同意）
+
+### 人類判斷
+- 原先想法：（待本人填寫）
+- 接受的內容與理由：（待本人填寫）
+- 修改或拒絕的內容與理由：（待本人填寫）
+- 我自己的驗證方式：（待本人填寫）
+
+### 驗證與修正
+- 使用的獨立證據：Python 窮舉（與 R 不同的方法）對 R 估計值做交叉驗證；pytest 102 項實際輸出；R `stopifnot` 與涵蓋率 0.940；無頭 Edge 截圖檢查版面。
+- 預期與實際結果：8/8 列在 4·SE 內（差距 0.48–1.44 SE）；涵蓋率在 93.5%–96.5% 內；pytest 102 passed。手機 375 px 版面尚未實測（T09）。
+- 修改前後與 commit：D03、D04 修正前後記在 `debug_log.md`；commit 待本人回覆「可以」
+
+### 公開處理
+- 已刪除的個資或敏感欄位類型：測試輸出中的本機使用者路徑以 ~ 代替；`session_info.txt` 檢查過不含使用者名稱或路徑。
+- 公開摘要與私密紀錄位置：同第 1 筆。

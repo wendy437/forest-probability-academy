@@ -16,6 +16,8 @@
 | 素材 | 來源 | 授權 | 備註 |
 |---|---|---|---|
 | 呼呼老師（`owl_teacher.svg`） | 本組原創（Claude Code 依本人描述以 SVG 基本圖形產生） | CC BY-NC 4.0 | 未參考任何既有卡通角色 |
+| 松鼠栗栗（`squirrel_lili.svg`，暫用） | 本組原創（Claude Code 以 SVG 基本圖形產生） | CC BY-NC 4.0 | 之後換成本人以 ChatGPT 生成的 PNG，屆時更新本列 |
+| R 模擬圖（`r_level1_convergence.png`、`r_level1_coverage.png`） | 本組 R 程式產生（由 `R/figures/` 複製） | CC BY-NC 4.0 | |
 | 字型 | 使用者電腦的系統字型（微軟正黑體等），網站不附字型檔 | — | |
 | 音樂、音效、影片素材 | 無 | — | |
 | 第三方程式庫 | 網站不使用；R 只用 base R 與 renv；Python 使用 pytest、markdown | 各自授權（MIT／BSD） | 只用於開發與建置，不隨網站散布 |
