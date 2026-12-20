@@ -140,3 +140,22 @@ video { display: block; width: 100%; height: auto; background: #000; border-radi
 .sticker-board img.sticker-missing { filter: grayscale(1); opacity: .3; }
 .sticker-board img.sticker-got { filter: none; opacity: 1; outline: 3px solid #e0a526; }
 @media (max-width: 520px) { .sticker-board { grid-template-columns: repeat(3, 1fr); } }
+
+/* 總結頁：三關誤差倍數橫條圖 */
+.bar-chart { background: var(--card); border-radius: var(--radius); padding: 0.8rem 1rem; margin: 0.8rem 0; }
+.bar-group { margin: 0.4rem 0 1rem; }
+.bar-title { font-weight: bold; margin: 0 0 0.3rem; }
+.bar-area { position: relative; }
+.bar-line { display: grid; grid-template-columns: 3em 1fr 7.5em; align-items: center; gap: 0.5rem; margin: 0.25rem 0; }
+.bar-kind { color: var(--muted); font-size: 0.9rem; }
+.bar-track { position: relative; height: 1.2rem; background: #eef0ec; border-radius: 4px; }
+.bar { display: block; height: 100%; border-radius: 4px; }
+.bar-pre { background: var(--forest); }
+.bar-post { background: var(--blue); }
+.bar-none { grid-column: 2 / 4; color: var(--muted); font-size: 0.9rem; }
+.bar-value { font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+/* 橘色對照線：疊在橫條區（第 2 欄）上方 */
+/* left 由 JS 算：第 1 欄 3em＋間距 0.5rem，再加橫條區寬度（100% − 10.5em − 1rem）乘上比例 */
+.bar-common { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--orange); z-index: 1;
+  transform: translateX(-1.5px); pointer-events: none; }
+.bar-note { font-size: 0.85rem; color: var(--muted); margin: 0.2rem 0 0; }

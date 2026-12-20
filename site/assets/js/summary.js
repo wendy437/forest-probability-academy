@@ -3,10 +3,47 @@
 
 (function () {
   var LEVELS = [
-    { id: "level1", name: "第 1 關 三個樹洞", unit: "%" },
-    { id: "level2", name: "第 2 關 森林生日派對", unit: "隻" },
-    { id: "level3", name: "第 3 關 小熊集蜂蜜貼紙", unit: "罐" }
+    // common：常見直覺答案；truth：該題正確答案（用來畫橘色對照線）
+    { id: "level1", name: "第 1 關 三個樹洞", unit: "%", common: 50, truth: 200 / 3 },
+    { id: "level2", name: "第 2 關 森林生日派對", unit: "隻", common: 183, truth: 23 },
+    { id: "level3", name: "第 3 關 小熊集蜂蜜貼紙", unit: "罐", common: 6, truth: 14.7 }
   ];
+  var AXIS_MAX = 16;   // 橫軸上限 16 倍；超過的畫到最右邊並標示
+
+  /* 誤差倍數 → 橫條長度（%）；對數刻度，1 倍為 0 */
+  function barWidth(ratio) {
+    var w = Math.log(Math.min(ratio, AXIS_MAX)) / Math.log(AXIS_MAX) * 100;
+    return Math.max(w, 1.5);   // 完全猜中也留一點點長度，看得到
+  }
+
+  function barHtml(kind, label, rec) {
+    if (!rec) {
+      return "<div class=\"bar-line\"><span class=\"bar-kind\">" + label + "</span><span class=\"bar-none\">尚未挑戰</span></div>";
+    }
+    var r = FPA.errorRatio(rec.guess, rec.truth);
+    if (isNaN(r)) { return ""; }
+    return "<div class=\"bar-line\"><span class=\"bar-kind\">" + label + "</span>" +
+      "<span class=\"bar-track\"><span class=\"bar bar-" + kind + "\" style=\"width:" + barWidth(r).toFixed(1) + "%\"></span></span>" +
+      "<span class=\"bar-value\">" + r.toFixed(2) + " 倍" + (r > AXIS_MAX ? "（超出圖）" : "") + "</span></div>";
+  }
+
+  function renderChart(data) {
+    var items = LEVELS.map(function (lv) {
+      var d = data[lv.id] || {};
+      var pre = d.pre ? FPA.errorRatio(d.pre.guess, d.pre.truth) : -1;
+      return { lv: lv, d: d, pre: isNaN(pre) ? -1 : pre };
+    });
+    items.sort(function (a, b) { return b.pre - a.pre; });   // 前測誤差由大到小
+    document.getElementById("summary-chart").innerHTML = items.map(function (it) {
+      var common = FPA.errorRatio(it.lv.common, it.lv.truth);
+      return "<div class=\"bar-group\"><p class=\"bar-title\">" + it.lv.name + "</p>" +
+        "<div class=\"bar-area\"><span class=\"bar-common\" style=\"left:calc(3em + 0.5rem + (100% - 10.5em - 1rem) * " +
+        (barWidth(common) / 100).toFixed(3) + ")\" " +
+        "title=\"常見直覺答案 " + it.lv.common + " " + it.lv.unit + "：" + common.toFixed(2) + " 倍\"></span>" +
+        barHtml("pre", "前測", it.d.pre) + barHtml("post", "後測", it.d.post) + "</div>" +
+        "<p class=\"bar-note\">橘線：常見直覺答案 " + it.lv.common + " " + it.lv.unit + "，差 " + common.toFixed(2) + " 倍</p></div>";
+    }).join("");
+  }
 
   function cell(rec) {
     if (!rec) { return "<td>尚未挑戰</td><td>—</td>"; }
@@ -27,6 +64,7 @@
       }
     });
     document.getElementById("summary-rows").innerHTML = rows;
+    renderChart(data);
     document.getElementById("owl-summary").textContent = worst
       ? "呼呼老師：目前你的直覺在「" + worst.name + "」差最多，前測差了 " + worst.ratio.toFixed(2) + " 倍。"
       : "呼呼老師：你還沒有挑戰任何關卡，先去玩一關吧！";
