@@ -15,8 +15,8 @@
 
 | 素材 | 來源 | 授權 | 備註 |
 |---|---|---|---|
-| 角色與道具暫代圖（`site/assets/img/` 30 張 PNG：owl_teacher、owl_explain、owl_happy、squirrel、squirrel_happy、squirrel_sad、bear、bear_happy、bear_surprised、fox、fox_happy、fox_surprised、hole_closed、hole_open、acorn、cake、honey_jar、alarm、blackboard、guest_rabbit、guest_hedgehog、guest_frog、sticker_1～6、bg_forest、title_banner） | 本組自製：Claude Code 以 R base graphics 畫的幾何圖形（`R/tools/placeholder_images.R`），圖上標示「暫代圖」 | CC BY-NC 4.0 | 之後由本人以 ChatGPT 生成的同名 PNG 覆蓋；屆時更新本列的工具、模型與授權 |
-| 舊暫代圖 `owl_teacher.svg`、`squirrel_lili.svg` | 本組自製（Claude Code 以 SVG 基本圖形產生） | CC BY-NC 4.0 | 網頁已不再引用；刪除須經本人同意（列在 todo_for_me） |
+| 角色與道具圖（`site/assets/img/` 30 張 PNG：owl_teacher、owl_explain、owl_happy、squirrel、squirrel_happy、squirrel_sad、bear、bear_happy、bear_surprised、fox、fox_happy、fox_surprised、hole_closed、hole_open、acorn、cake、honey_jar、alarm、blackboard、guest_rabbit、guest_hedgehog、guest_frog、sticker_1～6、bg_forest、title_banner） | 本人以 ChatGPT（Plus 方案；介面顯示的模型為「6.2 Sol」）生成，生成日期 2026-12-17 與 2026-12-20；之後在 Claude 對話（claude.ai）中統一去除白底並依約定檔名重新命名；2026-12-20 由本人放入，覆蓋原本的暫代圖 | CC BY-NC 4.0 | 角色為本專題原創設定（呼呼老師、栗栗、蜜蜜、橘探長、三位客人），未挪用既有作品角色；生成提示原文待本人補記於 ai_log 第 7 筆；生成內容的使用依 OpenAI 使用條款，本組不主張超出條款的權利 |
+| 已移除的暫代圖 | 2026-12-17～20 開發期間使用 Claude Code 產生的暫代圖：`owl_teacher.svg`、`squirrel_lili.svg`（SVG 基本圖形）與 30 張 R 幾何圖形 PNG（`R/tools/placeholder_images.R`） | — | 2026-12-20 正式圖放入後不再使用：兩個 SVG 經本人同意刪除；PNG 已被同名正式圖覆蓋（舊版留在 git 歷史）；`placeholder_images.R` 改為預設不覆蓋已存在的檔案 |
 | R 模擬圖（`site/assets/img/r_level1_*`、`r_level2_*`、`r_level3_*`、`r_level4_*` 共 11 張） | 本組 R 程式產生（由 `R/figures/` 複製） | CC BY-NC 4.0 | |
 | 流程圖（`docs/img/pipeline.svg`、`docs/img/ai_workflow.svg`） | 本組自製：Claude Code 以 SVG 基本圖形撰寫，內嵌於 about.htm 與 AI 協作總覽頁 | CC BY-NC 4.0 | |
 | 字型 | 使用者電腦的系統字型（微軟正黑體等），網站不附字型檔 | — | |
@@ -38,7 +38,7 @@
 
 ## 已知問題
 
-- 角色與道具圖目前是暫代圖，本人提供正式 PNG 後同名替換。
+- 角色與道具圖每張 1254×1254（`bg_forest` 1672×941、`title_banner` 1536×1024），30 張合計約 24.8 MB，網頁上只顯示 64–200 px，手機網路載入較慢；成果包因此由約 0.78 MB 增為約 23 MB。是否縮小尺寸由本人決定（見 `todo_for_me.md`）。
 - 書面報告、簡報、影片、字幕與文字稿尚未放入（交件前由本人製作）。
 - 文件頁由 Markdown 自動轉出；允許清單以外的外部網址（如課程指引 PDF、創用 CC 授權頁）在網頁上顯示為純文字網址，不做成連結（網站只連 GitHub 與雲端硬碟）。
 - 網站上的即時模擬使用瀏覽器的 `Math.random()`，無法設定種子，每次結果略有不同；正式結果以 R 固定種子的輸出為準。

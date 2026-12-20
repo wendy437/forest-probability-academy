@@ -326,3 +326,16 @@ def test_pages_use_png_characters_not_old_svg():
     """網頁引用的角色圖改為 PNG 檔名；舊的 SVG 暫代圖不再被引用。"""
     used = [v for page in SITE_ROOT.rglob("*.htm") for (_, _, v) in parse(page).refs]
     assert not [v for v in used if v.endswith(".svg")], "仍有網頁引用 SVG 角色圖"
+
+
+def test_old_svg_placeholders_deleted():
+    """舊的 SVG 暫代圖已經本人同意刪除（2026-12-20），不應再出現。"""
+    for name in ("owl_teacher.svg", "squirrel_lili.svg"):
+        assert not (SITE_ROOT / "assets" / "img" / name).exists(), name
+
+
+def test_every_character_image_is_used():
+    """30 張角色／道具圖每一張都至少被一個網頁、JS 或 CSS 引用。"""
+    text = "".join(p.read_text(encoding="utf-8") for pat in ("*.htm", "assets/js/*.js", "assets/css/*.css")
+                   for p in SITE_ROOT.glob(pat) if p.name != "results_data.js")
+    assert [n for n in CHARACTER_IMAGES if f"{n}.png" not in text] == []

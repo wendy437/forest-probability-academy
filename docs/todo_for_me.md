@@ -36,12 +36,11 @@
 
 ## D. 角色與道具圖
 
-- [ ] **提供 30 張 PNG**，放進 `site/assets/img/`，用下列檔名直接覆蓋暫代圖即可生效（不用改程式）：
-  owl_teacher, owl_explain, owl_happy, squirrel, squirrel_happy, squirrel_sad, bear, bear_happy, bear_surprised, fox, fox_happy, fox_surprised, hole_closed, hole_open, acorn, cake, honey_jar, alarm, blackboard, guest_rabbit, guest_hedgehog, guest_frog, sticker_1～sticker_6, bg_forest, title_banner（都是 `.png`）
-  - 放好後告訴我 ChatGPT 的模型名稱與大概的提示內容（要寫進 `licenses.md` 與 ai_log）
-  - 第 4 關用到 `fox`、`fox_happy`、`fox_surprised`、`alarm`（12/20 加回第 4 關後才實際出現在網頁上）
-  - 建議尺寸：角色 512×512 左右、透明背景；`bg_forest` 寬 1600 以上；`title_banner` 橫幅
-- [ ] **同意刪除舊的暫代 SVG** `site/assets/img/owl_teacher.svg`、`squirrel_lili.svg`？（網頁已不引用，但目前仍會被打包進成果包；刪除檔案要你同意）
+- [x] 提供 30 張 PNG（2026-12-20 放入；來源已記入 `licenses.md` 與 ai_log 第 7 筆）
+- [x] 同意刪除舊的暫代 SVG（2026-12-20 已刪除）
+- [ ] ai_log **第 7 筆**補記 ChatGPT 生成時的提示內容與 Claude 去白底的指示，並填「人類判斷」四欄；第 8 筆的「人類判斷」四欄
+- [ ] **決定要不要縮小圖檔**：30 張合計約 24.8 MB（角色每張 1254×1254、約 0.8–1 MB），網頁上只顯示 64–200 px，手機網路開頁會慢，成果包也從 0.78 MB 變成 23 MB。縮成 512×512 大約可減到十分之一；縮圖會改寫你的檔案，要你同意才做
+- [ ] 試玩時看看新圖：首頁橫幅上方留白偏多（`title_banner` 本身上下有透明邊）；⑤ 解釋標題旁新加的小黑板（`blackboard` 原本沒被任何網頁用到）合不合適
 
 ## E. 自己製作的交件檔案
 
@@ -53,7 +52,7 @@
   - 建議 H.264 編碼；放好後執行 `pytest` 會檢查它是不是有效的 MP4
   - 若也上傳雲端硬碟，打包時加 `--video-cloud-url <觀看連結>`，會寫進 manifest 備註
 - [ ] 校對過的中文字幕 `site/media/G05_Subtitles.srt` 與文字稿 `site/media/G05_Transcript.pdf`（放好後執行 `python/build_site.py`，會自動轉出 `G05_Subtitles.vtt`）
-- [ ] **問老師或看課程網頁：課程伺服器上傳的檔案大小上限**（目前成果包不含影片約 0.78 MB（四關）；MP4 超過上限要先壓縮）
+- [ ] **問老師或看課程網頁：課程伺服器上傳的檔案大小上限**（目前成果包不含影片約 23 MB（正式角色圖放入後；縮圖後可再變小）；MP4 超過上限要先壓縮）
 - [ ] 若有雲端連結：用另一個帳號（或無痕視窗）測試觀看權限
 
 ## F. 外部協助（人選待定，實際發生後再記錄）

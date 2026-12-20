@@ -5,11 +5,15 @@
 # 這支程式只畫簡單的幾何圖形，讓網站在正式圖放入前也能正常顯示。
 # 不屬於統計分析流程，run_all.R 不會執行它。
 #
+# 2026-12-20：本人已放入 30 張正式 PNG。為避免誤執行蓋掉正式圖，
+# 預設遇到已存在的檔案就停止；確定要重畫暫代圖時，先設定 OVERWRITE <- TRUE。
+#
 # 執行方式：工作目錄設在 R/，然後 source("tools/placeholder_images.R")
 # 輸出位置：../site/assets/img/*.png
 # ============================================================
 
 OUT_DIR <- file.path("..", "site", "assets", "img")
+if (!exists("OVERWRITE")) OVERWRITE <- FALSE
 
 # 色盲友善、偏森林感的顏色
 BROWN  <- "#8a5a33"; DARK <- "#5a3b20"; CREAM <- "#f3dcc0"; ORANGE <- "#d9822b"
@@ -18,6 +22,9 @@ RED    <- "#c0392b"; PINK <- "#f2a7b5"; GREY <- "#9e9e9e"
 
 # ---- 共用：開一張透明畫布，座標 0–100 ----
 canvas <- function(name, w = 400, h = 400) {
+  target <- file.path(OUT_DIR, paste0(name, ".png"))
+  if (file.exists(target) && !isTRUE(OVERWRITE))
+    stop(target, " 已存在（可能是正式圖），停止；確定要覆蓋請先設定 OVERWRITE <- TRUE")
   png(file.path(OUT_DIR, paste0(name, ".png")), width = w, height = h,
       bg = "transparent", res = 96)
   par(mar = c(0, 0, 0, 0))

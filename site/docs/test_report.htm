@@ -230,6 +230,24 @@
 <td>407 passed、1 skipped（影片尚未放入）</td>
 <td>通過</td>
 </tr>
+<tr>
+<td>T34</td>
+<td>正式角色圖放入後：30 張 PNG 格式與引用（新增 <code>test_old_svg_placeholders_deleted</code>、<code>test_every_character_image_is_used</code>）；首頁與四關無頭 Edge 截圖人工檢視</td>
+<td>30 張都是有效 PNG、每張都有網頁引用（<code>blackboard</code> 原本未被引用，改為解釋段落標題圖示後通過）；截圖中圖都正常顯示、透明背景正確</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>T35</td>
+<td>全部 pytest（2026-12-20 正式角色圖放入後）</td>
+<td>409 passed、1 skipped（影片尚未放入）；交件模式 4 failed、84 passed（皆為交件檔尚未放入）</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>T36</td>
+<td>成果包（正式角色圖放入後）</td>
+<td>155 個檔案、受限 2 列、ZIP 23.00 MB（原 0.78 MB，增加的是圖檔），解壓核對 SHA-256 全部相符</td>
+<td>通過</td>
+</tr>
 </tbody>
 </table>
 <h2 id="執行紀錄">執行紀錄</h2>
@@ -674,6 +692,23 @@ SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
      11 python/tests/test_package.py
      86 python/tests/test_site_files.py
       5 python/tests/test_site_js.py
+</code></pre>
+<h3 id="2026-12-20-正式角色圖放入後-pytest-python--m-pytest--q--rs">2026-12-20 正式角色圖放入後：pytest（<code>python -m pytest -q -rs</code>）</h3>
+<pre><code>=========================== short test summary info ===========================
+SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
+409 passed, 1 skipped in 66.78s (0:01:06)
+</code></pre>
+<h3 id="2026-12-20-正式角色圖放入後-交件模式-FPA_RELEASE-1-python--m-pytest--q-python-tests-test_site_files-py">2026-12-20 正式角色圖放入後：交件模式（<code>FPA_RELEASE=1 python -m pytest -q python/tests/test_site_files.py</code>）</h3>
+<pre><code>FAILED python/tests/test_site_files.py::test_all_refs_stay_inside_site - Asse...
+FAILED python/tests/test_site_files.py::test_site_works_when_copied_alone - A...
+FAILED python/tests/test_site_files.py::test_deliverables_exist_or_pending - ...
+FAILED python/tests/test_site_files.py::test_video_file_is_valid_mp4_when_present
+4 failed, 84 passed in 8.32s
+</code></pre>
+<h3 id="2026-12-20-正式角色圖放入後-成果包-python-python-make_package-py-開發版">2026-12-20 正式角色圖放入後：成果包（<code>python python/make_package.py</code>，開發版）</h3>
+<pre><code>成果包：dist/G05/（155 個檔案）
+manifest：dist/G05_manifest.csv（公開 155 列、受限 2 列）
+ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（23.00 MB），解壓核對 SHA-256 全部相符
 </code></pre>
 </main>
 

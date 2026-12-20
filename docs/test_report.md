@@ -39,6 +39,9 @@
 | T31 | 第 4 關網頁（node `level4_smoke.js`）：錯誤輸入 5 種提示且不記錄；全形「９５％」可接受、誤差 5.90 倍（高估）；R 表 5 列含 19/118、19/28、361/460，涵蓋率 95.9%；固定亂數測「讓 1 隻經過」四種結果（抓到、誤報、沒響、溜走）與 2×2 表；模擬防呆 7 種；p = 1%、N = 200,000 估計值在 4·SE 內；連響 2 次理論 78.5%；邊界（0、1、警報永遠不響）；後測 60 判「很接近」；重開頁答案保留；總結頁有四關、第 4 關排第一。另外 `level3_smoke.js`、`about_smoke.js` 改為四關的計數，`test_level4_present` 取代 `test_level4_removed` | 5 個冒煙測試 PASSED；`test_level4_present` PASSED | 通過 |
 | T32 | 完整重跑（`run_all.R`，2026-12-20 20:29:30–20:39:30）：四關一起重跑，csv 必須與重跑前相同 | 9 個 csv 的 SHA-256 完全相同，圖檔無變動；涵蓋率 0.940、0.946、0.958、0.959 | 通過 |
 | T33 | 全部 pytest（2026-12-20 第 4 關加回後） | 407 passed、1 skipped（影片尚未放入） | 通過 |
+| T34 | 正式角色圖放入後：30 張 PNG 格式與引用（新增 `test_old_svg_placeholders_deleted`、`test_every_character_image_is_used`）；首頁與四關無頭 Edge 截圖人工檢視 | 30 張都是有效 PNG、每張都有網頁引用（`blackboard` 原本未被引用，改為解釋段落標題圖示後通過）；截圖中圖都正常顯示、透明背景正確 | 通過 |
+| T35 | 全部 pytest（2026-12-20 正式角色圖放入後） | 409 passed、1 skipped（影片尚未放入）；交件模式 4 failed、84 passed（皆為交件檔尚未放入） | 通過 |
+| T36 | 成果包（正式角色圖放入後） | 155 個檔案、受限 2 列、ZIP 23.00 MB（原 0.78 MB，增加的是圖檔），解壓核對 SHA-256 全部相符 | 通過 |
 
 ## 執行紀錄
 
@@ -545,4 +548,30 @@ SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
      11 python/tests/test_package.py
      86 python/tests/test_site_files.py
       5 python/tests/test_site_js.py
+```
+
+### 2026-12-20 正式角色圖放入後：pytest（`python -m pytest -q -rs`）
+
+```
+=========================== short test summary info ===========================
+SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
+409 passed, 1 skipped in 66.78s (0:01:06)
+```
+
+### 2026-12-20 正式角色圖放入後：交件模式（`FPA_RELEASE=1 python -m pytest -q python/tests/test_site_files.py`）
+
+```
+FAILED python/tests/test_site_files.py::test_all_refs_stay_inside_site - Asse...
+FAILED python/tests/test_site_files.py::test_site_works_when_copied_alone - A...
+FAILED python/tests/test_site_files.py::test_deliverables_exist_or_pending - ...
+FAILED python/tests/test_site_files.py::test_video_file_is_valid_mp4_when_present
+4 failed, 84 passed in 8.32s
+```
+
+### 2026-12-20 正式角色圖放入後：成果包（`python python/make_package.py`，開發版）
+
+```
+成果包：dist/G05/（155 個檔案）
+manifest：dist/G05_manifest.csv（公開 155 列、受限 2 列）
+ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（23.00 MB），解壓核對 SHA-256 全部相符
 ```

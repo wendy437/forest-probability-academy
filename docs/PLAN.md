@@ -108,7 +108,7 @@ G05/
 ├── assets/
 │   ├── css/style.css
 │   ├── js/common.js、progress.js、results_data.js、level*.js、summary.js
-│   └── img/                  角色圖（本人提供的 PNG；開發中以 SVG 暫代）、流程圖、R 圖（r_ 開頭）
+│   └── img/                  角色圖（本人以 ChatGPT 生成的 PNG，2026-12-20 放入）、流程圖、R 圖（r_ 開頭）
 ├── report/                   G05_Report.docx、G05_Report.pdf（本人製作）
 ├── slides/                   G05_Slides.pptx、G05_Slides.pdf（本人製作）
 ├── media/                    G05_Video_Link.htm（影片頁：直接播放本地 MP4）、G05_Video.mp4（不進 git，交件時放入）、
@@ -298,7 +298,7 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 - 純前端 HTML＋CSS＋原生 JavaScript；雙擊 `index.htm` 或上傳到伺服器都能執行；UTF-8、相對路徑。
 - 手機與桌機皆可操作：viewport、單欄 RWD、按鈕至少 44×44 px、不依賴 hover、375 px 寬度測試。
 - 無障礙：每張圖都有 alt 文字、連結文字能看出目的、高對比、色盲友善配色。
-- 自製角色：呼呼老師（貓頭鷹）、栗栗（松鼠）、蜜蜜（小熊）；本人以 ChatGPT 生成 PNG，開發中先用 SVG 暫代；來源與工具寫在 `docs/licenses.md`。
+- 自製角色：呼呼老師（貓頭鷹）、栗栗（松鼠）、蜜蜜（小熊）；本人以 ChatGPT 生成 PNG（2026-12-20 放入；開發中曾用暫代圖）；來源與工具寫在 `docs/licenses.md`。
 - 輸入防呆：參數範圍限制（如 n 為 3–20、模擬次數上限 50,000），錯誤輸入時呼呼老師提示，不當掉。
 
 ### 5.2 關卡頁流程

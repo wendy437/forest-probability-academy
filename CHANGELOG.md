@@ -18,4 +18,5 @@
 - 2026-12-20　`feat(release):` make_package.py、manifest、ZIP（d9735fc）
 - 2026-12-20　`docs:` data_notes、test_report、debug_log、ai_log 第 5 筆、README 完稿等（318978f）
 - 2026-12-20　`feat(level4):` 第 4 關加回：Python（588337d）、R 與涵蓋率（9aca19d）、交叉驗證（108dc1b）、關卡頁與網站改回四關（3732c89）
-- 2026-12-20　`docs:` 範圍改回四關（PLAN v1.2、提案、README 等）、第 4 關資料說明與測試紀錄（本則所在 commit）
+- 2026-12-20　`docs:` 範圍改回四關（PLAN v1.2、提案、README 等）、第 4 關資料說明與測試紀錄（bde2fa0）
+- 2026-12-20　`feat(site):` 換上本人以 ChatGPT 生成的 30 張正式角色與道具圖；刪除舊暫代 SVG；解釋段落加小黑板；暫代圖程式預設不覆蓋（本則所在 commit）
