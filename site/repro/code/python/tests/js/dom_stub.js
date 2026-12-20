@@ -13,6 +13,8 @@ function makeElement(id) {
     addEventListener(type, fn) { (handlers[type] = handlers[type] || []).push(fn); },
     fire(type) { (handlers[type] || []).forEach((fn) => fn({ target: this })); },
     focus() {},
+    attrs: {},
+    setAttribute(k, v) { this.attrs[k] = String(v); },
     getContext() {
       return new Proxy({}, { get: (t, k) => (k in t ? t[k] : () => {}), set: (t, k, v) => { t[k] = v; return true; } });
     },

@@ -94,30 +94,30 @@ FPA.drawConvergence = function (canvas, values, theory, yLabel) {
   ctx.fillText("模擬次數（對數刻度）→ " + values.length, pad, h - 12);
 };
 
-/* ---------- vibe coding 第 1 輪：讓呈現更像遊戲（計算不變） ---------- */
+/* ---------- vibe coding：讓呈現更像遊戲（計算不變） ---------- */
 
-/* 角色對話框：一次一句，按「下一句」才繼續；最後一句後隱藏按鈕並呼叫 onDone。
-   textEl：放句子的元素；nextBtn：下一句按鈕；lines：句子陣列。 */
-FPA.talk = function (textEl, nextBtn, lines, onDone) {
-  var i = 0, finished = false;
-  function show() {
-    textEl.textContent = lines[i];
-    nextBtn.textContent = i < lines.length - 1 ? "下一句 ▸（" + (i + 1) + "/" + lines.length + "）" : "好！";
-    nextBtn.hidden = false;
+/* 數字「跳出來」：換文字並重新播放 CSS 跳動動畫（系統設定減少動態時由 CSS 關閉） */
+FPA.popText = function (el, text, baseClass) {
+  el.textContent = text;
+  el.className = baseClass;
+  void el.offsetWidth;            // 讓瀏覽器重新開始動畫
+  el.className = baseClass + " pop";
+};
+
+/* 「跳過劇情」：在 root 元素加上 skip-story，CSS 隱藏 .story-only；設定存在本機 */
+FPA.storyToggle = function (root, btn) {
+  function apply(skip) {
+    if (root.classList) { root.classList.toggle("skip-story", skip); }
+    else { root.className = root.className.replace(/\s*skip-story/g, "") + (skip ? " skip-story" : ""); }
+    btn.textContent = skip ? "顯示劇情" : "跳過劇情";
+    btn.setAttribute("aria-pressed", skip ? "true" : "false");
   }
-  function finish() {
-    if (finished) { return; }
-    finished = true;
-    nextBtn.hidden = true;
-    if (onDone) { onDone(); }
-  }
-  nextBtn.addEventListener("click", function () {
-    if (finished) { return; }
-    if (i < lines.length - 1) { i++; show(); } else { finish(); }
+  apply(!!FPA.getSetting("skipStory"));
+  btn.addEventListener("click", function () {
+    var skip = !FPA.getSetting("skipStory");
+    FPA.setSetting("skipStory", skip);
+    apply(skip);
   });
-  show();
-  /* 回訪時直接顯示最後一句 */
-  return { skip: function () { i = lines.length - 1; textEl.textContent = lines[i]; finish(); } };
 };
 
 /* 依誤差倍數決定角色表情：happy（≤ 1.25 倍，接近）、near（≤ 2 倍）、far（其他，含猜 0） */

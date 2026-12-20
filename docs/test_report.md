@@ -47,6 +47,8 @@
 | T39 | 成果包（縮圖後） | 155 個檔案、受限 2 列、ZIP 5.31 MB，解壓核對 SHA-256 全部相符 | 通過 |
 | T40 | vibe coding 第 1 輪（第 1 關）：`level1_smoke.js` 新流程（故事一次一句、拉桿、確定／再想想、模擬後揭曉、表情、解釋 8 句、徽章 1 / 4；原有防呆與數字檢查保留）；首頁到完成的截圖人工檢視（寬 1100 與 500 px） | node 印出 OK；畫面正常 | 通過 |
 | T41 | 全部 pytest（vibe coding 第 1 輪第 1 關後） | 409 passed、1 skipped（影片尚未放入） | 通過 |
+| T42 | vibe coding 第 2 輪（第 1 關＋首頁）：`level1_smoke.js` 新流程（一進來就選洞、開空洞後問把握、模擬即揭曉、動畫 class、解釋 ≤ 3 句、收合區內容保留、過關點擊數 = 5、跳過劇情）；首頁、剛進關、問把握、完成狀態截圖人工檢視 | node 印出 OK；畫面正常 | 通過 |
+| T43 | 全部 pytest（vibe coding 第 2 輪第 1 關後） | 409 passed、1 skipped（影片尚未放入） | 通過 |
 
 ## 執行紀錄
 
@@ -599,3 +601,11 @@ SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
 ```
 
 第一次執行時有 2 項失敗（已修正後重跑）：`test_page_encoding_and_meta[level1_monty.htm]`（徽章圖片缺 alt 文字）、`test_every_character_image_is_used`（JS 以字串組合檔名，`squirrel_happy.png`、`squirrel_sad.png` 沒有以完整檔名出現）。修正方式：補 alt 文字、JS 改寫完整檔名；測試本身沒有修改。
+
+### 2026-12-20 vibe coding 第 2 輪（第 1 關＋首頁）：pytest（`python -m pytest -q`）
+
+```
+409 passed, 1 skipped in 39.76s
+```
+
+撰寫測試時 `level1_smoke.js` 第一次失敗一項：測試用假 DOM 不讀頁面靜態文字，`play-story` 的檢查改為直接讀 HTML 原始檔（測試寫法問題，頁面本身無誤）。

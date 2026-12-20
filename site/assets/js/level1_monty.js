@@ -1,7 +1,7 @@
 /* level1_monty.js：第 1 關「三個樹洞」的互動
-   流程：故事 → 前測（拉桿＋確認）→ 親手玩一局 → 網頁即時模擬 → 揭曉 → R 與 Python 對照 → 解釋 → 後測 → 徽章
-   不連網；猜測只用 progress.js 存在本機瀏覽器。
-   vibe coding 第 1 輪（2026-12-20）：只改呈現方式，計算與資料不變。 */
+   流程（vibe coding 第 2 輪，2026-12-20）：事件＋親手選洞 → 老師開空洞 → 栗栗問把握（前測，拉一下就繼續）
+   → 換／不換 → 電腦一口氣玩 10,000 局＋揭曉 → 變化題（後測）→ 徽章 → 三句解釋（其餘收合）
+   不連網；猜測只用 progress.js 存在本機瀏覽器。只改呈現方式，計算與資料不變。 */
 "use strict";
 
 (function () {
@@ -55,68 +55,48 @@
     return { stay: choice === acorn ? 1 : 0, sw: target === acorn ? 1 : 0 };
   }
 
-  /* ---------- 故事：松鼠一次說一句 ---------- */
-  var story = FPA.talk($("story-line"), $("story-next"), [
-    "我是栗栗！我把一顆橡果藏進 3 個樹洞裡了。",
-    "你先選一個洞，呼呼老師會打開另一個「空的」洞。",
-    "然後老師會問你：「要不要換到剩下那個洞？」"
-  ], function () { $("pre").hidden = false; });
+  FPA.storyToggle($("level-root"), $("skip-btn"));
 
-  /* ---------- 拉桿＋「確定嗎？」的共用流程 ---------- */
-  function guessFlow(phase, onConfirm) {
-    var range = $(phase + "-range"), val = $(phase + "-val");
-    range.addEventListener("input", function () { val.textContent = range.value; });
-    $(phase + "-btn").addEventListener("click", function () {
-      var guess = FPA.readNumber(cleanText(range.value), 0, 100);
-      if (guess === null) {
-        $(phase + "-msg").textContent = "呼呼老師：請選 0 到 100 之間的數字。";
-        return;
-      }
-      $(phase + "-msg").textContent = "確定是 " + guess + "% 嗎？";
-      $(phase + "-confirm").hidden = false;
-      $(phase + "-btn").disabled = true;
-    });
-    $(phase + "-no").addEventListener("click", function () {
-      $(phase + "-confirm").hidden = true;
-      $(phase + "-btn").disabled = false;
-      $(phase + "-msg").textContent = "慢慢想，拉好再按一次。";
-    });
-    $(phase + "-yes").addEventListener("click", function () {
-      var guess = FPA.readNumber(cleanText(range.value), 0, 100);
-      if (guess === null) { return; }
-      $(phase + "-confirm").hidden = true;
-      onConfirm(guess);
-    });
-  }
+  /* 拉桿數字即時顯示 */
+  ["pre", "post"].forEach(function (phase) {
+    $(phase + "-range").addEventListener("input", function () { $(phase + "-val").textContent = $(phase + "-range").value; });
+  });
+
+  function readGuess(phase) { return FPA.readNumber(cleanText($(phase + "-range").value), 0, 100); }
 
   function lockGuess(phase, guess) {
     $(phase + "-range").value = guess;
     $(phase + "-val").textContent = guess;
     $(phase + "-range").disabled = true;
     $(phase + "-btn").disabled = true;
-    $(phase + "-confirm").hidden = true;
   }
 
-  /* ---------- 前測 ---------- */
+  /* ---------- 前測（包在第一局裡：老師開完空洞後問一次） ---------- */
   var preGuess = null;
 
   function preDone(guess) {
     var truth = pSwitch(PRE.n, PRE.k) * 100;
     preGuess = guess;
     lockGuess("pre", guess);
-    $("pre-msg").textContent = "記下來了！答案先保密，玩完再揭曉。";
+    $("pre").hidden = true;
     $("explain-pre").textContent = "你一開始猜換洞贏 " + guess + "%，正確答案是 66.7%（2/3）。" +
       (Math.abs(guess - truth) < 0.5 ? "你猜中了，好厲害！" :
        "誤差倍數是 " + FPA.errorRatio(guess, truth).toFixed(2) + " 倍（" + FPA.direction(guess, truth) + "）。");
-    $("after-pre").hidden = false;
   }
 
-  guessFlow("pre", function (guess) {
+  $("pre-btn").addEventListener("click", function () {
+    var guess = readGuess("pre");
+    if (guess === null) {
+      $("pre-msg").textContent = "請選 0 到 100 之間的數字。";
+      return;
+    }
     FPA.recordGuess(LEVEL_ID, "pre", guess, pSwitch(PRE.n, PRE.k) * 100, PRE);
     preDone(guess);
+    $("play-msg").textContent = "記下來了（" + guess + "%）！那你要換洞嗎？";
+    $("play-choice").hidden = false;
   });
 
-  /* ---------- 親手玩一局（3 個洞） ---------- */
+  /* ---------- 親手玩（3 個洞） ---------- */
   var game = null;
   var tally = { stay: 0, stayWin: 0, sw: 0, swWin: 0 };
   var history = [];
@@ -129,7 +109,7 @@
       b.className = "hole";
       b.textContent = "樹洞 " + (i + 1);
     });
-    $("play-msg").textContent = "選一個你覺得有橡果的洞！";
+    $("play-msg").textContent = history.length ? "再選一個樹洞！" : "先幫我選一個樹洞！";
     $("play-squirrel").src = img("squirrel.png");
     $("play-choice").hidden = true;
     $("again-btn").hidden = true;
@@ -150,25 +130,24 @@
       if (i === game.acorn) { b.className = "hole hole-acorn"; }
       if (i === finalHole) { b.className += " hole-final"; }
     });
-    $("play-msg").textContent = (didSwitch ? "換到樹洞 " : "留在樹洞 ") + (finalHole + 1) +
-      (win ? "，找到橡果了！" : "，可惜是空的。");
+    $("play-msg").textContent = (win ? "找到了！是樹洞 " + (game.acorn + 1) + "！" : "嗚，是空的……橡果在樹洞 " + (game.acorn + 1) + "。") +
+      (history.length === 1 ? "可是一局說不準，往下看呼呼老師的魔法！" : "");
     $("play-squirrel").src = img(win ? "squirrel_happy.png" : "squirrel_sad.png");
     $("play-choice").hidden = true;
     $("again-btn").hidden = false;
-    /* 每局一個小圖示：橡果＝贏、空洞＝輸；下方標「換／留」 */
     $("play-icons").innerHTML = history.slice(-12).map(function (h) {
       return "<span class=\"icon-cell\"><img src=\"" + img(h.win ? "acorn.png" : "hole_open.png") + "\" alt=\"\">" +
         (h.sw ? "換" : "留") + "</span>";
     }).join("");
-    $("play-tally").textContent = "換洞 " + tally.sw + " 次贏 " + tally.swWin +
-      " 次；不換 " + tally.stay + " 次贏 " + tally.stayWin + " 次。玩幾局看不出規律，讓電腦玩一萬局吧！";
+    $("play-tally").textContent = "換洞 " + tally.sw + " 次贏 " + tally.swWin + " 次；不換 " + tally.stay + " 次贏 " + tally.stayWin + " 次。";
+    $("after-pre").hidden = false;
   }
 
   holeButtons.forEach(function (btn, i) {
     btn.addEventListener("click", function () {
       if (!game || game.choice !== null) { return; }
       game.choice = i;
-      /* 老師打開一個「不是你選的、也沒有橡果」的洞 */
+      /* 老師打開一個「不是你選的、也沒有橡果」的洞（CSS：先晃再打開） */
       var options = [];
       for (var h = 0; h < 3; h++) { if (h !== game.choice && h !== game.acorn) { options.push(h); } }
       game.opened = options[randInt(options.length)];
@@ -177,15 +156,20 @@
         if (j === game.choice) { b.className = "hole hole-chosen"; b.textContent = "樹洞 " + (j + 1) + "：你選的"; }
         if (j === game.opened) { b.className = "hole hole-open"; b.textContent = "樹洞 " + (j + 1) + "：空的"; }
       });
-      $("play-msg").textContent = "老師打開樹洞 " + (game.opened + 1) + "，是空的。要換嗎？";
-      $("play-choice").hidden = false;
+      if (preGuess === null) {
+        $("play-msg").textContent = "老師打開了樹洞 " + (game.opened + 1) + "，是空的！";
+        $("pre").hidden = false;
+      } else {
+        $("play-msg").textContent = "老師打開了樹洞 " + (game.opened + 1) + "，是空的！要換嗎？";
+        $("play-choice").hidden = false;
+      }
     });
   });
   $("stay-btn").addEventListener("click", function () { finishGame(false); });
   $("switch-btn").addEventListener("click", function () { finishGame(true); });
   $("again-btn").addEventListener("click", resetGame);
 
-  /* ---------- 網頁即時模擬 ---------- */
+  /* ---------- 電腦一次玩很多局 ---------- */
   if (!$("sim-runs").value) { $("sim-runs").value = "10000"; }
 
   function syncK() {
@@ -203,14 +187,17 @@
 
   function fmtCI(s) { return FPA.pct(Math.max(0, s.ciLow)) + " – " + FPA.pct(Math.min(1, s.ciHigh)); }
 
-  /* 「每 10 局大約贏幾局」：10 個樹洞小圖示 */
+  /* 「每 10 局大約贏幾局」：10 個小圖示，依序彈出 */
   function iconsOf10(p) {
     var wins = Math.round(p * 10), html = "", i;
-    for (i = 0; i < 10; i++) { html += "<img src=\"" + img(i < wins ? "acorn.png" : "hole_open.png") + "\" alt=\"\">"; }
+    for (i = 0; i < 10; i++) {
+      html += "<img class=\"pop-in\" style=\"animation-delay:" + (i * 0.06).toFixed(2) + "s\" src=\"" +
+        img(i < wins ? "acorn.png" : "hole_open.png") + "\" alt=\"\">";
+    }
     return { wins: wins, html: html };
   }
 
-  $("sim-btn").addEventListener("click", function () {
+  function runSim() {
     var n = readInt($("sim-n").value, LIMITS.nMin, LIMITS.nMax);
     if (n === null) {
       $("sim-msg").textContent = "呼呼老師：樹洞數要是 3 到 20 的整數喔（只有 2 個洞的話，老師就沒有空洞可以開了）。";
@@ -234,8 +221,8 @@
     $("sim-out").hidden = false;
     $("bar-sw").style.width = (sSw.estimate * 100).toFixed(1) + "%";
     $("bar-stay").style.width = (sStay.estimate * 100).toFixed(1) + "%";
-    $("num-sw").textContent = FPA.pct(sSw.estimate);
-    $("num-stay").textContent = FPA.pct(sStay.estimate);
+    FPA.popText($("num-sw"), FPA.pct(sSw.estimate), "rbar-num");
+    FPA.popText($("num-stay"), FPA.pct(sStay.estimate), "rbar-num");
     var ic = iconsOf10(sSw.estimate);
     $("sim-icons-cap").textContent = "換洞的話，每 10 局大約贏 " + ic.wins + " 局：";
     $("sim-icons").innerHTML = ic.html;
@@ -248,8 +235,9 @@
     }).join("");
     $("sim-msg").textContent = "電腦玩了 " + runs + " 局：換洞贏 " + FPA.pct(sSw.estimate) +
       "，不換贏 " + FPA.pct(sStay.estimate) + "。" + (tSw > tStay ? "換洞明顯比較划算！" : "");
-    $("reveal").hidden = false;
-  });
+    showReveal();
+  }
+  $("sim-btn").addEventListener("click", runSim);
 
   /* ---------- 揭曉前測：依準不準換松鼠表情 ---------- */
   function showReveal() {
@@ -257,22 +245,19 @@
     var truth = pSwitch(PRE.n, PRE.k) * 100;
     var ratio = FPA.errorRatio(preGuess, truth);
     var mood = Math.abs(preGuess - truth) < 0.5 ? "happy" : FPA.mood(ratio);
-    $("reveal-wait").hidden = true;
-    $("reveal-out").hidden = false;
-    $("reveal-guess").textContent = preGuess + "%";
+    $("reveal").hidden = false;
+    FPA.popText($("reveal-guess"), preGuess + "%", "big-num");
     $("reveal-face").src = img(FACES[mood]);
+    $("reveal-face").className = "bob";
     $("reveal-msg").textContent = {
       happy: "好準！你的直覺很厲害！",
       near: "差一點點！差了 " + ratio.toFixed(2) + " 倍。",
-      far: "哎呀，差了 " + (isNaN(ratio) ? "很多" : ratio.toFixed(2) + " 倍") + "！很多人都猜 50%，聽老師解釋吧。"
+      far: "哎呀，差了 " + (isNaN(ratio) ? "很多" : ratio.toFixed(2) + " 倍") + "！很多人都以為是 50%。"
     }[mood];
     $("after-reveal").hidden = false;
-    explainTalk();
   }
-  $("reveal-btn").addEventListener("click", showReveal);
 
-  /* ---------- R 與 Python 的正式結果（來自 results_data.js） ---------- */
-  var covText = "";
+  /* ---------- R 與 Python 的正式結果（來自 results_data.js；收在最下面） ---------- */
   function renderR() {
     var data = window.FPA_RESULTS && window.FPA_RESULTS.levels && window.FPA_RESULTS.levels["1"];
     if (!data) {
@@ -295,41 +280,30 @@
       " 次、每次 N = " + data.coverage.n_sim + "，有 " + cov + " 的區間包含理論值 2/3（本組 R 模擬）。";
     $("cov-sentence").textContent = "本組重複 1,000 次實驗，有 " + cov +
       " 的 95% 信賴區間包住了理論值，和「約 95%」相符。";
-    covText = "我們重複 1,000 次，有 " + cov + " 的區間包住答案，和「約 95%」差不多。";
   }
 
-  /* ---------- 呼呼老師解釋：一次一句（完整文字版在下方收合區） ---------- */
-  var explainStarted = null;
-  function explainTalk() {
-    if (explainStarted) { return explainStarted; }
-    explainStarted = FPA.talk($("explain-line"), $("explain-next"), [
-      "不換：你一開始選對的機會只有 1/3，老師開洞也改變不了。",
-      "換洞：你一開始選錯的機會有 2/3。",
-      "選錯時，老師知道橡果在哪，會故意開空洞，剩下那個一定是橡果！所以換洞贏 2/3 ≈ 66.7%。",
-      "直覺說 50%？只有老師「亂開洞」才會一半一半。",
-      "推廣：n 個洞、老師開 k 個空洞，換洞贏 (n − 1) ÷ [n × (n − 1 − k)]。",
-      "小提醒：模擬會在答案附近跳，跳多大看標準誤 SE；估計值 ± 1.96 SE 就是 95% 信賴區間。",
-      covText || "95% 信賴區間大約有 95% 的機會包住答案。",
-      "限制：這裡假設老師一定開空洞、一定讓你換。規則一變，答案就不同囉！"
-    ]);
-    return explainStarted;
-  }
-
-  /* ---------- 後測：確定後立刻揭曉，給徽章 ---------- */
+  /* ---------- 變化題：拉一下、按一次就揭曉，給徽章 ---------- */
   function postDone(guess) {
     var truth = pSwitch(POST.n, POST.k) * 100;
     var ratio = FPA.errorRatio(guess, truth);
     var close = !isNaN(ratio) && ratio <= FPA.CLOSE_ENOUGH;
     var mood = close ? "happy" : FPA.mood(ratio);
     lockGuess("post", guess);
+    $("post-result").hidden = false;
     $("post-msg").textContent = "答案是 80%（4/5）！第一次選錯的機會是 4/5，選錯時剩下那個一定是橡果。" +
       (close ? "你答 " + guess + "%，很接近，直覺進步了！"
-             : "你答 " + guess + "%，差了 " + (isNaN(ratio) ? "—" : ratio.toFixed(2)) + " 倍，可以用上面的模擬試試 n = 5、k = 3。");
+             : "你答 " + guess + "%，差了 " + (isNaN(ratio) ? "—" : ratio.toFixed(2)) + " 倍，可以打開「自己調參數」試試 n = 5、k = 3。");
     $("post-owl").src = img(close ? "owl_happy.png" : FACES[mood]);
     $("next").hidden = false;
   }
 
-  guessFlow("post", function (guess) {
+  $("post-btn").addEventListener("click", function () {
+    var guess = readGuess("post");
+    if (guess === null) {
+      $("post-result").hidden = false;
+      $("post-msg").textContent = "請選 0 到 100 之間的數字。";
+      return;
+    }
     FPA.recordGuess(LEVEL_ID, "post", guess, pSwitch(POST.n, POST.k) * 100, POST);
     postDone(guess);
   });
@@ -339,13 +313,11 @@
   renderR();
   var saved = FPA.loadProgress()[LEVEL_ID] || {};
   if (saved.pre) {
-    story.skip();
     preDone(saved.pre.guess);
-    $("reveal").hidden = false;     // 回訪：不用再跑模擬才能揭曉
+    $("after-pre").hidden = false;   // 回訪：不用再玩一局才能往下
   }
   if (saved.post) {
-    showReveal();
-    explainTalk().skip();
+    runSim();                       // 回訪：重新跑一次，讓長條與圖示有內容
     postDone(saved.post.guess);
   }
 }());

@@ -38,6 +38,22 @@ FPA.recordGuess = function (levelId, phase, guess, truth, params) {
   FPA.saveProgress(data);
 };
 
+/* 偏好設定（例如「跳過劇情」），和猜測紀錄分開存 */
+FPA.SETTINGS_KEY = "fpa_settings_v1";
+FPA.getSetting = function (key) {
+  var raw = FPA.storageAvailable ? window.localStorage.getItem(FPA.SETTINGS_KEY) : FPA._memoryStore[FPA.SETTINGS_KEY];
+  try { return (JSON.parse(raw || "{}") || {})[key]; } catch (e) { return undefined; }
+};
+FPA.setSetting = function (key, value) {
+  var raw = FPA.storageAvailable ? window.localStorage.getItem(FPA.SETTINGS_KEY) : FPA._memoryStore[FPA.SETTINGS_KEY];
+  var data;
+  try { data = JSON.parse(raw || "{}") || {}; } catch (e) { data = {}; }
+  data[key] = value;
+  raw = JSON.stringify(data);
+  if (FPA.storageAvailable) { window.localStorage.setItem(FPA.SETTINGS_KEY, raw); }
+  else { FPA._memoryStore[FPA.SETTINGS_KEY] = raw; }
+};
+
 FPA.clearProgress = function () {
   if (FPA.storageAvailable) { window.localStorage.removeItem(FPA.STORAGE_KEY); }
   FPA._memoryStore = {};

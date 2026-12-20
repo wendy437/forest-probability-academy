@@ -278,6 +278,18 @@
 <td>409 passed、1 skipped（影片尚未放入）</td>
 <td>通過</td>
 </tr>
+<tr>
+<td>T42</td>
+<td>vibe coding 第 2 輪（第 1 關＋首頁）：<code>level1_smoke.js</code> 新流程（一進來就選洞、開空洞後問把握、模擬即揭曉、動畫 class、解釋 ≤ 3 句、收合區內容保留、過關點擊數 = 5、跳過劇情）；首頁、剛進關、問把握、完成狀態截圖人工檢視</td>
+<td>node 印出 OK；畫面正常</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>T43</td>
+<td>全部 pytest（vibe coding 第 2 輪第 1 關後）</td>
+<td>409 passed、1 skipped（影片尚未放入）</td>
+<td>通過</td>
+</tr>
 </tbody>
 </table>
 <h2 id="執行紀錄">執行紀錄</h2>
@@ -752,6 +764,10 @@ ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（5.31 MB），解壓核對 SHA-256 �
 409 passed, 1 skipped in 47.25s
 </code></pre>
 <p>第一次執行時有 2 項失敗（已修正後重跑）：<code>test_page_encoding_and_meta[level1_monty.htm]</code>（徽章圖片缺 alt 文字）、<code>test_every_character_image_is_used</code>（JS 以字串組合檔名，<code>squirrel_happy.png</code>、<code>squirrel_sad.png</code> 沒有以完整檔名出現）。修正方式：補 alt 文字、JS 改寫完整檔名；測試本身沒有修改。</p>
+<h3 id="2026-12-20-vibe-coding-第-2-輪-第-1-關-首頁-pytest-python--m-pytest--q">2026-12-20 vibe coding 第 2 輪（第 1 關＋首頁）：pytest（<code>python -m pytest -q</code>）</h3>
+<pre><code>409 passed, 1 skipped in 39.76s
+</code></pre>
+<p>撰寫測試時 <code>level1_smoke.js</code> 第一次失敗一項：測試用假 DOM 不讀頁面靜態文字，<code>play-story</code> 的檢查改為直接讀 HTML 原始檔（測試寫法問題，頁面本身無誤）。</p>
 </main>
 
 <footer class="site-footer">

@@ -14,85 +14,73 @@
   </div>
 </header>
 
-<main class="wrap level-page">
-  <p class="step-label">第 1 關（必做）</p>
+<main class="wrap level-page" id="level-root">
+  <div class="level-top">
+    <p class="step-label">第 1 關．慶典前一天早上</p>
+    <button class="btn-skip" id="skip-btn" type="button" aria-pressed="false">跳過劇情</button>
+  </div>
   <h1>三個樹洞</h1>
+  <p class="story-only story-link">你一到學院，就看到松鼠栗栗在樹洞前急得團團轉。</p>
 
-  <!-- 故事：松鼠一次說一句 -->
-  <section class="talk" aria-labelledby="story-title">
-    <h2 id="story-title" class="visually-hidden">故事</h2>
-    <img src="assets/img/squirrel.png" alt="松鼠栗栗">
-    <div class="bubble">
-      <p id="story-line" aria-live="polite"></p>
-      <button class="btn-next" id="story-next" type="button">下一句 ▸</button>
-    </div>
-  </section>
-
-  <!-- ① 前測：拉桿，不用打字 -->
-  <section class="panel" id="pre" aria-labelledby="pre-title" hidden>
-    <h2 id="pre-title">① 先猜猜看</h2>
-    <p>如果你<strong>換洞</strong>，找到橡果的機率是多少？</p>
-    <div class="guess-box">
-      <p class="big-num"><span id="pre-val">50</span>%</p>
-      <label class="visually-hidden" for="pre-range">我猜換洞贏的機率（0 到 100%）</label>
-      <input id="pre-range" type="range" min="0" max="100" step="1" value="50">
-      <p class="range-ends"><span>0%</span><span>100%</span></p>
-      <button class="btn" id="pre-btn" type="button">就猜這個！</button>
-    </div>
-    <div class="talk talk-small" aria-live="polite">
-      <img id="pre-face" src="assets/img/owl_teacher.png" alt="呼呼老師">
-      <div class="bubble">
-        <p id="pre-msg">憑直覺拉一拉，確定後就不能改囉！</p>
-        <p class="confirm-row" id="pre-confirm" hidden>
-          <button class="btn" id="pre-yes" type="button">確定！</button>
-          <button class="btn btn-secondary" id="pre-no" type="button">再想想</button>
-        </p>
+  <!-- ① 事件＋親手玩：一進來就動手；前測包在劇情裡 -->
+  <section class="panel" id="play" aria-labelledby="play-title">
+    <h2 id="play-title" class="visually-hidden">幫栗栗找橡果</h2>
+    <div class="talk">
+      <img id="play-squirrel" class="bob" src="assets/img/squirrel.png" alt="松鼠栗栗的表情">
+      <div class="bubble" aria-live="polite">
+        <p class="story-only" id="play-story">糟了！慶典要用的橡果藏在其中一個樹洞，我忘了是哪個！呼呼老師知道答案。</p>
+        <p id="play-msg">先幫我選一個樹洞！</p>
       </div>
     </div>
+    <div class="holes" id="holes">
+      <button class="hole" type="button" data-hole="0">樹洞 1</button>
+      <button class="hole" type="button" data-hole="1">樹洞 2</button>
+      <button class="hole" type="button" data-hole="2">樹洞 3</button>
+    </div>
+
+    <!-- 前測：栗栗問一句，拉一下桿就繼續 -->
+    <div class="guess-box ask" id="pre" hidden>
+      <p class="ask-q"><label for="pre-range">換到另一個洞，你覺得有幾成把握找到橡果？</label></p>
+      <p class="big-num"><span id="pre-val">50</span>%</p>
+      <input id="pre-range" type="range" min="0" max="100" step="1" value="50">
+      <p class="range-ends"><span>0%</span><span>100%</span></p>
+      <button class="btn" id="pre-btn" type="button">就這樣，繼續！</button>
+      <p class="pending" id="pre-msg" aria-live="polite"></p>
+    </div>
+
+    <p class="input-row choice-row" id="play-choice" hidden>
+      <button class="btn" id="stay-btn" type="button">不換</button>
+      <button class="btn btn-secondary" id="switch-btn" type="button">換洞</button>
+    </p>
+    <div class="icon-row" id="play-icons" aria-hidden="true"></div>
+    <p id="play-tally" class="pending"></p>
+    <p><button class="btn btn-secondary" id="again-btn" type="button" hidden>再玩一局</button></p>
   </section>
 
   <div id="after-pre" hidden>
 
-    <!-- ② 親手玩一局 -->
-    <section class="panel" id="play" aria-labelledby="play-title">
-      <h2 id="play-title">② 親手玩一局</h2>
-      <div class="play-head">
-        <img id="play-squirrel" src="assets/img/squirrel.png" alt="松鼠栗栗的表情">
-        <p id="play-msg" aria-live="polite">選一個你覺得有橡果的洞！</p>
-      </div>
-      <div class="holes" id="holes">
-        <button class="hole" type="button" data-hole="0">樹洞 1</button>
-        <button class="hole" type="button" data-hole="1">樹洞 2</button>
-        <button class="hole" type="button" data-hole="2">樹洞 3</button>
-      </div>
-      <p class="input-row" id="play-choice" hidden>
-        <button class="btn" id="stay-btn" type="button">不換</button>
-        <button class="btn btn-secondary" id="switch-btn" type="button">換洞</button>
-      </p>
-      <p><button class="btn btn-secondary" id="again-btn" type="button" hidden>再玩一局</button></p>
-      <div class="icon-row" id="play-icons" aria-hidden="true"></div>
-      <p id="play-tally" class="pending">還沒玩過。</p>
-    </section>
-
-    <!-- ③ 讓電腦玩很多次 -->
+    <!-- ② 電腦一次玩很多局＋揭曉 -->
     <section class="panel" id="sim" aria-labelledby="sim-title">
-      <h2 id="sim-title">③ 讓電腦玩很多局</h2>
-      <p>玩幾局看不出規律，讓電腦幫你玩一萬局！</p>
-      <div class="param-grid">
-        <p><label for="sim-n">樹洞數 n：<strong id="n-val">3</strong></label>
-          <input id="sim-n" type="range" min="3" max="20" step="1" value="3"></p>
-        <p><label for="sim-k">老師開幾個空洞 k：<strong id="k-val">1</strong></label>
-          <input id="sim-k" type="range" min="1" max="1" step="1" value="1"></p>
-        <p><label for="sim-runs">要玩幾局 N</label><br>
-          <select id="sim-runs">
-            <option value="100">100 局</option>
-            <option value="1000">1,000 局</option>
-            <option value="10000" selected>10,000 局</option>
-            <option value="50000">50,000 局</option>
-          </select></p>
-      </div>
-      <p class="pending" id="k-hint">老師開到只剩 1 個洞可以換（k = n − 2）。</p>
-      <p><button class="btn" id="sim-btn" type="button">開始模擬</button></p>
+      <h2 id="sim-title">呼呼老師的魔法：一口氣玩 10,000 局</h2>
+      <p class="story-only">「一局看不出來，交給我的電腦吧！」</p>
+      <p><button class="btn btn-big" id="sim-btn" type="button">開始！</button></p>
+      <details class="more">
+        <summary>自己調參數（樹洞數、空洞數、局數）</summary>
+        <div class="param-grid">
+          <p><label for="sim-n">樹洞數 n：<strong id="n-val">3</strong></label>
+            <input id="sim-n" type="range" min="3" max="20" step="1" value="3"></p>
+          <p><label for="sim-k">老師開幾個空洞 k：<strong id="k-val">1</strong></label>
+            <input id="sim-k" type="range" min="1" max="1" step="1" value="1"></p>
+          <p><label for="sim-runs">要玩幾局 N</label><br>
+            <select id="sim-runs">
+              <option value="100">100 局</option>
+              <option value="1000">1,000 局</option>
+              <option value="10000" selected>10,000 局</option>
+              <option value="50000">50,000 局</option>
+            </select></p>
+        </div>
+        <p class="pending" id="k-hint">k 拉到最右邊 = 老師開到只剩 1 個洞可以換。</p>
+      </details>
       <p id="sim-msg" class="feedback" aria-live="polite"></p>
       <div id="sim-out" hidden>
         <div class="rbars">
@@ -101,6 +89,19 @@
         </div>
         <p class="icon-caption" id="sim-icons-cap"></p>
         <div class="icon-row" id="sim-icons" aria-hidden="true"></div>
+
+        <!-- 揭曉前測：模擬一跑完就出現 -->
+        <div class="reveal" id="reveal" hidden>
+          <div class="reveal-nums">
+            <p><span class="pending">你剛剛覺得</span><br><span class="big-num" id="reveal-guess"></span></p>
+            <p><span class="pending">真正的答案</span><br><span class="big-num big-orange">66.7%</span></p>
+          </div>
+          <div class="talk talk-small" aria-live="polite">
+            <img id="reveal-face" class="bob" src="assets/img/squirrel.png" alt="松鼠栗栗的表情">
+            <div class="bubble"><p id="reveal-msg"></p></div>
+          </div>
+        </div>
+
         <details class="more">
           <summary>想看詳細數字（收斂圖、標準誤、信賴區間）</summary>
           <canvas id="sim-canvas" width="640" height="340" role="img"
@@ -114,35 +115,72 @@
               <tbody id="sim-rows"></tbody>
             </table>
           </div>
-          <p class="pending">網頁用瀏覽器的亂數，每次結果會略有不同；可重現的正式結果請看下面的 R 模擬。</p>
+          <p class="pending">網頁用瀏覽器的亂數，每次結果會略有不同；可重現的正式結果請看最下面的 R 模擬。</p>
         </details>
-      </div>
-    </section>
-
-    <!-- ④ 揭曉前測 -->
-    <section class="panel" id="reveal" aria-labelledby="reveal-title" hidden>
-      <h2 id="reveal-title">④ 揭曉！</h2>
-      <p id="reveal-wait"><button class="btn btn-big" id="reveal-btn" type="button">揭曉我的猜測</button></p>
-      <div id="reveal-out" hidden>
-        <div class="reveal-nums">
-          <p><span class="pending">你猜</span><br><span class="big-num" id="reveal-guess"></span></p>
-          <p><span class="pending">正確答案</span><br><span class="big-num big-orange">66.7%</span></p>
-        </div>
-        <div class="talk talk-small" aria-live="polite">
-          <img id="reveal-face" src="assets/img/squirrel.png" alt="松鼠栗栗的表情">
-          <div class="bubble"><p id="reveal-msg"></p></div>
-        </div>
       </div>
     </section>
 
     <div id="after-reveal" hidden>
 
-      <!-- ⑤ R 與 Python 的正式結果 -->
-      <section class="panel" id="r-results" aria-labelledby="r-title">
-        <h2 id="r-title">⑤ 正式驗證：R ＋ Python</h2>
-        <p class="big-line" id="r-big">載入中…</p>
+      <!-- ③ 變化題：包在劇情裡，拉一下就揭曉 -->
+      <section class="panel" id="post" aria-labelledby="post-title">
+        <h2 id="post-title">慶典彩排：5 個樹洞</h2>
+        <div class="talk talk-small">
+          <img src="assets/img/squirrel_happy.png" class="bob" alt="松鼠栗栗">
+          <div class="bubble">
+            <p class="story-only">「慶典上我要用 5 個樹洞考大家！」</p>
+            <p>老師開了 <strong>3 個空洞</strong>，只剩 1 個能換。<label for="post-range"><strong>換洞</strong>找到橡果的機會是？</label></p>
+          </div>
+        </div>
+        <div class="guess-box">
+          <p class="big-num"><span id="post-val">50</span>%</p>
+          <input id="post-range" type="range" min="0" max="100" step="1" value="50">
+          <p class="range-ends"><span>0%</span><span>100%</span></p>
+          <button class="btn" id="post-btn" type="button">決定！</button>
+        </div>
+        <div class="talk talk-small" id="post-result" aria-live="polite" hidden>
+          <img id="post-owl" class="bob" src="assets/img/owl_teacher.png" alt="呼呼老師">
+          <div class="bubble"><p id="post-msg"></p></div>
+        </div>
+      </section>
+
+      <!-- ④ 過關：徽章＋彩帶，接到下一關 -->
+      <section class="panel celebrate" id="next" aria-labelledby="next-title" hidden>
+        <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 id="next-title">橡果找到了！</h2>
+        <div class="badge-get">
+          <span class="badge badge-new"><img src="assets/img/acorn.png" alt="橡果徽章"></span>
+          <p>你拿到 <strong>橡果徽章</strong>！</p>
+        </div>
+        <p class="story-only story-link">才剛鬆一口氣，廚房就傳來小熊蜜蜜的叫聲：「生日蛋糕出包了！」</p>
+        <p class="input-row">
+          <a class="btn" href="level2_birthday.htm">前往第 2 關</a>
+          <a class="btn btn-secondary" href="summary.htm">看我的徽章</a>
+        </p>
+      </section>
+
+      <!-- ⑤ 解釋放最後：3 句，其餘收合 -->
+      <section class="panel" id="explain" aria-labelledby="explain-title">
+        <h2 id="explain-title">呼呼老師的三句話</h2>
+        <div class="talk talk-small">
+          <img src="assets/img/owl_explain.png" alt="呼呼老師拿著指示棒解說">
+          <div class="bubble">
+            <p id="explain-short">你第一次選對只有 1/3，所以不換只贏 1/3。老師知道橡果在哪、只開空洞，所以剩下那個洞拿走了另外的 2/3。直覺說 50%，是把老師當成亂開洞了。</p>
+          </div>
+        </div>
         <details class="more">
-          <summary>想看詳細數字（表 1-2、圖 1-1、圖 1-2）</summary>
+          <summary>想知道為什麼（完整解釋、統計小提醒、限制）</summary>
+          <p id="explain-pre"></p>
+          <p><strong>不換：</strong>你一開始選中的機率是 1/3。老師後來開洞，並不會改變你「當初那一下」選對的機會，所以不換只贏 1/3。</p>
+          <p><strong>換：</strong>你一開始選錯的機率是 2/3。選錯時，橡果一定在另外兩個洞之一，而老師<strong>知道答案</strong>、會刻意打開沒有橡果的那個，剩下的那個就一定是橡果。所以換洞贏 <strong>2/3 ≈ 66.7%</strong>。</p>
+          <p><strong>為什麼直覺會說 50%？</strong>「剩兩個洞，一半一半」只有在老師<strong>隨便亂開</strong>時才對。老師開洞是有資訊的：他避開了橡果。</p>
+          <p><strong>推廣：</strong>有 n 個洞、老師開 k 個空洞時，換洞贏的機率是 (n − 1) ÷ [n × (n − 1 − k)]；老師開到只剩一個洞時，就是 (n − 1) ÷ n。</p>
+          <p><strong>統計小提醒：</strong>模擬 N 次的估計值會在理論值附近跳動，跳動大小用標準誤 SE = √(p(1 − p) ÷ N) 表示；估計值 ± 1.96 SE 就是 95% 信賴區間。<span id="cov-sentence"></span></p>
+          <p><strong>限制：</strong>這裡假設老師一定會開空洞、一定讓你換，而且換的時候在剩下的洞中隨機挑。如果老師只在你選對時才讓你換，答案就不一樣了。</p>
+        </details>
+        <details class="more" id="r-results">
+          <summary>想看驗證證據（R 模擬與 Python 精確值：表 1-2、圖 1-1、圖 1-2）</summary>
+          <p class="big-line" id="r-big">載入中…</p>
           <p id="r-intro">本組用 R 各模擬 10,000 局（固定亂數種子，可以重現），再用 Python 列出所有可能情況、算出精確分數來核對。</p>
           <div class="table-scroll">
             <table>
@@ -164,61 +202,6 @@
             <figcaption id="cov-caption">圖 1-2　95% 信賴區間的涵蓋率（重複 1,000 次、每次 N = 1,000，本組 R 模擬）。</figcaption>
           </figure>
         </details>
-      </section>
-
-      <!-- ⑥ 呼呼老師解釋：一次一句 -->
-      <section class="panel" id="explain" aria-labelledby="explain-title">
-        <h2 id="explain-title">⑥ 呼呼老師解釋</h2>
-        <div class="talk">
-          <img src="assets/img/owl_explain.png" alt="呼呼老師拿著指示棒解說">
-          <div class="bubble">
-            <p id="explain-line" aria-live="polite"></p>
-            <button class="btn-next" id="explain-next" type="button">下一句 ▸</button>
-          </div>
-        </div>
-        <details class="more">
-          <summary>看完整文字版</summary>
-          <p id="explain-pre"></p>
-          <p><strong>不換：</strong>你一開始選中的機率是 1/3。老師後來開洞，並不會改變你「當初那一下」選對的機會，所以不換只贏 1/3。</p>
-          <p><strong>換：</strong>你一開始選錯的機率是 2/3。選錯時，橡果一定在另外兩個洞之一，而老師<strong>知道答案</strong>、會刻意打開沒有橡果的那個，剩下的那個就一定是橡果。所以換洞贏 <strong>2/3 ≈ 66.7%</strong>。</p>
-          <p><strong>為什麼直覺會說 50%？</strong>「剩兩個洞，一半一半」只有在老師<strong>隨便亂開</strong>時才對。老師開洞是有資訊的：他避開了橡果。</p>
-          <p><strong>推廣：</strong>有 n 個洞、老師開 k 個空洞時，換洞贏的機率是 (n − 1) ÷ [n × (n − 1 − k)]；老師開到只剩一個洞時，就是 (n − 1) ÷ n。</p>
-          <p><strong>統計小提醒：</strong>模擬 N 次的估計值會在理論值附近跳動，跳動大小用標準誤 SE = √(p(1 − p) ÷ N) 表示；估計值 ± 1.96 SE 就是 95% 信賴區間。<span id="cov-sentence"></span></p>
-          <p><strong>限制：</strong>這裡假設老師一定會開空洞、一定讓你換，而且換的時候在剩下的洞中隨機挑。如果老師只在你選對時才讓你換，答案就不一樣了。</p>
-        </details>
-      </section>
-
-      <!-- ⑦ 後測 -->
-      <section class="panel" id="post" aria-labelledby="post-title">
-        <h2 id="post-title">⑦ 變化題</h2>
-        <p>現在有 <strong>5 個樹洞</strong>，老師開了 <strong>3 個空洞</strong>，只剩 1 個能換。<strong>換洞</strong>贏的機率是？</p>
-        <div class="guess-box">
-          <p class="big-num"><span id="post-val">50</span>%</p>
-          <label class="visually-hidden" for="post-range">我的答案：換洞贏的機率（0 到 100%）</label>
-          <input id="post-range" type="range" min="0" max="100" step="1" value="50">
-          <p class="range-ends"><span>0%</span><span>100%</span></p>
-          <button class="btn" id="post-btn" type="button">就是這個！</button>
-        </div>
-        <div class="talk talk-small" aria-live="polite">
-          <img id="post-owl" src="assets/img/owl_teacher.png" alt="呼呼老師">
-          <div class="bubble">
-            <p id="post-msg">提示：第一次選錯的機會是多少？</p>
-            <p class="confirm-row" id="post-confirm" hidden>
-              <button class="btn" id="post-yes" type="button">確定！</button>
-              <button class="btn btn-secondary" id="post-no" type="button">再想想</button>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel" id="next" aria-labelledby="next-title" hidden>
-        <h2 id="next-title">完成第 1 關！</h2>
-        <div class="badge-get">
-          <span class="badge"><img src="assets/img/acorn.png" alt="橡果徽章"></span>
-          <p>你拿到 <strong>橡果徽章</strong> 了！</p>
-        </div>
-        <p><a class="btn" href="summary.htm">到總結頁看徽章和直覺</a></p>
-        <p><a href="game.htm">回關卡選單，挑戰下一關</a></p>
       </section>
     </div>
   </div>

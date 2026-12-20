@@ -40,6 +40,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .hero img.banner { display: block; width: min(90%, 520px); margin: 0 auto 0.5rem; }
 .hero h1 { margin: 0.5rem 0; color: var(--forest); font-size: 2rem; }
 .hero p { max-width: 40em; margin: 0.5rem auto 1.25rem; }
+.hero .story-open { font-size: 1.15rem; margin-bottom: 0.4rem; }
 
 /* 按鈕：至少 44×44 px */
 .btn {
@@ -169,8 +170,6 @@ video { display: block; width: 100%; height: auto; background: #000; border-radi
 .bubble { position: relative; flex: 1; background: #fff; border: 3px solid var(--forest); border-radius: 18px; padding: 0.7rem 1rem; font-size: 1.1rem; }
 .bubble::before { content: ""; position: absolute; left: -14px; bottom: 18px; border: 7px solid transparent; border-right: 10px solid var(--forest); }
 .bubble p { margin: 0.2rem 0; }
-.btn-next { min-height: 44px; margin-top: 0.4rem; padding: 0.3rem 1rem; border: 2px solid var(--forest); border-radius: 999px; background: #e6efe9; color: var(--forest); font-size: 1rem; cursor: pointer; }
-.confirm-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem !important; }
 .guess-box { text-align: center; max-width: 30rem; margin: 0 auto; }
 .big-num { font-size: 2.6rem; font-weight: bold; color: var(--forest); line-height: 1.2; margin: 0.2rem 0; font-variant-numeric: tabular-nums; }
 .big-orange { color: var(--orange); }
@@ -212,6 +211,53 @@ details.more[open] { padding-bottom: 0.8rem; }
   .big-num { font-size: 2.2rem; }
   .rbar { grid-template-columns: 2.6em 1fr 4em; }
   .icon-row img { width: 30px; height: 30px; }
+}
+
+/* ---- vibe coding 第 2 輪：劇情、跳過劇情、CSS 動畫 ---- */
+.level-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 1rem; }
+.level-top .step-label { margin: 0; }
+.btn-skip { min-height: 44px; padding: 0.3rem 1rem; border: 2px solid var(--muted); border-radius: 999px; background: #fff; color: var(--muted); font-size: 0.95rem; cursor: pointer; }
+.skip-story .story-only { display: none !important; }
+.story-link { font-size: 1.1rem; color: var(--bark); margin: 0.3rem 0 0.8rem; }
+.ask { background: #f4f8f3; border: 2px solid var(--leaf); border-radius: var(--radius); padding: 0.8rem 1rem; margin: 0.8rem auto; }
+.ask-q { font-size: 1.15rem; font-weight: bold; color: var(--forest); margin: 0; }
+.choice-row { justify-content: center; margin: 0.8rem 0; }
+.choice-row .btn { min-width: 8em; font-size: 1.2rem; }
+.reveal { margin-top: 1rem; padding-top: 0.6rem; border-top: 2px dashed #ddd; }
+
+/* 角色輕輕上下跳 */
+@keyframes fpa-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.bob { animation: fpa-bob 2.2s ease-in-out infinite; }
+/* 樹洞：老師打開時先晃一下 */
+@keyframes fpa-shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-4deg); } 40% { transform: rotate(4deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
+.hole-open { animation: fpa-shake 0.5s ease-in-out; }
+/* 橡果彈出來 */
+@keyframes fpa-pop-up { 0% { transform: scale(0.85); background-position: center 70px; } 60% { transform: scale(1.06); background-position: center 10px; } 100% { transform: scale(1); background-position: center 24px; } }
+.hole-acorn { animation: fpa-pop-up 0.6s cubic-bezier(.3,1.6,.5,1); }
+/* 數字跳出來 */
+@keyframes fpa-pop { 0% { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); } }
+.pop { display: inline-block; animation: fpa-pop 0.55s cubic-bezier(.3,1.6,.5,1); }
+.pop-in { animation: fpa-pop 0.4s cubic-bezier(.3,1.6,.5,1) both; }
+/* 徽章與彩帶 */
+.celebrate { position: relative; overflow: hidden; }
+.badge-new { animation: fpa-pop 0.8s cubic-bezier(.3,1.6,.5,1) 0.2s both; }
+.confetti { position: absolute; inset: 0; pointer-events: none; }
+.confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; opacity: 0; animation: fpa-fall 2.4s ease-in forwards; }
+@keyframes fpa-fall { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0; transform: translateY(260px) rotate(540deg); } }
+.confetti i:nth-child(4n+1) { background: #E69F00; } .confetti i:nth-child(4n+2) { background: #0072B2; }
+.confetti i:nth-child(4n+3) { background: #D55E00; } .confetti i:nth-child(4n) { background: #2e7d5b; }
+.confetti i:nth-child(1) { left: 4%; animation-delay: 0s; }    .confetti i:nth-child(2) { left: 10%; animation-delay: .3s; }
+.confetti i:nth-child(3) { left: 17%; animation-delay: .1s; }  .confetti i:nth-child(4) { left: 23%; animation-delay: .5s; }
+.confetti i:nth-child(5) { left: 30%; animation-delay: .2s; }  .confetti i:nth-child(6) { left: 36%; animation-delay: .6s; }
+.confetti i:nth-child(7) { left: 43%; animation-delay: .05s; } .confetti i:nth-child(8) { left: 49%; animation-delay: .4s; }
+.confetti i:nth-child(9) { left: 56%; animation-delay: .15s; } .confetti i:nth-child(10) { left: 62%; animation-delay: .55s; }
+.confetti i:nth-child(11) { left: 69%; animation-delay: .25s; } .confetti i:nth-child(12) { left: 75%; animation-delay: .45s; }
+.confetti i:nth-child(13) { left: 82%; animation-delay: .1s; } .confetti i:nth-child(14) { left: 88%; animation-delay: .35s; }
+.confetti i:nth-child(15) { left: 93%; animation-delay: .2s; } .confetti i:nth-child(16) { left: 97%; animation-delay: .5s; }
+/* 系統設定「減少動態效果」：全部關閉 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .confetti { display: none; }
 }
 
 /* 方法與結果頁 */
