@@ -42,6 +42,9 @@
 | T34 | 正式角色圖放入後：30 張 PNG 格式與引用（新增 `test_old_svg_placeholders_deleted`、`test_every_character_image_is_used`）；首頁與四關無頭 Edge 截圖人工檢視 | 30 張都是有效 PNG、每張都有網頁引用（`blackboard` 原本未被引用，改為解釋段落標題圖示後通過）；截圖中圖都正常顯示、透明背景正確 | 通過 |
 | T35 | 全部 pytest（2026-12-20 正式角色圖放入後） | 409 passed、1 skipped（影片尚未放入）；交件模式 4 failed、84 passed（皆為交件檔尚未放入） | 通過 |
 | T36 | 成果包（正式角色圖放入後） | 155 個檔案、受限 2 列、ZIP 23.00 MB（原 0.78 MB，增加的是圖檔），解壓核對 SHA-256 全部相符 | 通過 |
+| T37 | 縮圖後的圖檔檢查：30 張尺寸與透明通道；首頁與第 3 關截圖人工檢視 | 29 張 512×512（`title_banner` 裁邊後 512×179）、`bg_forest` 1600×900，全部色彩型態 6（含透明通道）；合計 4.65 MB；畫質正常，首頁上方留白消失 | 通過 |
+| T38 | 全部 pytest（縮圖後） | 409 passed、1 skipped（影片尚未放入）；交件模式 4 failed、84 passed（皆為交件檔尚未放入） | 通過 |
+| T39 | 成果包（縮圖後） | 155 個檔案、受限 2 列、ZIP 5.31 MB，解壓核對 SHA-256 全部相符 | 通過 |
 
 ## 執行紀錄
 
@@ -574,4 +577,14 @@ FAILED python/tests/test_site_files.py::test_video_file_is_valid_mp4_when_presen
 成果包：dist/G05/（155 個檔案）
 manifest：dist/G05_manifest.csv（公開 155 列、受限 2 列）
 ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（23.00 MB），解壓核對 SHA-256 全部相符
+```
+
+### 2026-12-20 縮圖後：pytest、交件模式、成果包
+
+```
+409 passed, 1 skipped in 45.48s
+（FPA_RELEASE=1 test_site_files.py）4 failed, 84 passed in 9.36s
+成果包：dist/G05/（155 個檔案）
+manifest：dist/G05_manifest.csv（公開 155 列、受限 2 列）
+ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（5.31 MB），解壓核對 SHA-256 全部相符
 ```

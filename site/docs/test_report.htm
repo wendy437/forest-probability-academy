@@ -248,6 +248,24 @@
 <td>155 個檔案、受限 2 列、ZIP 23.00 MB（原 0.78 MB，增加的是圖檔），解壓核對 SHA-256 全部相符</td>
 <td>通過</td>
 </tr>
+<tr>
+<td>T37</td>
+<td>縮圖後的圖檔檢查：30 張尺寸與透明通道；首頁與第 3 關截圖人工檢視</td>
+<td>29 張 512×512（<code>title_banner</code> 裁邊後 512×179）、<code>bg_forest</code> 1600×900，全部色彩型態 6（含透明通道）；合計 4.65 MB；畫質正常，首頁上方留白消失</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>T38</td>
+<td>全部 pytest（縮圖後）</td>
+<td>409 passed、1 skipped（影片尚未放入）；交件模式 4 failed、84 passed（皆為交件檔尚未放入）</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>T39</td>
+<td>成果包（縮圖後）</td>
+<td>155 個檔案、受限 2 列、ZIP 5.31 MB，解壓核對 SHA-256 全部相符</td>
+<td>通過</td>
+</tr>
 </tbody>
 </table>
 <h2 id="執行紀錄">執行紀錄</h2>
@@ -709,6 +727,13 @@ FAILED python/tests/test_site_files.py::test_video_file_is_valid_mp4_when_presen
 <pre><code>成果包：dist/G05/（155 個檔案）
 manifest：dist/G05_manifest.csv（公開 155 列、受限 2 列）
 ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（23.00 MB），解壓核對 SHA-256 全部相符
+</code></pre>
+<h3 id="2026-12-20-縮圖後-pytest-交件模式-成果包">2026-12-20 縮圖後：pytest、交件模式、成果包</h3>
+<pre><code>409 passed, 1 skipped in 45.48s
+（FPA_RELEASE=1 test_site_files.py）4 failed, 84 passed in 9.36s
+成果包：dist/G05/（155 個檔案）
+manifest：dist/G05_manifest.csv（公開 155 列、受限 2 列）
+ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（5.31 MB），解壓核對 SHA-256 全部相符
 </code></pre>
 </main>
 

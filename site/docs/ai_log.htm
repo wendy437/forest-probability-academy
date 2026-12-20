@@ -499,6 +499,46 @@
 <li>已刪除的個資或敏感欄位類型：無。</li>
 <li>公開摘要與私密紀錄位置：同第 1 筆。</li>
 </ul>
+<hr>
+<h2 id="第-9-筆-2026-12-20-角色圖縮圖與標題圖裁邊">第 9 筆｜2026-12-20：角色圖縮圖與標題圖裁邊</h2>
+<h3 id="工具與任務_8">工具與任務</h3>
+<ul>
+<li>日期：2026-12-20</li>
+<li>工具／模型：Claude Code（VS Code 擴充套件）；Claude Opus 5.5（<code>claude-opus-5-5</code>）</li>
+<li>操作者：許伃萱</li>
+<li>任務：依本人同意縮小圖檔，裁掉 <code>title_banner.png</code> 上下透明邊，重跑測試、重新打包，licenses 註明已縮圖</li>
+<li>費用或 API 依賴：Claude 訂閱方案（付費）；未使用外部 API；沒有安裝套件（Pillow 未安裝，改用 Windows 內建的 .NET System.Drawing），沒有網路傳送</li>
+</ul>
+<h3 id="輸入與回應_8">輸入與回應</h3>
+<ul>
+<li>提示原文：「同意縮小圖檔：把 site/assets/img/ 裡除了 bg_forest.png 以外的 29 張縮成 512×512，bg_forest.png 縮到寬 1600、維持比例，全部保留透明背景。原始大圖我自己在別處有備份，可以直接覆寫。優先使用已安裝的工具；如果需要安裝套件，只同意在 .venv 安裝 Pillow。縮完重跑測試、重新打包，並在 licenses.md 註明已縮圖。首頁標題圖上方留白偏多，請裁掉 title_banner.png 上下的透明邊。做完 commit 即可。」</li>
+<li>提供的資料類型：無個資</li>
+<li>主要回應（AI 實際做的事）：</li>
+<li>以 PowerShell 呼叫 .NET System.Drawing（高品質雙立方插值、32 位元含透明通道）就地覆寫：28 張角色與道具圖（含 <code>blackboard</code>）1254×1254 → 512×512；<code>bg_forest</code> 1672×941 → 1600×900。</li>
+<li><code>title_banner</code> 原為 1536×1024（非正方形），直接縮成 512×512 會變形：先找出不透明像素範圍（第 231–750 列，上下各留 8 px），裁成 1536×536，再等比例縮為 512×179（網頁顯示寬度上限 520 px）。這是對「29 張縮成 512×512」的調整，請本人確認。</li>
+<li>30 張合計 24.75 MB → 4.65 MB；<code>bg_forest</code> 因改存為含透明通道的格式，由 599 KB 略增為 639 KB。</li>
+<li>第一次執行時 <code>title_banner</code> 的裁切計算出錯（例外，檔案未被寫入），改用另一段程式重算範圍後完成。</li>
+<li>更新 licenses、README、test_report T37–T39、todo_for_me、CHANGELOG、本筆。</li>
+<li>對話或檔案連結：<code>docs/transcripts/stage1_development.md</code>（下次重新匯出時納入）</li>
+</ul>
+<h3 id="人類判斷_8">人類判斷</h3>
+<ul>
+<li>原先想法：（待本人填寫）</li>
+<li>接受的內容與理由：（待本人填寫）</li>
+<li>修改或拒絕的內容與理由：（待本人填寫）</li>
+<li>我自己的驗證方式：（待本人填寫）</li>
+</ul>
+<h3 id="驗證與修正_8">驗證與修正</h3>
+<ul>
+<li>使用的獨立證據：逐張檢查 PNG 標頭（尺寸、色彩型態 6＝含透明通道）；首頁與第 3 關無頭 Edge 截圖人工檢視（畫質正常、首頁上方留白消失）；pytest 409 passed、1 skipped；交件模式 4 failed（皆為交件檔尚未放入）；make_package ZIP 5.31 MB、解壓核對 SHA-256 全部相符（<code>test_report.md</code> T37–T39）。</li>
+<li>預期與實際結果：符合預期。</li>
+<li>修改前後與 commit：本筆所在 commit（縮圖前的版本在 <code>4fd45d7</code>）</li>
+</ul>
+<h3 id="公開處理_8">公開處理</h3>
+<ul>
+<li>已刪除的個資或敏感欄位類型：無。</li>
+<li>公開摘要與私密紀錄位置：同第 1 筆。</li>
+</ul>
 </main>
 
 <footer class="site-footer">
