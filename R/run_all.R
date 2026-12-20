@@ -10,7 +10,7 @@ cat("開始執行：", format(Sys.time()), "\n")
 source("level1_monty.R")
 # 之後完成的關卡依序加在這裡：
 source("level2_birthday.R")
-# source("level3_coupon.R")
+source("level3_coupon.R")
 
 # 記錄執行環境（R 版本、作業系統、亂數方法、套件版本）
 dir.create("output", showWarnings = FALSE)
