@@ -13,7 +13,7 @@ import math
 from fractions import Fraction
 from pathlib import Path
 
-from forest_prob import monty
+from forest_prob import birthday, monty
 
 RESULT_COLUMNS = ["level", "scenario", "n", "k", "d", "n_sim",
                   "estimate", "se", "ci_low", "ci_high", "theory", "seed"]
@@ -27,6 +27,9 @@ LEVEL_FILES = {
     1: {"csv": "level1_monty.csv",
         "figures": ["level1_convergence.png", "level1_coverage.png"],
         "coverage": "level1_coverage.csv"},
+    2: {"csv": "level2_birthday.csv",
+        "figures": ["level2_convergence.png", "level2_coverage.png", "level2_curve.png"],
+        "coverage": "level2_coverage.csv"},
 }
 PROBABILITY_LEVELS = {1, 2, 4}   # 第 3 關是「平均罐數」，不是機率
 
@@ -145,6 +148,13 @@ def exact_value(row):
         if scenario == "switch":
             return switch
         raise ValidationError(f"第 1 關沒有情境 {scenario!r}")
+    if level == 2:
+        if scenario != "shared":
+            raise ValidationError(f"第 2 關沒有情境 {scenario!r}")
+        k, d = row["k"], row["d"]
+        if d ** k <= birthday.ENUMERATION_LIMIT:
+            return birthday.enumerate_prob(k, d)     # 小情境：窮舉
+        return birthday.p_shared(k, d)               # 大情境：精確分數公式
     raise ValidationError(f"第 {level} 關的 Python 精確值尚未實作")
 
 
@@ -198,18 +208,20 @@ def read_coverage(level, output_dir):
     return rate, 0.935 <= rate <= 0.965
 
 
-def validate_level(level, r_root):
+def validate_level(level, r_root, csv_path=None):
     """跑完一關的所有檢查。
 
+    csv_path：要檢查的 csv（預設為 R/output/ 中該關的檔案；skill 檢查 fixtures 時可另外指定）。
     回傳 dict：rows、columns、ranges、comparisons、figures、coverage、ok。
     欄位或範圍失敗時不做交叉驗證（直接停止）。
     """
     if level not in LEVEL_FILES:
         raise ValidationError(f"第 {level} 關尚未設定檔案位置")
     r_root = Path(r_root)
-    csv_path = r_root / "output" / LEVEL_FILES[level]["csv"]
+    csv_path = Path(csv_path) if csv_path else r_root / "output" / LEVEL_FILES[level]["csv"]
     header, rows = read_results(csv_path)
-    report = {"level": level, "csv_path": csv_path, "rows": rows,
+    custom_csv = csv_path != r_root / "output" / LEVEL_FILES[level]["csv"]
+    report = {"level": level, "csv_path": csv_path, "rows": rows, "custom_csv": custom_csv,
               "columns": check_columns(header, rows), "ranges": [],
               "comparisons": [], "figures": [], "coverage": None}
     if report["columns"]:
@@ -220,11 +232,13 @@ def validate_level(level, r_root):
         report["ok"] = False
         return report
     report["comparisons"] = cross_validate(rows)
+    rows_ok = all(c["pass_4se"] and c["r_theory_matches"] for c in report["comparisons"])
+    if custom_csv:
+        # 檢查的是指定的 csv（例如 fixtures）：圖檔與涵蓋率屬於正式 R 輸出，不適用
+        report["ok"] = rows_ok
+        return report
     report["figures"] = check_figures(level, r_root / "figures")
     report["coverage"] = read_coverage(level, r_root / "output")
-    report["ok"] = (all(c["pass_4se"] and c["r_theory_matches"]
-                        for c in report["comparisons"])
-                    and not report["figures"]
-                    and report["coverage"] is not None
-                    and report["coverage"][1])
+    report["ok"] = (rows_ok and not report["figures"]
+                    and report["coverage"] is not None and report["coverage"][1])
     return report

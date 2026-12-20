@@ -75,8 +75,9 @@ def markdown_report(report):
         lines.append("- 結論：必須停止並修正")
         return "\n".join(lines)
     n_pass = sum(c["pass_4se"] for c in comps)
-    failed = [f"{c['scenario']}(n={c['n']},k={c['k']},d={c['d']})"
-              for c in comps if not c["pass_4se"]]
+    def key(c):
+        return ",".join(f"{x}={c[x]}" for x in ("n", "k", "d") if c[x] is not None)
+    failed = [f"{c['scenario']}({key(c)})" for c in comps if not c["pass_4se"]]
     lines.append(f"- 交叉驗證：{n_pass}/{len(comps)} 通過；失敗列："
                  + ("無" if not failed else "、".join(failed)))
     bad_theory = [c["scenario"] for c in comps if not c["r_theory_matches"]]
@@ -84,20 +85,26 @@ def markdown_report(report):
                  + ("是" if not bad_theory else "否（" + "、".join(bad_theory) + "）"))
     n_cover = sum(c["ci_contains_theory"] for c in comps)
     lines.append(f"- 95% CI 包含理論值：{n_cover}/{len(comps)}（參考）")
-    lines.append("- 圖檔檢查：" + ("通過" if not report["figures"]
-                               else "失敗（" + "；".join(report["figures"]) + "）"))
-    cov = report["coverage"]
-    lines.append("- 涵蓋率：" + ("找不到結果檔" if cov is None else
-                              f"{cov[0]:.3f}（{'在' if cov[1] else '不在'} 93.5%–96.5%）"))
+    if report.get("custom_csv"):
+        lines.append("- 圖檔檢查：不適用（檢查的是指定的 csv，不是 R/output/ 的正式輸出）")
+        lines.append("- 涵蓋率：不適用（同上）")
+    else:
+        lines.append("- 圖檔檢查：" + ("通過" if not report["figures"]
+                                   else "失敗（" + "；".join(report["figures"]) + "）"))
+        cov = report["coverage"]
+        lines.append("- 涵蓋率：" + ("找不到結果檔" if cov is None else
+                                  f"{cov[0]:.3f}（{'在' if cov[1] else '不在'} 93.5%–96.5%）"))
     lines.append("")
     lines.append("| 情境 | n | k | d | R 估計值 | SE | Python 精確值 | 差距/SE | 4·SE 內 | CI 含理論值 |")
     lines.append("|---|---|---|---|---|---|---|---|---|---|")
     for c in comps:
-        d = "—" if c["d"] is None else c["d"]
-        k = "—" if c["k"] is None else c["k"]
-        lines.append(f"| {c['scenario']} | {c['n']} | {k} | {d} | "
+        n, k, d = ("—" if c[x] is None else c[x] for x in ("n", "k", "d"))
+        frac = c["python_fraction"]
+        if len(frac) > 15:                     # 分子分母太長時只顯示小數（完整分數在 csv）
+            frac = "精確分數"
+        lines.append(f"| {c['scenario']} | {n} | {k} | {d} | "
                      f"{c['r_estimate']:.4f} | {c['se']:.4f} | "
-                     f"{c['python_fraction']} ≈ {c['python_exact']:.4f} | "
+                     f"{frac} ≈ {c['python_exact']:.4f} | "
                      f"{c['diff_over_se']:+.2f} | "
                      f"{'是' if c['pass_4se'] else '否'} | "
                      f"{'是' if c['ci_contains_theory'] else '否'} |")
@@ -114,14 +121,16 @@ def main(argv=None):
                         help="R 資料夾（內含 output/ 與 figures/）")
     parser.add_argument("--out", default=str(HERE / "output" / "cross_validation.csv"),
                         help="比對結果輸出檔")
+    parser.add_argument("--csv", default=None,
+                        help="改檢查指定的 csv（例如 fixtures 壞檔）；指定時不寫出比對檔")
     args = parser.parse_args(argv)
     try:
-        report = validate_level(args.level, args.r_root)
+        report = validate_level(args.level, args.r_root, csv_path=args.csv)
     except ValidationError as e:
         print(f"檢查失敗，停止：{e}")
         return 1
     print(markdown_report(report))
-    if report["comparisons"]:
+    if report["comparisons"] and args.csv is None:
         write_output(args.level, report["comparisons"], Path(args.out))
     return 0 if report["ok"] else 1
 

@@ -14,3 +14,4 @@
 | `bad_ci_reversed.csv` | ci_low 與 ci_high 對調 | 範圍檢查 |
 | `bad_seed.csv` | seed = 42 | 範圍檢查 |
 | `bad_far_from_theory.csv` | 換洞估計 0.5（理論 2/3），差 33 個 SE | 交叉驗證 |
+| `bad_level2_se0_mismatch.csv` | 第 2 關：SE = 0 但 k > d 的估計值是 0.9998（應為 1）、k = 23 的估計值是 0（應約 0.507）；k = 1 那列是正確的 | 交叉驗證（SE = 0 要求完全相等） |

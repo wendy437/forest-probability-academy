@@ -11,7 +11,7 @@ from forest_prob import validate
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 R_ROOT = REPO_ROOT / "R"
-DONE_LEVELS = [1]          # 已完成 R 模擬的關卡；完成新關卡時加進來
+DONE_LEVELS = [1, 2]          # 已完成 R 模擬的關卡；完成新關卡時加進來
 
 
 # ---------- 一般：真實 R 輸出 ----------
@@ -155,6 +155,42 @@ def test_cross_validation_output_file():
     path = REPO_ROOT / "python" / "output" / "cross_validation.csv"
     assert path.exists(), "請先執行 python/cross_validate.py --level 1"
     with path.open(encoding="utf-8", newline="") as f:
-        rows = [r for r in csv.DictReader(f) if r["level"] == "1"]
-    assert len(rows) == 8
-    assert all(r["pass_4se"] == "TRUE" for r in rows)
+        rows = list(csv.DictReader(f))
+    counts = {"1": 8, "2": 9}
+    for level, n in counts.items():
+        level_rows = [r for r in rows if r["level"] == level]
+        assert len(level_rows) == n, f"第 {level} 關應有 {n} 列"
+        assert all(r["pass_4se"] == "TRUE" for r in level_rows)
+
+
+# ---------- 第 2 關：SE = 0 的邊界列 ----------
+def test_level2_boundary_rows_are_exact():
+    """k = 1（必為 0）與 k > d（必為 1）兩列：SE = 0，R 估計值必須和精確值完全相等。"""
+    report = validate.validate_level(2, R_ROOT)
+    boundary = [c for c in report["comparisons"] if c["se"] == 0]
+    assert {(c["k"], c["d"]) for c in boundary} == {(1, 365), (8, 7)}
+    assert all(c["pass_4se"] and c["diff"] == 0 for c in boundary)
+
+
+def test_level2_bad_se0_fixture_fails():
+    """SE = 0 但數值不等於精確值（0.9998 ≠ 1、0 ≠ 0.507）要判失敗；正確的 k = 1 列要通過。"""
+    _, rows = validate.read_results(FIXTURES / "bad_level2_se0_mismatch.csv")
+    result = {(c["k"], c["d"]): c["pass_4se"] for c in validate.cross_validate(rows)}
+    assert result == {(1, 365): True, (8, 7): False, (23, 365): False}
+
+
+def test_cli_csv_option_checks_fixture_without_writing(tmp_path, capsys):
+    out = tmp_path / "cv.csv"
+    code = cross_validate.main(["--level", "2", "--csv", str(FIXTURES / "bad_level2_se0_mismatch.csv"),
+                                "--out", str(out)])
+    assert code == 1
+    assert "必須停止並修正" in capsys.readouterr().out
+    assert not out.exists()
+
+
+def test_cli_csv_option_marks_figures_not_applicable(capsys):
+    """檢查指定 csv 時，圖檔與涵蓋率不可沿用正式 R 輸出的結果（D05）。"""
+    cross_validate.main(["--level", "2", "--csv", str(FIXTURES / "bad_level2_se0_mismatch.csv")])
+    out = capsys.readouterr().out
+    assert "圖檔檢查：不適用" in out and "涵蓋率：不適用" in out
+    assert "n=None" not in out

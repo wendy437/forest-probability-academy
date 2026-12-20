@@ -36,6 +36,14 @@
 - **AI 建議、人工判斷與修改前後**：在 `style.css` 加上 `[hidden] { display: none !important; }`。
 - **修正版本、重新測試與結果**：重新截圖確認按鈕已隱藏；pytest 102 項通過。限制：CSS 顯示問題仍需人工在實機確認（T09）。
 
+## D05｜skill 檢查 fixtures 時，圖檔與涵蓋率沿用正式輸出的結果
+
+- **錯誤編號／日期／發現人**：D05／2026-12-20／Claude Code（AI）執行 skill 案例 3 時發現
+- **重現輸入、預期結果與依據**：`cross_validate.py --level 2 --csv python/tests/fixtures/bad_level2_se0_mismatch.csv`；預期：報告只描述這個 csv，圖檔與涵蓋率不適用（SKILL.md 步驟 4 是針對正式 R 輸出）
+- **實際結果、影響與根本原因**：報告顯示「圖檔檢查：通過」「涵蓋率：0.946」，那是 `R/figures`、`R/output` 正式檔案的結果，不是壞檔的。結論欄仍正確顯示「必須停止並修正」（交叉驗證失敗），但這兩行會誤導讀者。原因：新增 `--csv` 時只換了 csv 路徑，圖檔與涵蓋率仍從預設的 R 資料夾讀取。
+- **AI 建議、人工判斷與修改前後**：指定 `--csv` 時不做圖檔與涵蓋率檢查，報告標「不適用」，是否通過只看該 csv 的欄位、範圍與交叉驗證；同時把失敗列的 `n=None` 改成不顯示。
+- **修正版本、重新測試與結果**：新增測試 `test_cli_csv_option_marks_figures_not_applicable`；重跑案例 3 三個壞檔都回報失敗、圖檔與涵蓋率標「不適用」；pytest 194 passed、1 skipped。
+
 ---
 
 ## 範本

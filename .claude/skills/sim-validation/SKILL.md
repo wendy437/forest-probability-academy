@@ -24,7 +24,7 @@ description: 檢查森林機率學院某一關的 R 模擬結果是否可信（�
 ## 執行步驟
 1. **欄位檢查**：欄位名稱與順序完全符合規格；無缺值；以 `level+scenario+n+k+d` 為鍵，不可重複。
 2. **範圍檢查**：機率題 `estimate` 在 [0, 1]；`se ≥ 0`；`ci_low ≤ estimate ≤ ci_high`；`seed = 115007`；`n_sim > 0`。
-3. **交叉驗證**：執行 `.venv/Scripts/python.exe python/cross_validate.py --level <level>`。
+3. **交叉驗證**：執行 `.venv/Scripts/python.exe python/cross_validate.py --level <level>`；若 `csv_path` 不是 `R/output/` 的正式檔（例如 fixtures），加上 `--csv <csv_path>`（此時不寫出比對檔）。
    - 一般列：|R 估計值 − Python 精確值| ≤ 4·SE。
    - SE = 0 的列（理論機率為 0 或 1）：要求完全相等。
    - 另外列出理論值是否落在 95% CI 內（僅供參考，約 5% 不包含屬正常）。
