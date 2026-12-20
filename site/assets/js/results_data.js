@@ -273,6 +273,92 @@ window.FPA_RESULTS = {
       },
       "csv": "R/output/level2_birthday.csv",
       "csv_sha256": "ac586761f78b01575cbb2f36415ea61261115bac656104af38b469dcf2fa33f9"
+    },
+    "3": {
+      "rows": [
+        {
+          "scenario": "mean",
+          "n": 1,
+          "k": null,
+          "d": null,
+          "n_sim": 10000,
+          "estimate": 1.0,
+          "se": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "theory": 1.0,
+          "python_fraction": "1",
+          "pass_4se": true
+        },
+        {
+          "scenario": "mean",
+          "n": 2,
+          "k": null,
+          "d": null,
+          "n_sim": 10000,
+          "estimate": 2.9897,
+          "se": 0.0143352691287642,
+          "ci_low": 2.96160287250762,
+          "ci_high": 3.01779712749238,
+          "theory": 3.0,
+          "python_fraction": "3",
+          "pass_4se": true
+        },
+        {
+          "scenario": "mean",
+          "n": 6,
+          "k": null,
+          "d": null,
+          "n_sim": 10000,
+          "estimate": 14.6468,
+          "se": 0.0621400926545134,
+          "ci_low": 14.5250054183972,
+          "ci_high": 14.7685945816028,
+          "theory": 14.7,
+          "python_fraction": "147/10",
+          "pass_4se": true
+        },
+        {
+          "scenario": "mean",
+          "n": 10,
+          "k": null,
+          "d": null,
+          "n_sim": 10000,
+          "estimate": 29.1801,
+          "se": 0.111497486823501,
+          "ci_low": 28.9615649258259,
+          "ci_high": 29.3986350741741,
+          "theory": 29.2896825396825,
+          "python_fraction": "7381/252",
+          "pass_4se": true
+        },
+        {
+          "scenario": "mean",
+          "n": 20,
+          "k": null,
+          "d": null,
+          "n_sim": 10000,
+          "estimate": 72.1262,
+          "se": 0.239655483624062,
+          "ci_low": 71.6564752520968,
+          "ci_high": 72.5959247479032,
+          "theory": 71.9547931428736,
+          "python_fraction": "279175675/3879876",
+          "pass_4se": true
+        }
+      ],
+      "coverage": {
+        "rate": 0.958,
+        "n_sim": 1000,
+        "n_rep": 1000
+      },
+      "figures": {
+        "convergence": "assets/img/r_level3_convergence.png",
+        "coverage": "assets/img/r_level3_coverage.png",
+        "histogram": "assets/img/r_level3_histogram.png"
+      },
+      "csv": "R/output/level3_coupon.csv",
+      "csv_sha256": "5303f7fdbf3913d386301fd7dde051689fea15451129533ac8615e3842b9f549"
     }
   }
 };

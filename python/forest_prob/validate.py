@@ -13,7 +13,7 @@ import math
 from fractions import Fraction
 from pathlib import Path
 
-from forest_prob import birthday, monty
+from forest_prob import birthday, coupon, monty
 
 RESULT_COLUMNS = ["level", "scenario", "n", "k", "d", "n_sim",
                   "estimate", "se", "ci_low", "ci_high", "theory", "seed"]
@@ -30,6 +30,9 @@ LEVEL_FILES = {
     2: {"csv": "level2_birthday.csv",
         "figures": ["level2_convergence.png", "level2_coverage.png", "level2_curve.png"],
         "coverage": "level2_coverage.csv"},
+    3: {"csv": "level3_coupon.csv",
+        "figures": ["level3_convergence.png", "level3_coverage.png", "level3_histogram.png"],
+        "coverage": "level3_coverage.csv"},
 }
 PROBABILITY_LEVELS = {1, 2, 4}   # 第 3 關是「平均罐數」，不是機率
 
@@ -155,6 +158,11 @@ def exact_value(row):
         if d ** k <= birthday.ENUMERATION_LIMIT:
             return birthday.enumerate_prob(k, d)     # 小情境：窮舉
         return birthday.p_shared(k, d)               # 大情境：精確分數公式
+    if level == 3:
+        if scenario != "mean":
+            raise ValidationError(f"第 3 關沒有情境 {scenario!r}")
+        # 排容原理（R 的 theory 欄用 n·H_n，兩種推導互相核對）
+        return coupon.expected_inclusion_exclusion(row["n"])
     raise ValidationError(f"第 {level} 關的 Python 精確值尚未實作")
 
 

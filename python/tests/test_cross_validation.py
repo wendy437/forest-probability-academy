@@ -11,7 +11,7 @@ from forest_prob import validate
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 R_ROOT = REPO_ROOT / "R"
-DONE_LEVELS = [1, 2]          # 已完成 R 模擬的關卡；完成新關卡時加進來
+DONE_LEVELS = [1, 2, 3]         # 已完成 R 模擬的關卡；完成新關卡時加進來
 
 
 # ---------- 一般：真實 R 輸出 ----------
@@ -156,7 +156,7 @@ def test_cross_validation_output_file():
     assert path.exists(), "請先執行 python/cross_validate.py --level 1"
     with path.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
-    counts = {"1": 8, "2": 9}
+    counts = {"1": 8, "2": 9, "3": 5}
     for level, n in counts.items():
         level_rows = [r for r in rows if r["level"] == level]
         assert len(level_rows) == n, f"第 {level} 關應有 {n} 列"
@@ -194,3 +194,38 @@ def test_cli_csv_option_marks_figures_not_applicable(capsys):
     out = capsys.readouterr().out
     assert "圖檔檢查：不適用" in out and "涵蓋率：不適用" in out
     assert "n=None" not in out
+
+
+def test_level3_boundary_row_is_exact():
+    """第 3 關 n = 1：一定 1 罐，SE = 0，必須和精確值完全相等。"""
+    report = validate.validate_level(3, R_ROOT)
+    row = [c for c in report["comparisons"] if c["n"] == 1][0]
+    assert row["se"] == 0 and row["r_estimate"] == 1 and row["pass_4se"]
+
+
+def test_level3_mean_not_limited_to_probability_range():
+    """第 3 關是平均罐數，估計值大於 1 不算範圍錯誤。"""
+    report = validate.validate_level(3, R_ROOT)
+    assert not report["ranges"]
+    assert max(c["r_estimate"] for c in report["comparisons"]) > 1
+
+
+def test_level3_wrong_mean_fails(tmp_path):
+    """把 n = 6 的平均改成 16 罐（CI 一起平移，離 14.7 超過 4 個 SE），交叉驗證必須失敗。"""
+    with (R_ROOT / "output" / "level3_coupon.csv").open(encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        header, rows = reader.fieldnames, list(reader)
+    for r in rows:
+        if r["n"] == "6":
+            shift = 16 - float(r["estimate"])
+            for col in ("estimate", "ci_low", "ci_high"):
+                r[col] = str(float(r[col]) + shift)
+    path = tmp_path / "bad_level3.csv"
+    with path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=header, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    report = validate.validate_level(3, R_ROOT, csv_path=path)
+    assert not report["ranges"]
+    assert not report["ok"]
+    assert [c["n"] for c in report["comparisons"] if not c["pass_4se"]] == [6]
