@@ -18,7 +18,7 @@
 <p class="doc-source">原始檔：<code>docs/data_notes.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
 <h1 id="模擬資料說明-data-notes">模擬資料說明（data notes）</h1>
 <blockquote>
-<p>依課程指引第 5、8 章撰寫。狀態：骨架（各關完成後補上內容）。</p>
+<p>依課程指引第 5、8 章撰寫。狀態：第 1–3 關完成（2026-12-20）；試用紀錄摘要待實際試用後填寫。</p>
 </blockquote>
 <h2 id="1-參數來源">1. 參數來源</h2>
 <p>所有參數皆為<strong>教學用假設情境</strong>，不是真實觀測資料：</p>
@@ -33,46 +33,94 @@
 <tbody>
 <tr>
 <td>1</td>
-<td>n = 3（經典版）、n = 5（後測）；老師開到只剩一洞</td>
+<td>n = 3（經典版）、n = 5（後測）；老師開到只剩一洞；另有 n = 4、k = 1 與 k = 2</td>
 <td>蒙提霍爾經典設定與其推廣</td>
 </tr>
 <tr>
 <td>2</td>
-<td>d = 365（一般一年天數，忽略閏年）、d = 100（後測）</td>
-<td>生日問題經典設定與其推廣</td>
+<td>d = 365（一般一年天數，忽略閏年）、d = 100（後測）；k = 1、10、22、23、30、50（d = 365），12、13（d = 100）；邊界 d = 7、k = 8</td>
+<td>生日問題經典設定與其推廣；k = 1 與 k &gt; d 是答案必定為 0、1 的邊界</td>
 </tr>
 <tr>
 <td>3</td>
-<td>n = 6（網站預設）、n = 10（後測）</td>
-<td>教學上容易理解的貼紙種類數</td>
+<td>n = 6（前測、網站預設）、n = 10（後測）；另有 n = 1（邊界）、2、20</td>
+<td>教學上容易理解的貼紙種類數；n = 1 一定 1 罐</td>
+</tr>
+<tr>
+<td>全部</td>
+<td>每個情境模擬 N = 10,000 次；涵蓋率實驗重複 M = 1,000 次、每次 N = 1,000</td>
+<td>讓比例的 SE 約 0.5 個百分點以內，單關執行時間在幾分鐘內</td>
 </tr>
 </tbody>
 </table>
 <h2 id="2-資料檔清單">2. 資料檔清單</h2>
-<p>（每個資料檔填寫：來源與權利、蒐集與樣本、資料字典、整合方式、品質紀錄）</p>
+<p>所有資料檔的共同事項：
+- <strong>來源與權利</strong>：提供者＝本組程式（R 腳本或 Python），無外部資料；授權同文件（CC BY-NC 4.0），程式 MIT。
+- <strong>蒐集與樣本</strong>：母體＝模型假設（均勻、獨立）；分析單位＝一次模擬試驗（一局遊戲、一場派對、一次集滿）；不含任何個人資料。
+- <strong>品質紀錄</strong>：R 寫檔前 <code>check_results()</code> 與 <code>stopifnot()</code> 檢查欄位、缺值、範圍、CI 順序、與理論值差距 ≤ 4·SE；Python <code>cross_validate.py</code> 再檢查一次並交叉驗證。輸出一律由程式重跑產生，不手改。</p>
 <table>
 <thead>
 <tr>
 <th>檔案</th>
-<th>狀態</th>
+<th>內容</th>
+<th>列數（不含標題）</th>
+<th>產生程式</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>R/output/level1_monty.csv</code></td>
-<td>尚未產生</td>
+<td>第 1 關各情境結果（共同欄位）</td>
+<td>8</td>
+<td><code>R/level1_monty.R</code></td>
+</tr>
+<tr>
+<td><code>R/output/level1_coverage.csv</code></td>
+<td>第 1 關涵蓋率實驗</td>
+<td>1</td>
+<td>同上</td>
 </tr>
 <tr>
 <td><code>R/output/level2_birthday.csv</code></td>
-<td>尚未產生</td>
+<td>第 2 關各情境結果（共同欄位）</td>
+<td>9</td>
+<td><code>R/level2_birthday.R</code></td>
+</tr>
+<tr>
+<td><code>R/output/level2_coverage.csv</code></td>
+<td>第 2 關涵蓋率實驗（d = 365、k = 23）</td>
+<td>1</td>
+<td>同上</td>
 </tr>
 <tr>
 <td><code>R/output/level3_coupon.csv</code></td>
-<td>尚未產生</td>
+<td>第 3 關各情境結果（共同欄位；estimate 單位為罐）</td>
+<td>5</td>
+<td><code>R/level3_coupon.R</code></td>
+</tr>
+<tr>
+<td><code>R/output/level3_coupon_draws.csv</code></td>
+<td>第 3 關 n = 6 每一次集滿的罐數（畫分布用）</td>
+<td>10,000</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>R/output/level3_coverage.csv</code></td>
+<td>第 3 關涵蓋率實驗（n = 6）</td>
+<td>1</td>
+<td>同上</td>
 </tr>
 <tr>
 <td><code>python/output/cross_validation.csv</code></td>
-<td>尚未產生</td>
+<td>三關逐列交叉驗證結果</td>
+<td>22</td>
+<td><code>python/cross_validate.py --level 1/2/3</code></td>
+</tr>
+<tr>
+<td><code>R/output/session_info.txt</code></td>
+<td>執行環境</td>
+<td>—</td>
+<td><code>R/run_all.R</code></td>
 </tr>
 </tbody>
 </table>
@@ -179,6 +227,97 @@
 </tr>
 </tbody>
 </table>
+<p>各關的 <code>scenario</code>：第 1 關 <code>stay</code>（不換）、<code>switch</code>（換）；第 2 關 <code>shared</code>（至少兩隻同一天生日）；第 3 關 <code>mean</code>（集滿的平均罐數）。第 1 關的 estimate 是比例（0–1），第 2 關是比例，第 3 關是罐數（≥ 1）。</p>
+<h3 id="level3_coupon_draws-csv-欄位"><code>level3_coupon_draws.csv</code> 欄位</h3>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>型態</th>
+<th>單位</th>
+<th>意義</th>
+<th>缺失值規則</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n</td>
+<td>整數</td>
+<td>種</td>
+<td>貼紙種類數（固定 6）</td>
+<td>不可缺</td>
+</tr>
+<tr>
+<td>run</td>
+<td>整數</td>
+<td>—</td>
+<td>第幾次收集（1–10,000）</td>
+<td>不可缺</td>
+</tr>
+<tr>
+<td>jars</td>
+<td>整數</td>
+<td>罐</td>
+<td>這次集滿買了幾罐（最少 6；本次結果最小 6、最大 68、中位數 13、平均 14.6468）</td>
+<td>不可缺</td>
+</tr>
+<tr>
+<td>seed</td>
+<td>整數</td>
+<td>—</td>
+<td>亂數種子</td>
+<td>不可缺</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cross_validation-csv-欄位"><code>cross_validation.csv</code> 欄位</h3>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>型態</th>
+<th>意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>level、scenario、n、k、d、n_sim</td>
+<td>同 R 輸出</td>
+<td>連接鍵與模擬次數</td>
+</tr>
+<tr>
+<td>r_estimate、se</td>
+<td>實數</td>
+<td>R 的估計值與標準誤</td>
+</tr>
+<tr>
+<td>python_exact、python_fraction</td>
+<td>實數、文字</td>
+<td>Python 精確值（小數與分數）</td>
+</tr>
+<tr>
+<td>diff、diff_over_se</td>
+<td>實數</td>
+<td>R − Python、差距除以 SE（SE = 0 時以 0 或 inf 表示是否完全相等）</td>
+</tr>
+<tr>
+<td>pass_4se</td>
+<td>TRUE／FALSE</td>
+<td>是否通過（|差距| ≤ 4·SE；SE = 0 時要完全相等）</td>
+</tr>
+<tr>
+<td>ci_contains_theory</td>
+<td>TRUE／FALSE</td>
+<td>95% CI 是否包含理論值（參考）</td>
+</tr>
+<tr>
+<td>r_theory_matches</td>
+<td>TRUE／FALSE</td>
+<td>R 的 theory 欄與 Python 精確值是否一致（誤差 ≤ 1e−9）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>整合方式</strong>：R 結果與 Python 精確值以 <code>level + scenario + n + k + d</code> 連接；三關共 22 列，未配對 0 列、重複鍵 0 列（<code>check_columns()</code> 檢查）。</p>
 <h2 id="3-亂數與可重現性">3. 亂數與可重現性</h2>
 <table>
 <thead>
@@ -238,14 +377,50 @@
 <td>同上</td>
 </tr>
 <tr>
-<td><code>python/output/cross_validation.csv</code></td>
-<td><code>python/cross_validate.py --level 1</code></td>
-<td>8</td>
-<td><code>b7035b4aefe33eff548e50ea4c5f1e29721db32f371a198d0bd52d2381b0b246</code></td>
+<td><code>R/output/level2_birthday.csv</code></td>
+<td><code>R/run_all.R</code> → <code>level2_birthday.R</code>，2026-12-20 產生</td>
+<td>9</td>
+<td><code>ac586761f78b01575cbb2f36415ea61261115bac656104af38b469dcf2fa33f9</code></td>
+<td><code>9edfd76</code></td>
+</tr>
+<tr>
+<td><code>R/output/level2_coverage.csv</code></td>
 <td>同上</td>
+<td>1</td>
+<td><code>07b2c61c47d8b61d702dcca7fe0bb619f85c2fac3bad55c3ce3461386938b2bb</code></td>
+<td><code>9edfd76</code></td>
+</tr>
+<tr>
+<td><code>R/output/level3_coupon.csv</code></td>
+<td><code>R/run_all.R</code> → <code>level3_coupon.R</code>，2026-12-20 產生</td>
+<td>5</td>
+<td><code>5303f7fdbf3913d386301fd7dde051689fea15451129533ac8615e3842b9f549</code></td>
+<td><code>01d4d2d</code></td>
+</tr>
+<tr>
+<td><code>R/output/level3_coupon_draws.csv</code></td>
+<td>同上</td>
+<td>10,000</td>
+<td><code>27700f01a8e17b3abf90e0d15ae01f240e6c23b89298be7f6e9393285a8634eb</code></td>
+<td><code>01d4d2d</code></td>
+</tr>
+<tr>
+<td><code>R/output/level3_coverage.csv</code></td>
+<td>同上</td>
+<td>1</td>
+<td><code>3a3db56a0197f1d7899bee658841c35690b27ea68f141d8af77d4f3571ca4f5f</code></td>
+<td><code>01d4d2d</code></td>
+</tr>
+<tr>
+<td><code>python/output/cross_validation.csv</code></td>
+<td><code>python/cross_validate.py --level 1</code>、<code>--level 2</code>、<code>--level 3</code></td>
+<td>22</td>
+<td><code>b8a8281aecd4d285afebfb58a241906d2726dffb7e0534f9f48231d01ce737d9</code></td>
+<td><code>cf6839c</code></td>
 </tr>
 </tbody>
 </table>
+<p><strong>重跑確認（2026-12-20 19:48–19:53）</strong>：<code>run_all.R</code> 一次重跑三關（約 5 分 49 秒），7 個 csv 的 SHA-256 與上表完全相同，圖檔也沒有變動（<code>becbe75</code>）。</p>
 <p><strong>SHA-256 更正（2026-12-20）</strong>：12/17 記錄的 <code>f6adee73…</code>、<code>95591fad…</code> 是 Windows 工作目錄裡 CRLF 換行副本的值，和 git 裡（LF）的檔案不一致，其他電腦下載後會對不起來。12/20 加入 <code>.gitattributes</code>（文字檔一律 LF），R 改用 <code>write_lf_csv()</code> 寫 LF，上表為 LF 版本的值；csv 的數字內容沒有改變。</p>
 <p><code>R/output/session_info.txt</code> 記錄執行環境（R 4.3.3、Windows 11、RNGkind、套件版本）。網站的 <code>site/assets/js/results_data.js</code> 由 <code>python/build_site.py</code> 產生，裡面記錄 csv 的 SHA-256；<code>test_build_site.py</code> 會檢查兩者一致。</p>
 <p><strong>涵蓋率結果檔的額外欄位</strong>（<code>levelX_coverage.csv</code>）：<code>n_rep</code>（重複次數）、<code>coverage</code>（95% CI 包含理論值的比例），其餘欄位意義同上表。</p>
@@ -348,12 +523,173 @@
 </tbody>
 </table>
 <p>涵蓋率實驗（n = 3、換洞，重複 1,000 次、每次 N = 1,000）：0.940，在 93.5%–96.5% 內。</p>
+<p><strong>第 2 關</strong>（R：N = 10,000；Python：d<sup>k</sup> ≤ 200,000 時窮舉全部生日組合，其餘用精確分數連乘）</p>
+<table>
+<thead>
+<tr>
+<th>d</th>
+<th>k</th>
+<th>R 估計值</th>
+<th>95% CI</th>
+<th>Python 精確值</th>
+<th>差距 ÷ SE</th>
+<th>4·SE 內</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>365</td>
+<td>1</td>
+<td>0.0000</td>
+<td>0.0000–0.0000</td>
+<td>0</td>
+<td>SE = 0，完全相等</td>
+<td>是</td>
+</tr>
+<tr>
+<td>365</td>
+<td>10</td>
+<td>0.1194</td>
+<td>0.1130–0.1258</td>
+<td>精確分數（≈ 0.1169）</td>
+<td>+0.76</td>
+<td>是</td>
+</tr>
+<tr>
+<td>365</td>
+<td>22</td>
+<td>0.4776</td>
+<td>0.4678–0.4874</td>
+<td>精確分數（≈ 0.4757）</td>
+<td>+0.38</td>
+<td>是</td>
+</tr>
+<tr>
+<td>365</td>
+<td>23</td>
+<td>0.5051</td>
+<td>0.4953–0.5149</td>
+<td>精確分數（≈ 0.5073）</td>
+<td>−0.44</td>
+<td>是</td>
+</tr>
+<tr>
+<td>365</td>
+<td>30</td>
+<td>0.7124</td>
+<td>0.7035–0.7213</td>
+<td>精確分數（≈ 0.7063）</td>
+<td>+1.34</td>
+<td>是</td>
+</tr>
+<tr>
+<td>365</td>
+<td>50</td>
+<td>0.9685</td>
+<td>0.9651–0.9719</td>
+<td>精確分數（≈ 0.9704）</td>
+<td>−1.07</td>
+<td>是</td>
+</tr>
+<tr>
+<td>100</td>
+<td>12</td>
+<td>0.4950</td>
+<td>0.4852–0.5048</td>
+<td>精確分數（≈ 0.4968）</td>
+<td>−0.37</td>
+<td>是</td>
+</tr>
+<tr>
+<td>100</td>
+<td>13</td>
+<td>0.5522</td>
+<td>0.5425–0.5619</td>
+<td>精確分數（≈ 0.5572）</td>
+<td>−1.01</td>
+<td>是</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>1.0000</td>
+<td>1.0000–1.0000</td>
+<td>1</td>
+<td>SE = 0，完全相等</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>涵蓋率實驗（d = 365、k = 23）：0.946，在 93.5%–96.5% 內。完整分數在 <code>python/output/cross_validation.csv</code>。</p>
+<p><strong>第 3 關</strong>（R：N = 10,000，理論值 n·H<sub>n</sub>；Python：排容原理的精確分數）</p>
+<table>
+<thead>
+<tr>
+<th>n</th>
+<th>R 平均罐數</th>
+<th>SE</th>
+<th>95% CI</th>
+<th>Python 精確值</th>
+<th>差距 ÷ SE</th>
+<th>4·SE 內</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.0000</td>
+<td>0.0000</td>
+<td>1.0000–1.0000</td>
+<td>1</td>
+<td>SE = 0，完全相等</td>
+<td>是</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.9897</td>
+<td>0.0143</td>
+<td>2.9616–3.0178</td>
+<td>3</td>
+<td>−0.72</td>
+<td>是</td>
+</tr>
+<tr>
+<td>6</td>
+<td>14.6468</td>
+<td>0.0621</td>
+<td>14.5250–14.7686</td>
+<td>147/10</td>
+<td>−0.86</td>
+<td>是</td>
+</tr>
+<tr>
+<td>10</td>
+<td>29.1801</td>
+<td>0.1115</td>
+<td>28.9616–29.3986</td>
+<td>7381/252（≈ 29.2897）</td>
+<td>−0.98</td>
+<td>是</td>
+</tr>
+<tr>
+<td>20</td>
+<td>72.1262</td>
+<td>0.2397</td>
+<td>71.6565–72.5959</td>
+<td>279175675/3879876（≈ 71.9548）</td>
+<td>+0.72</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>涵蓋率實驗（n = 6）：0.958，在 93.5%–96.5% 內。</p>
 <p><strong>注意</strong>：同一組 (n, k) 的「不換」與「換」來自<strong>同一批</strong>模擬，兩列不是互相獨立的估計。k = n − 2 時兩者互補（每局恰好一方贏），所以差距 ÷ SE 正負相反、大小相同；n = 4、k = 1 時換洞也可能換到另一個空洞，兩者不互補。</p>
 <h2 id="6-試用紀錄摘要">6. 試用紀錄摘要</h2>
 <p>（實際試用後填入，見 <code>user_testing.md</code>）</p>
 <h2 id="7-限制">7. 限制</h2>
 <ul>
-<li>模擬基於均勻與獨立假設；真實生日分布有季節性，生日問題的真實機率會略高。</li>
+<li>模擬基於均勻與獨立假設；真實生日分布有季節性，生日問題的真實機率會略高；真實商品若有稀有款貼紙，集滿需要的罐數會更多。</li>
+<li>第 3 關罐數分布右偏（最大 68 罐），平均的 95% CI 用常態近似；N = 10,000 時平均的抽樣分布已接近常態，涵蓋率實驗 0.958 也支持這個近似。</li>
 <li>蒙地卡羅估計有隨機誤差，以 SE 與 95% CI 呈現。</li>
 <li>試用者人數少且非隨機抽樣，結果只能描述，不能推論到所有學生。</li>
 </ul>

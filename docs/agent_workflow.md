@@ -29,10 +29,10 @@
 | 階段 | 做了什麼 | 人工決策點 | commit | 證據 |
 |---|---|---|---|---|
 | Plan | 依 PLAN 第 10 節做步驟 ①～④ | ★ 本人指定做到 ④ 就停，vibe coding 等試玩 | — | `meeting_notes.md` ⑥ |
-| Code／Test ① | `monty.py`（公式＋窮舉＋Python 模擬）、`test_monty.py` 61 項 | — | （待 commit） | `test_report.md` T04 |
-| Code／Test ② | `level1_monty.R`、`run_all.R`：8 個情境、收斂圖、涵蓋率實驗 | — | （待 commit） | T05 |
-| Code／Test ③ | `validate.py`、`cross_validate.py`、fixtures、`test_cross_validation.py`；以 Skill 工具執行 sim-validation 案例 1 | ★ 案例 1 結論待本人判斷 | （待 commit） | `skill_usage.md` 案例 1、T06、D03 |
-| Code／Test ④ | `build_site.py`、`level1_monty.htm`／`.js`、松鼠 SVG（暫用）、CSS；summary 接上 | — | （待 commit） | T07、T08、D04 |
+| Code／Test ① | `monty.py`（公式＋窮舉＋Python 模擬）、`test_monty.py` 61 項 | — | `6ad7791` | `test_report.md` T04 |
+| Code／Test ② | `level1_monty.R`、`run_all.R`：8 個情境、收斂圖、涵蓋率實驗 | — | `6ad7791` | T05 |
+| Code／Test ③ | `validate.py`、`cross_validate.py`、fixtures、`test_cross_validation.py`；以 Skill 工具執行 sim-validation 案例 1 | ★ 案例 1 結論待本人判斷 | `6ad7791` | `skill_usage.md` 案例 1、T06、D03 |
+| Code／Test ④ | `build_site.py`、`level1_monty.htm`／`.js`、松鼠 SVG（暫用）、CSS；summary 接上 | — | `6ad7791` | T07、T08、D04 |
 | Reflect | （本人試玩、vibe coding 後，於步驟 ⑥ 填寫） | | | |
 
 ## 2026-12-20：組別、教師公告與範圍調整（非切片的維護工作）
@@ -40,8 +40,35 @@
 | 階段 | 做了什麼 | 人工決策點 | commit | 證據 |
 |---|---|---|---|---|
 | Define | 本人提出四項調整：統一換行、組別 G07→G05、教師 12/19 本地檔案公告、第 4 關不做 | ★ 四項都由本人決定；種子不改、歷史紀錄保留原文也由本人指定 | — | `meeting_notes.md` ⑧～⑩ |
-| Code | `.gitattributes`、R `write_lf_csv()`、改名與文件更新、影片頁、首頁本地連結、`build_site.py` 字幕轉檔、`list_external_links.py` | — | （待 commit） | `ai_log.md` 第 4 筆 |
-| Test | 新增 11 項測試；重跑 R 確認結果相同；交件模式負向檢查 | — | （待 commit） | `test_report.md` T10–T13 |
+| Code | `.gitattributes`、R `write_lf_csv()`、改名與文件更新、影片頁、首頁本地連結、`build_site.py` 字幕轉檔、`list_external_links.py` | — | `ef6b95e` | `ai_log.md` 第 4 筆 |
+| Test | 新增 11 項測試；重跑 R 確認結果相同；交件模式負向檢查 | — | `ef6b95e` | `test_report.md` T10–T13 |
+
+## 2026-12-20：連續作業模式（第 2、3 關與整合）
+
+| 階段 | 做了什麼 | 人工決策點 | commit | 證據 |
+|---|---|---|---|---|
+| Define | 本人定義連續作業的範圍、順序、停止條件與第 4 關條件 | ★ 授權自行 commit；★ 安裝、刪除、無法解決的錯誤才停 | — | `meeting_notes.md` ⑪ |
+| Code | 30 張暫代圖（R 繪製） | ★ 正式 PNG 由本人提供 | `7207aa9` | `licenses.md` |
+| Code／Test | 第 2 關 Python＋43 項測試 | — | `0e5b386` | T14 |
+| Code／Test | 第 2 關 R 模擬、涵蓋率 0.946 | — | `9edfd76` | T15 |
+| Test | 第 2 關交叉驗證、skill 案例 2（邊界）與 3（異常） | ★ 案例結論待本人判斷 | `824baff` | T16、`skill_usage.md`、D05 |
+| Code／Test | 第 2 關網頁、node 冒煙測試 | — | `460984f` | T17 |
+| Code／Test | 第 3 關 Python＋61 項測試（排容原理、窮舉） | — | `d8144a2` | T18 |
+| Code／Test | 第 3 關 R 模擬、涵蓋率 0.958 | — | `01d4d2d` | T19 |
+| Test | 第 3 關交叉驗證 5/5 | — | `cf6839c` | T20 |
+| Code／Test | 第 3 關網頁 | — | `5cb484e` | T21 |
+| Code／Test | 總結頁三關比較圖 | — | `834bad0` | T21 |
+| Code／Test | about.htm、資料處理流程圖 | — | `2597290` | T22、D07 |
+| Test | run_all.R 完整重跑、session_info、renv::snapshot() | — | `becbe75` | T25 |
+| Code／Test | docs 轉網頁、AI 協作總覽頁與流程圖、重現說明、對話紀錄匯出 | — | `2b1b67a` | T23、D06 |
+| Code／Test | make_package.py、manifest、ZIP | ★ 上傳與交件由本人執行 | `d9735fc` | T24 |
+| Reflect | data_notes、test_report、debug_log、ai_log 第 5 筆、README | ★ 人類判斷欄待本人填寫 | （文件 commit） | 本表 |
+
+**反思（AI 整理，待本人確認）**
+- 修正紀錄：D05（skill 在 `--csv` 模式誤用正式輸出的圖檔與涵蓋率）、D06（過濾器預設放行 `javascript:`）、D07（about 頁涵蓋率說明算錯）。三個都由測試或自行核對抓到，沒有調整任何容差或測試標準。
+- 通過條件與結果：pytest 345 passed、1 skipped；三關交叉驗證全部通過；三關涵蓋率都在 93.5%–96.5%；重跑結果 SHA-256 相同。
+- 剩餘限制：角色圖是暫代圖；網頁顯示只在無頭 Edge（最小寬度約 500 px）檢查過，手機 375 px 未實測；試用、vibe coding、獨立重跑尚未進行；交件檔（報告、簡報、影片）尚未製作。
+- 下次工作：第 4 關（有條件）；本人處理 `todo_for_me.md`。
 
 ## 反思範本（每個切片結束時填寫）
 

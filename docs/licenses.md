@@ -1,15 +1,15 @@
 # 引用來源、素材授權與公開範圍
 
-> 更新日期：2026-12-17
+> 更新日期：2026-12-20
 
 ## 授權
 
 | 項目 | 授權 |
 |---|---|
-| 程式碼（`R/`、`python/`、`site/assets/js/`、`.claude/skills/`） | MIT（見 repo 根目錄 `LICENSE`） |
+| 程式碼（`R/`、`python/`、`site/assets/js/`、`.claude/skills/`；成果包內的複本 `site/repro/code/`） | MIT（見 repo 根目錄 `LICENSE`；成果包內為 `repro/code/LICENSE.txt`） |
 | 文件（`docs/`、`AIReview/`、`site/docs/`） | CC BY-NC 4.0（https://creativecommons.org/licenses/by-nc/4.0/） |
-| 原創圖片（`site/assets/img/` 中的角色 SVG） | CC BY-NC 4.0 |
-| 模擬資料（`R/output/`） | 由本組程式產生，CC BY-NC 4.0 |
+| 原創圖片（`site/assets/img/` 的角色與道具圖、`docs/img/` 的流程圖） | CC BY-NC 4.0 |
+| 模擬資料（`R/output/`、`python/output/`；成果包內的複本 `site/repro/data/`） | 由本組程式產生，CC BY-NC 4.0 |
 
 ## 素材清單
 
@@ -17,10 +17,11 @@
 |---|---|---|---|
 | 角色與道具暫代圖（`site/assets/img/` 30 張 PNG：owl_teacher、owl_explain、owl_happy、squirrel、squirrel_happy、squirrel_sad、bear、bear_happy、bear_surprised、fox、fox_happy、fox_surprised、hole_closed、hole_open、acorn、cake、honey_jar、alarm、blackboard、guest_rabbit、guest_hedgehog、guest_frog、sticker_1～6、bg_forest、title_banner） | 本組自製：Claude Code 以 R base graphics 畫的幾何圖形（`R/tools/placeholder_images.R`），圖上標示「暫代圖」 | CC BY-NC 4.0 | 之後由本人以 ChatGPT 生成的同名 PNG 覆蓋；屆時更新本列的工具、模型與授權 |
 | 舊暫代圖 `owl_teacher.svg`、`squirrel_lili.svg` | 本組自製（Claude Code 以 SVG 基本圖形產生） | CC BY-NC 4.0 | 網頁已不再引用；刪除須經本人同意（列在 todo_for_me） |
-| R 模擬圖（`r_level1_convergence.png`、`r_level1_coverage.png`） | 本組 R 程式產生（由 `R/figures/` 複製） | CC BY-NC 4.0 | |
+| R 模擬圖（`site/assets/img/r_level1_*`、`r_level2_*`、`r_level3_*` 共 8 張） | 本組 R 程式產生（由 `R/figures/` 複製） | CC BY-NC 4.0 | |
+| 流程圖（`docs/img/pipeline.svg`、`docs/img/ai_workflow.svg`） | 本組自製：Claude Code 以 SVG 基本圖形撰寫，內嵌於 about.htm 與 AI 協作總覽頁 | CC BY-NC 4.0 | |
 | 字型 | 使用者電腦的系統字型（微軟正黑體等），網站不附字型檔 | — | |
 | 音樂、音效、影片素材 | 無 | — | |
-| 第三方程式庫 | 網站不使用；R 只用 base R 與 renv；Python 使用 pytest、markdown | 各自授權（MIT／BSD） | 只用於開發與建置，不隨網站散布 |
+| 第三方程式庫 | 網站不使用；R 只用 base R 與 renv；Python 使用 pytest、markdown | 各自授權（MIT／BSD） | 只用於開發與建置，不隨網站散布；`repro/code/R/renv.lock` 內含 renv 套件的公開中繼資料（作者姓名與 email） |
 
 ## 引用文獻
 
@@ -37,5 +38,7 @@
 
 ## 已知問題
 
-- 開發中：關卡頁、方法與結果頁、部分文件頁尚未完成。
+- 角色與道具圖目前是暫代圖，本人提供正式 PNG 後同名替換。
+- 書面報告、簡報、影片、字幕與文字稿尚未放入（交件前由本人製作）。
+- 文件頁由 Markdown 自動轉出；允許清單以外的外部網址（如課程指引 PDF、創用 CC 授權頁）在網頁上顯示為純文字網址，不做成連結（網站只連 GitHub 與雲端硬碟）。
 - 網站上的即時模擬使用瀏覽器的 `Math.random()`，無法設定種子，每次結果略有不同；正式結果以 R 固定種子的輸出為準。

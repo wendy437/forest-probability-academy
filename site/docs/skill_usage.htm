@@ -49,6 +49,12 @@
 <td>異常（fixtures 壞 csv）</td>
 <td>已執行（2026-12-20），3 個壞檔都回報失敗並停止；本人判斷待填</td>
 </tr>
+<tr>
+<td>（補充）</td>
+<td>第 3 關 R 模擬完成後</td>
+<td>一般（平均題）</td>
+<td>2026-12-20 以 <code>cross_validate.py --level 3</code> 執行同樣的檢查（未透過 Skill 工具呼叫，不算正式案例），5/5 通過</td>
+</tr>
 </tbody>
 </table>
 <hr>
@@ -193,6 +199,15 @@ exit code: 1
 <li>結論（本人判斷）：（待本人填寫）</li>
 <li>後續處理：（待本人填寫）</li>
 <li>commit：見本次 <code>test(level2)</code> commit</li>
+</ul>
+<hr>
+<h3 id="補充-第-3-關-非正式案例">補充｜第 3 關（非正式案例）</h3>
+<ul>
+<li>日期：2026-12-20</li>
+<li>說明：第 3 關 R 模擬完成後，Claude Code 直接執行 <code>.venv/Scripts/python.exe python/cross_validate.py --level 3</code>，檢查內容與 skill 相同，但<strong>沒有透過 Skill 工具呼叫</strong>，所以只當補充紀錄。</li>
+<li>輸出（摘要）：欄位、範圍檢查通過；交叉驗證 5/5 通過（n = 1 的 SE = 0 列完全相等）；R theory 欄與 Python 排容原理精確值一致；圖檔通過；涵蓋率 0.958。</li>
+<li>另外以測試 <code>test_level3_wrong_mean_fails</code> 確認：把 n = 6 的平均改成 16 罐時只有該列失敗。</li>
+<li>結論（本人判斷）：（待本人填寫）</li>
 </ul>
 </main>
 

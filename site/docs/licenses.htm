@@ -18,7 +18,7 @@
 <p class="doc-source">原始檔：<code>docs/licenses.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
 <h1 id="引用來源-素材授權與公開範圍">引用來源、素材授權與公開範圍</h1>
 <blockquote>
-<p>更新日期：2026-12-17</p>
+<p>更新日期：2026-12-20</p>
 </blockquote>
 <h2 id="授權">授權</h2>
 <table>
@@ -30,19 +30,19 @@
 </thead>
 <tbody>
 <tr>
-<td>程式碼（<code>R/</code>、<code>python/</code>、<code>site/assets/js/</code>、<code>.claude/skills/</code>）</td>
-<td>MIT（見 repo 根目錄 <code>LICENSE</code>）</td>
+<td>程式碼（<code>R/</code>、<code>python/</code>、<code>site/assets/js/</code>、<code>.claude/skills/</code>；成果包內的複本 <code>site/repro/code/</code>）</td>
+<td>MIT（見 repo 根目錄 <code>LICENSE</code>；成果包內為 <code>repro/code/LICENSE.txt</code>）</td>
 </tr>
 <tr>
 <td>文件（<code>docs/</code>、<code>AIReview/</code>、<code>site/docs/</code>）</td>
 <td>CC BY-NC 4.0（https://creativecommons.org/licenses/by-nc/4.0/）</td>
 </tr>
 <tr>
-<td>原創圖片（<code>site/assets/img/</code> 中的角色 SVG）</td>
+<td>原創圖片（<code>site/assets/img/</code> 的角色與道具圖、<code>docs/img/</code> 的流程圖）</td>
 <td>CC BY-NC 4.0</td>
 </tr>
 <tr>
-<td>模擬資料（<code>R/output/</code>）</td>
+<td>模擬資料（<code>R/output/</code>、<code>python/output/</code>；成果包內的複本 <code>site/repro/data/</code>）</td>
 <td>由本組程式產生，CC BY-NC 4.0</td>
 </tr>
 </tbody>
@@ -71,8 +71,14 @@
 <td>網頁已不再引用；刪除須經本人同意（列在 todo_for_me）</td>
 </tr>
 <tr>
-<td>R 模擬圖（<code>r_level1_convergence.png</code>、<code>r_level1_coverage.png</code>）</td>
+<td>R 模擬圖（<code>site/assets/img/r_level1_*</code>、<code>r_level2_*</code>、<code>r_level3_*</code> 共 8 張）</td>
 <td>本組 R 程式產生（由 <code>R/figures/</code> 複製）</td>
+<td>CC BY-NC 4.0</td>
+<td></td>
+</tr>
+<tr>
+<td>流程圖（<code>docs/img/pipeline.svg</code>、<code>docs/img/ai_workflow.svg</code>）</td>
+<td>本組自製：Claude Code 以 SVG 基本圖形撰寫，內嵌於 about.htm 與 AI 協作總覽頁</td>
 <td>CC BY-NC 4.0</td>
 <td></td>
 </tr>
@@ -92,7 +98,7 @@
 <td>第三方程式庫</td>
 <td>網站不使用；R 只用 base R 與 renv；Python 使用 pytest、markdown</td>
 <td>各自授權（MIT／BSD）</td>
-<td>只用於開發與建置，不隨網站散布</td>
+<td>只用於開發與建置，不隨網站散布；<code>repro/code/R/renv.lock</code> 內含 renv 套件的公開中繼資料（作者姓名與 email）</td>
 </tr>
 </tbody>
 </table>
@@ -110,7 +116,9 @@
 </ul>
 <h2 id="已知問題">已知問題</h2>
 <ul>
-<li>開發中：關卡頁、方法與結果頁、部分文件頁尚未完成。</li>
+<li>角色與道具圖目前是暫代圖，本人提供正式 PNG 後同名替換。</li>
+<li>書面報告、簡報、影片、字幕與文字稿尚未放入（交件前由本人製作）。</li>
+<li>文件頁由 Markdown 自動轉出；允許清單以外的外部網址（如課程指引 PDF、創用 CC 授權頁）在網頁上顯示為純文字網址，不做成連結（網站只連 GitHub 與雲端硬碟）。</li>
 <li>網站上的即時模擬使用瀏覽器的 <code>Math.random()</code>，無法設定種子，每次結果略有不同；正式結果以 R 固定種子的輸出為準。</li>
 </ul>
 </main>

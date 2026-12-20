@@ -19,20 +19,46 @@
 <h1 id="森林機率學院-forest-probability-academy">森林機率學院（forest-probability-academy）</h1>
 <p>115-1 程式設計與統計軟體　期末專題　第 05 組（一人一組；2026-12-18 由第 07 組改編）　成員：許伃萱</p>
 <blockquote>
-<p>狀態：<strong>開發中</strong>（2026-12-17 開始；目標 12/20 完成，12/24 上課互評前交件）。本 README 會隨各階段補齊。</p>
+<p>狀態：第 1–3 關、總結頁、方法與結果頁、文件網頁、成果包程式已完成（2026-12-20）。書面報告、簡報、影片由本人製作中；角色圖為暫代圖。</p>
 </blockquote>
 <h2 id="專題問題與功能範圍">專題問題與功能範圍</h2>
 <p>用原創動物闖關遊戲測試機率直覺：使用者先猜 → 電腦模擬 → 對照理論值 → 貓頭鷹呼呼老師解釋 → 變化題。
 研究問題：三類機率問題中，哪一類的直覺誤差最大？看完模擬與解釋後，變化題的誤差是否變小？</p>
+<table>
+<thead>
+<tr>
+<th>關卡</th>
+<th>問題</th>
+<th>前測 → 後測</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 關 三個樹洞（松鼠栗栗）</td>
+<td>n 洞蒙提霍爾：換洞贏的機率 (n − 1) / [n (n − 1 − k)]</td>
+<td>3 洞換洞 2/3 → 5 洞換洞 4/5</td>
+</tr>
+<tr>
+<td>第 2 關 森林生日派對</td>
+<td>生日問題：一年 d 天，幾隻動物撞生日機率過半</td>
+<td>d = 365 → 23 隻；d = 100 → 13 隻</td>
+</tr>
+<tr>
+<td>第 3 關 小熊集蜂蜜貼紙（小熊蜜蜜）</td>
+<td>集券問題：n 種貼紙平均要買 n·H<sub>n</sub> 罐</td>
+<td>n = 6 → 14.7 罐；n = 10 → 約 29.29 罐</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li>必做：第 1 關 蒙提霍爾、第 2 關 生日問題、第 3 關 集點問題</li>
-<li>不做：第 4 關 貝氏定理（2026-12-20 決定）</li>
-<li>詳細規劃：<a href="plan.htm">docs/PLAN.md</a>；課程要求對照：<a href="requirements_checklist.htm">docs/requirements_checklist.md</a></li>
+<li>總結頁：三關前測／後測的誤差倍數 max(猜測 ÷ 答案, 答案 ÷ 猜測) 與比較圖；資料只存在瀏覽器（localStorage），不上傳。</li>
+<li>第 4 關（貝氏定理）：2026-12-20 決定不做，之後視時間有條件加回（見 <a href="meeting_notes.htm">docs/meeting_notes.md</a> ⑩、⑪）。</li>
+<li>詳細規劃：<a href="plan.htm">docs/PLAN.md</a>；課程要求對照：<a href="requirements_checklist.htm">docs/requirements_checklist.md</a>。</li>
 </ul>
 <h2 id="成員與責任">成員與責任</h2>
-<p>許伃萱：全部角色（見 <a href="roles.htm">docs/roles.md</a>）。AI 工具的使用與揭露見 <a href="ai_log.htm">docs/ai_log.md</a>。</p>
+<p>許伃萱：全部角色（見 <a href="roles.htm">docs/roles.md</a>）。AI 工具的使用與揭露見 <a href="ai.htm">docs/ai.md</a>（總覽）與 <a href="ai_log.htm">docs/ai_log.md</a>。</p>
 <h2 id="示範入口">示範入口</h2>
-<p>用瀏覽器直接開啟 <code>site/index.htm</code>（不需要網路、伺服器或安裝任何東西）。</p>
+<p>用瀏覽器直接開啟 <code>site/index.htm</code>（不需要網路、伺服器或安裝任何東西）。遊戲從「開始遊戲」進入；方法與結果在 <code>site/about.htm</code>；所有文件的網頁版在 <code>site/docs/index.htm</code>。</p>
 <h2 id="資料夾">資料夾</h2>
 <table>
 <thead>
@@ -44,19 +70,19 @@
 <tbody>
 <tr>
 <td><code>site/</code></td>
-<td>網站（成果包原始檔，打包時複製成 <code>G05/</code>）</td>
+<td>網站（成果包原始檔，打包時複製成 <code>G05/</code>）；<code>site/docs/</code>、<code>site/repro/</code> 由 <code>build_site.py</code> 產生</td>
 </tr>
 <tr>
 <td><code>R/</code></td>
-<td>R 蒙地卡羅模擬（renv 管理環境）</td>
+<td>R 蒙地卡羅模擬（base R；renv 管理環境）；結果在 <code>R/output/</code>、圖在 <code>R/figures/</code></td>
 </tr>
 <tr>
 <td><code>python/</code></td>
-<td>Python 精確計算、交叉驗證、網站資料產生、pytest</td>
+<td>Python 精確計算與交叉驗證（<code>forest_prob/</code>）、網站資料與文件轉檔（<code>build_site.py</code>）、打包（<code>make_package.py</code>）、pytest</td>
 </tr>
 <tr>
 <td><code>docs/</code></td>
-<td>規劃、提案、資料說明、測試、AI 揭露等文件</td>
+<td>規劃、提案、資料說明、測試、AI 揭露、決策日誌等文件（Markdown）</td>
 </tr>
 <tr>
 <td><code>AIReview/</code></td>
@@ -64,45 +90,97 @@
 </tr>
 <tr>
 <td><code>.claude/skills/</code></td>
-<td>AI skill：sim-validation</td>
+<td>AI skill：sim-validation（模擬結果驗證）</td>
 </tr>
 </tbody>
 </table>
 <h2 id="環境">環境</h2>
 <ul>
-<li>作業系統：Windows 11（開發環境）</li>
+<li>作業系統：Windows 11（開發環境）；macOS／Linux 也可執行（路徑分隔改成 <code>/</code>）</li>
 <li>R 4.3.3（只用 base R；套件管理 renv 1.3.1）</li>
-<li>Python 3.10.1（pytest 8.3.4、markdown 3.7）</li>
+<li>Python 3.10.1（pytest 8.3.4、markdown 3.7，版本固定在 <code>python/requirements.txt</code>）</li>
+<li>Node.js（選用，開發用 v22.14.0）：只有網頁冒煙測試需要；沒有 Node 時那幾項測試自動略過</li>
+<li><strong>不需要</strong>網路、帳號、密碼、金鑰或任何外部 API，沒有費用</li>
 </ul>
-<h3 id="R">R</h3>
+<h2 id="執行順序-完整重跑">執行順序（完整重跑）</h2>
 <ol>
-<li>用 RStudio 開啟 <code>R/forest_probability.Rproj</code>（工作目錄自動是 <code>R/</code>）。</li>
-<li>在 Console 執行 <code>renv::restore()</code>。</li>
-<li>執行 <code>source("run_all.R")</code>（目前包含第 1 關，約 1 分半；結果寫到 <code>R/output/</code> 與 <code>R/figures/</code>）。</li>
+<li><strong>R 模擬</strong>：用 RStudio 開啟 <code>R/forest_probability.Rproj</code>（工作目錄自動是 <code>R/</code>），在 Console 執行 <code>renv::restore()</code>，再執行 <code>source("run_all.R")</code>。
+   命令列：在 <code>R/</code> 資料夾執行 <code>Rscript run_all.R</code>。約 6 分鐘，結果寫到 <code>R/output/</code>、<code>R/figures/</code>，執行環境寫到 <code>R/output/session_info.txt</code>。</li>
+<li><strong>Python 環境</strong>（repo 根目錄，Windows PowerShell）：</li>
 </ol>
-<h3 id="Python">Python</h3>
-<p>在 repo 根目錄執行（Windows PowerShell）：</p>
-<pre><code>python -m venv .venv
-.venv\Scripts\activate
-python -m pip install -r python/requirements.txt
-python -m pytest
-</code></pre>
+<p><code>python -m venv .venv
+   .venv\Scripts\activate
+   python -m pip install -r python/requirements.txt</code></p>
+<ol start="3">
+<li><strong>交叉驗證</strong>：<code>python python/cross_validate.py --level 1</code>（2、3 關改 <code>--level 2</code>、<code>--level 3</code>）；任何一項失敗就停止並回傳 1。</li>
+<li><strong>網站資料與文件頁</strong>：<code>python python/build_site.py</code>（先驗證三關，失敗就不產生網站資料）。</li>
+<li><strong>測試</strong>：<code>python -m pytest</code>（約 30–40 秒）。</li>
+<li><strong>成果包</strong>：<code>python python/make_package.py</code>（開發版）；交件時 <code>python python/make_package.py --release --version final-v1.0</code>。輸出在 <code>dist/</code>（不進 git）。</li>
+</ol>
+<h2 id="最小示例">最小示例</h2>
+<table>
+<thead>
+<tr>
+<th>輸入</th>
+<th>預期輸出</th>
+<th>容差</th>
+<th>時間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 關：3 洞、老師開 1 洞，R 模擬 N = 10,000（種子 115007）</td>
+<td>換洞贏的估計值 0.6601，理論 2/3</td>
+<td>|估計 − 理論| ≤ 4·SE（SE ≈ 0.0047）</td>
+<td>約 1 分半（第 1 關全部情境與涵蓋率）</td>
+</tr>
+<tr>
+<td>第 2 關：d = 365、k = 23，N = 10,000</td>
+<td>估計值 0.5051，理論 ≈ 0.5073</td>
+<td>同上</td>
+<td>約 45 秒（含其他情境）</td>
+</tr>
+<tr>
+<td>第 3 關：n = 6，N = 10,000</td>
+<td>平均 14.6468 罐，理論 14.7</td>
+<td>同上（SE ≈ 0.062）</td>
+<td>約 3 分 40 秒（含其他情境）</td>
+</tr>
+<tr>
+<td><code>python python/cross_validate.py --level 3</code></td>
+<td>5/5 通過、涵蓋率 0.958</td>
+<td>SE = 0 的列要完全相等</td>
+<td>1 秒內</td>
+</tr>
+</tbody>
+</table>
+<p>同一種子重跑，<code>R/output/*.csv</code> 的 SHA-256 應與 <a href="data_notes.htm">docs/data_notes.md</a> 第 4 節相同。網頁上的即時模擬用瀏覽器亂數，每次略有不同，不作為正式結果。</p>
+<h2 id="測試方法">測試方法</h2>
+<ul>
+<li><strong>pytest</strong>（<code>python/tests/</code>）：Python 精確值與窮舉、交叉驗證與故意做壞的 fixtures、網站檔名／連結／編碼／無網路請求、沒有帳密與 email、文件轉檔的安全過濾、成果包 manifest 與 ZIP。</li>
+<li><strong>node 冒煙測試</strong>（<code>python/tests/js/</code>）：用極簡的假 DOM 實際執行每一關的網頁程式（錯誤輸入、模擬、前後測、總結頁）。</li>
+<li><strong>R <code>stopifnot()</code></strong>：每關寫檔前檢查欄位、範圍、與理論值差距 ≤ 4·SE、同種子可重現、涵蓋率在 93.5%–96.5%。</li>
+<li><strong>交件模式</strong>：<code>FPA_RELEASE=1 python -m pytest</code> 不允許任何缺檔（報告、簡報、影片都要到位）。</li>
+<li>實際輸出見 <a href="test_report.htm">docs/test_report.md</a>。</li>
+</ul>
+<h2 id="離線備援">離線備援</h2>
+<p>網站是純 HTML＋CSS＋原生 JavaScript，雙擊 <code>index.htm</code> 就能用；R 結果事先寫進 <code>site/assets/js/results_data.js</code>，不需要讀取 csv 或連網。成果包內附程式與資料（<code>site/repro/</code>），沒有 GitHub 也能重現。</p>
 <h2 id="成果影片與附件">成果影片與附件</h2>
 <ul>
-<li>成果影片 MP4（<code>site/media/G05_Video.mp4</code>）檔案太大，<strong>不放進 git</strong>；交件時放進成果包，網頁可直接播放。雲端連結只是補充。</li>
+<li>成果影片 MP4（<code>site/media/G05_Video.mp4</code>）檔案太大，<strong>不放進 git</strong>；交件時放進成果包，網頁可直接播放，manifest 列出 SHA-256。雲端連結只是補充。</li>
 <li>書面報告、簡報、字幕與文字稿都放在 <code>site/report/</code>、<code>site/slides/</code>、<code>site/media/</code>，網頁使用本地端連結。</li>
 </ul>
 <h2 id="資料來源與授權">資料來源與授權</h2>
 <ul>
-<li>資料：全部由本組程式模擬產生（參數為教學用假設），見 <a href="data_notes.htm">docs/data_notes.md</a>。</li>
-<li>授權：程式 MIT（<a href="../repro/code/LICENSE.txt">LICENSE</a>）；文件與原創圖片 CC BY-NC 4.0（<a href="licenses.htm">docs/licenses.md</a>）。</li>
-<li>不需要任何帳號、密碼、金鑰或外部 API；不需要網路即可執行。</li>
+<li>資料：全部由本組程式模擬產生（參數為教學用假設），見 <a href="data_notes.htm">docs/data_notes.md</a>。不含個人資料；試用紀錄只放匿名彙整。</li>
+<li>授權：程式 MIT（<a href="../repro/code/LICENSE.txt">LICENSE</a>）；文件、原創圖片與模擬資料 CC BY-NC 4.0（<a href="licenses.htm">docs/licenses.md</a>）。</li>
 </ul>
-<h2 id="待補-之後各階段完成">待補（之後各階段完成）</h2>
+<h2 id="已知問題">已知問題</h2>
 <ul>
-<li>最小示例的輸入、預期輸出、容差與大致執行時間</li>
-<li>完整重跑順序與離線備援說明</li>
-<li>已知問題與測試方法細節</li>
+<li>角色與道具圖是暫代圖（標示「暫代圖」），本人提供正式 PNG 後同名替換即可，不影響數字。</li>
+<li>手機 375 px 版面尚未用實機測試（無頭瀏覽器最小寬度約 500 px）。</li>
+<li>試用（3–5 人）、獨立重跑、vibe coding 尚未進行；相關紀錄在進行後才填寫。</li>
+<li>第 3 關平均的 95% CI 使用常態近似；罐數分布右偏，但 N = 10,000 時涵蓋率實驗 0.958 支持這個近似。</li>
 </ul>
 </main>
 

@@ -8,4 +8,12 @@
 - 2026-12-17　`plan:` 專題規劃 v1.0（commit 0d73401）
 - 2026-12-17　`chore:` 階段 1 環境與共用骨架（commit aa666ea）
 - 2026-12-17　`feat(level1):` 第 1 關 Python、R、交叉驗證與關卡頁（commit 6ad7791）
-- 2026-12-20　組別改為 G05；影片與附件改為本地端連結；第 4 關不做；統一 LF 換行（待 commit）
+- 2026-12-20　`chore:` 組別改為 G05；影片與附件改為本地端連結；第 4 關不做；統一 LF 換行（commit ef6b95e）
+- 2026-12-20　`feat(site):` 角色與道具暫代圖 30 張 PNG（commit 7207aa9）
+- 2026-12-20　`feat(level2):` 第 2 關 Python（0e5b386）、R 與涵蓋率（9edfd76）、交叉驗證與 skill 案例 2、3（824baff）、關卡頁（460984f）
+- 2026-12-20　`feat(level3):` 第 3 關 Python（d8144a2）、R 與涵蓋率（01d4d2d）、交叉驗證（cf6839c）、關卡頁（5cb484e）
+- 2026-12-20　`feat:` 總結頁三關比較圖（834bad0）、方法與結果頁（2597290）
+- 2026-12-20　`chore(R):` run_all.R 完整重跑、session_info、renv::snapshot()（becbe75）
+- 2026-12-20　`feat(site):` 文件轉網頁、AI 協作總覽頁、重現說明、成果包內附程式與資料（2b1b67a）
+- 2026-12-20　`feat(release):` make_package.py、manifest、ZIP（d9735fc）
+- 2026-12-20　`docs:` data_notes、test_report、debug_log、ai_log 第 5 筆、README 完稿等（本則所在 commit）

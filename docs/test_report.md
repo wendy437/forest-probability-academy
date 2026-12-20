@@ -19,6 +19,20 @@
 | T11 | 交件檔案與本地連結（`test_site_files.py` 新增 7 項，教師 12/19 公告）：交件檔存在或列在 pending；MP4 有效（ftyp）；首頁直接連到每個交件檔；影片頁用 `<video>` 播放本地 MP4、有字幕軌與下載連結；每張首頁卡片有本地連結；MP4 被 `.gitignore` 排除；網站不再出現 G07；網站不再連到第 4 關 | 開發模式 6 項 PASSED、MP4 有效性 1 項 SKIPPED（影片尚未放入，交件模式會改成失敗） | 通過 |
 | T12 | 交件模式負向檢查：`FPA_RELEASE=1` 時缺少報告、簡報、MP4、docs 頁面必須失敗 | 5 項 FAILED（必要頁面、連結、複製後連結、交件檔、MP4），符合預期；交件前補齊檔案後應全部通過 | 符合預期（測試有效） |
 | T13 | 字幕轉檔與外部連結清單（`test_build_site.py` 新增 4 項）：srt → vtt 加標頭、時間逗號改句點、去掉 BOM 與 CR；空檔或沒有時間格式要報錯；`list_external_links.py` 只列出允許的網域 | 4 項 PASSED；實際執行 `list_external_links.py` 列出 1 個外部連結（GitHub repo） | 通過 |
+| T14 | 第 2 關 Python（`test_birthday.py`，43 項）：已知答案 d=365 時 k=22→0.4757、k=23→0.5073；k* 對 d=2、7、12、100、365 分別為 2、4、5、13、23；邊界 k≤1→0、k>d→1、k=d 不等於 1；窮舉＝公式；異常輸入；模擬誤差 <4·SE 且可重現 | 43 項全部 PASSED | 通過 |
+| T15 | 第 2 關 R 模擬（`level2_birthday.R`）：9 個情境 N=10,000；`stopifnot` 檢查範圍、4·SE、邊界列估計值剛好 0／1 且 SE=0、同種子重跑相同；涵蓋率 d=365、k=23；機率曲線 k=1…60 每點 N=2,000 都在 4·SE 內 | 全部通過；涵蓋率 0.946；約 44 秒 | 通過 |
+| T16 | 第 2 關交叉驗證與 skill 案例 2、3（`test_cross_validation.py` 新增 4 項）：邊界列完全相等；SE=0 卻不相等的壞檔要失敗；`--csv` 檢查 fixtures 不寫出比對檔；圖檔與涵蓋率在 `--csv` 模式標示「不適用」 | `cross_validate.py --level 2`：9/9 通過；三個壞檔都回報失敗（見 `skill_usage.md`） | 通過；開發中發現 D05，已修正 |
+| T17 | 第 2 關網頁（node `level2_smoke.js`）：錯誤輸入（空白、abc、0、22.5、1001）提示且不記錄；全形「１８３」可接受、誤差 7.96 倍；R 表 9 列都通過、涵蓋率 94.6%；模擬防呆 5 種；d=365、k=23、N=50,000 估計值離 50.73% 在 4·SE 內；邊界 k=1→0%、d=7,k=8→100% 並提示鴿籠原理；d=100 時 k*=13；親手辦派對撞生日後停止；後測 14 判「很接近」；重開頁面答案保留；summary 讀到紀錄 | PASSED | 通過 |
+| T18 | 第 3 關 Python（`test_coupon.py`，61 項）：n=6→147/10、n=10→7381/252；H_n；變異數 n=6≈38.99；邊界 n=1；罐數比種類少時機率 0；排容原理＝n·H_n（n=1…15、20、30）；窮舉 n^t 種序列＝排容分布；P(T=t) 加權和＝E[T]；n=6 中位數 13；異常輸入；模擬誤差 <4·SE | 61 項全部 PASSED | 通過 |
+| T19 | 第 3 關 R 模擬（`level3_coupon.R`）：n=1、2、6、10、20 各 N=10,000；`stopifnot` 檢查 4·SE、n=1 剛好 1 罐且 SE=0、最少 n 罐、同種子重跑相同；涵蓋率 n=6；分布圖理論機率總和為 1 | 全部通過；涵蓋率 0.958；約 3 分 40 秒；圖 3-1～3-3 人工檢視正常 | 通過 |
+| T20 | 第 3 關交叉驗證（新增 3 項）：n=1 邊界列完全相等；平均題不受 [0,1] 限制；把 n=6 平均改成 16 罐（CI 一起平移）必須只有該列失敗 | `cross_validate.py --level 3`：5/5 通過；3 項 PASSED | 通過 |
+| T21 | 第 3 關網頁與總結頁（node `level3_smoke.js`）：收集冊初始全灰；錯誤輸入提示；全形小數「７．５」可接受、誤差 1.96 倍；R 表 5 列、涵蓋率 95.8%；模擬防呆 5 種；n=6、N=20,000 平均離 14.7 在 4·SE 內並顯示中位數；n=1 每次 1 罐；一直買到集滿後 6 張都亮；後測 28 判「很接近」；總結頁三關比較圖依前測誤差排序、每關一條常見直覺答案對照線（7.96、2.45、1.33 倍） | PASSED | 通過 |
+| T22 | 方法與結果頁（node `about_smoke.js`）：三關表格列數 8、9、5，全部通過；顯示 csv SHA-256；涵蓋率 94.0%、94.6%、95.8% 都在合理範圍 | PASSED | 通過 |
+| T23 | 文件轉網頁（`test_docs_build.py`，33 項）：過濾器刪除 script、onclick、javascript:、iframe、onerror、非 text-align 的 style、註解、form；保留表格與程式碼；連結改寫（.md→.htm、已複製的程式改本地路徑、其餘連 GitHub、mailto 與 repo 外路徑刪除、非允許外部網址改純文字）；28 份文件與總覽都產生；todo_for_me 不轉成網頁；沒有殘留 script 或插入記號；對話紀錄無 email 與本機路徑；重現頁有版本欄位與本地連結；複本與原檔相同；對話匯出的 --since／--until、去識別化、自動摘要訊息 | 33 項 PASSED | 通過；開發中發現 D06，已修正 |
+| T24 | 成果包（`test_package.py`，11 項）：ZIP 檔名與根目錄（G05/、G05_manifest.csv）；manifest 欄位依指引；site 每個檔案都列出且有 SHA-256；受限項目有理由與位置；版本只寫進成果包；竄改 ZIP 與多出檔案會被抓到；交件版缺檔、未 commit、未指定版本要停止；有 MP4 與雲端連結時寫入備註；雲端連結只接受 drive.google.com | 11 項 PASSED；實際執行 `make_package.py`：144 個檔案、受限 2 列、ZIP 0.64 MB，解壓核對全部相符 | 通過 |
+| T25 | 完整重跑（`run_all.R`，2026-12-20 19:48–19:53）：三關一起重跑，csv 必須與重跑前相同 | 7 個 csv 的 SHA-256 完全相同，圖檔無變動；涵蓋率 0.940、0.946、0.958；`renv::snapshot()`：lockfile 已是最新 | 通過 |
+| T26 | 交件模式負向檢查（2026-12-20 晚上重做）：`FPA_RELEASE=1` | 4 項 FAILED（連結、複製後連結、交件檔、MP4），都是報告、簡報、影片、字幕尚未放入；docs 頁面已產生，所以「必要頁面」改為通過 | 符合預期 |
+| T27 | 全部 pytest（2026-12-20 整合完成後） | 345 passed、1 skipped（影片尚未放入） | 通過 |
 
 ## 執行紀錄
 
@@ -352,3 +366,80 @@ FAILED python/tests/test_site_files.py::test_video_file_is_valid_mp4_when_presen
 說明：交件檔與 docs 頁面尚未產生，失敗是預期結果（T12）。
 
 說明：T01 的連結檢查在開發期間允許 `python/tests/pending_links.txt` 列出的 21 個尚未產生的頁面；交件時以 `FPA_RELEASE=1` 執行，不允許任何缺檔。
+
+### 2026-12-20 第 2、3 關與整合：pytest（`python -m pytest -q -rs`）
+
+```
+=========================== short test summary info ===========================
+SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
+345 passed, 1 skipped in 35.80s
+```
+
+各檔測試數（`pytest --co -q`）：
+
+```
+     43 python/tests/test_birthday.py
+     13 python/tests/test_build_site.py
+     61 python/tests/test_coupon.py
+     32 python/tests/test_cross_validation.py
+     33 python/tests/test_docs_build.py
+     61 python/tests/test_monty.py
+      3 python/tests/test_no_secrets.py
+     11 python/tests/test_package.py
+     85 python/tests/test_site_files.py
+      4 python/tests/test_site_js.py
+```
+
+`test_site_js.py` 的 4 項是用 node v22.14.0 執行 `level1_smoke.js`、`level2_smoke.js`、`level3_smoke.js`、`about_smoke.js`。
+
+### 2026-12-20 R 完整重跑（在 `R/` 執行 `Rscript -e 'source("run_all.R"); renv::snapshot(prompt = FALSE)'`）
+
+```
+開始執行： 2026-12-20 19:48:05
+第 1 關涵蓋率： 0.94
+第 2 關涵蓋率： 0.946
+第 3 關涵蓋率： 0.958
+全部完成： 2026-12-20 19:53:54
+- The lockfile is already up to date.
+```
+
+重跑前後 `sha256sum R/output/*.csv` 用 `diff` 比對：無差異。
+
+第 3 關 R 結果（`print(result)`）：
+
+```
+  level scenario  n  k  d n_sim estimate         se    ci_low   ci_high
+1     3     mean  1 NA NA 10000   1.0000 0.00000000  1.000000  1.000000
+2     3     mean  2 NA NA 10000   2.9897 0.01433527  2.961603  3.017797
+3     3     mean  6 NA NA 10000  14.6468 0.06214009 14.525005 14.768595
+4     3     mean 10 NA NA 10000  29.1801 0.11149749 28.961565 29.398635
+5     3     mean 20 NA NA 10000  72.1262 0.23965548 71.656475 72.595925
+    theory   seed
+1  1.00000 115007
+2  3.00000 115007
+3 14.70000 115007
+4 29.28968 115007
+5 71.95479 115007
+第 3 關涵蓋率： 0.958
+```
+
+### 2026-12-20 成果包（`python python/make_package.py`，開發版）
+
+```
+成果包：dist/G05/（144 個檔案）
+manifest：dist/G05_manifest.csv（公開 144 列、受限 2 列）
+ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（0.64 MB），解壓核對 SHA-256 全部相符
+注意：開發版，尚缺交件檔 ['report/G05_Report.pdf', 'report/G05_Report.docx', 'slides/G05_Slides.pdf', 'slides/G05_Slides.pptx', 'media/G05_Video.mp4', 'media/G05_Subtitles.srt', 'media/G05_Transcript.pdf']
+```
+
+### 2026-12-20 交件模式（`FPA_RELEASE=1 python -m pytest -q python/tests/test_site_files.py`）
+
+```
+FAILED python/tests/test_site_files.py::test_all_refs_stay_inside_site - Asse...
+FAILED python/tests/test_site_files.py::test_site_works_when_copied_alone - A...
+FAILED python/tests/test_site_files.py::test_deliverables_exist_or_pending - ...
+FAILED python/tests/test_site_files.py::test_video_file_is_valid_mp4_when_present
+4 failed, 81 passed in 5.51s
+```
+
+說明：報告、簡報、影片、字幕、文字稿尚未放入，失敗是預期結果（T26）。開發模式允許的待產生連結剩 8 個（`pending_links.txt`），全部是本人製作的交件檔。
