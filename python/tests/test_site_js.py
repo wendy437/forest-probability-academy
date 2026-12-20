@@ -15,7 +15,7 @@ NODE = shutil.which("node")
 
 
 @pytest.mark.skipif(NODE is None, reason="沒有安裝 node，略過 JS 煙霧測試")
-@pytest.mark.parametrize("script", ["level1_smoke.js", "level2_smoke.js"])
+@pytest.mark.parametrize("script", ["level1_smoke.js", "level2_smoke.js", "level3_smoke.js"])
 def test_level_page_js(script):
     result = subprocess.run([NODE, str(JS_DIR / script), str(SITE_ROOT)],
                             capture_output=True, text=True, encoding="utf-8", timeout=120)

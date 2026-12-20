@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 關 小熊集蜂蜜貼紙｜森林機率學院</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.htm">森林機率學院</a>
+    <nav><a href="game.htm">關卡</a><a href="summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap level-page">
+  <p class="step-label">第 3 關（必做）</p>
+  <h1>小熊集蜂蜜貼紙</h1>
+
+  <section class="story" aria-labelledby="story-title">
+    <h2 id="story-title" class="visually-hidden">故事</h2>
+    <img id="story-bear" src="assets/img/bear.png" alt="小熊蜜蜜抱著蜂蜜罐">
+    <p>小熊蜜蜜最愛的蜂蜜，每一罐都附送 1 張貼紙，一共有 <strong>6 種</strong>，每種出現的機會一樣。蜜蜜想把 6 種全部集滿！呼呼老師問：平均要買<strong>幾罐</strong>蜂蜜才能集滿？</p>
+  </section>
+
+  <!-- 1. 前測 -->
+  <section class="panel" id="pre" aria-labelledby="pre-title">
+    <h2 id="pre-title">① 先猜猜看</h2>
+    <p>6 種貼紙、每罐隨機送 1 張。<strong>平均</strong>要買幾罐蜂蜜，才能把 6 種都集滿？</p>
+    <p class="input-row">
+      <label for="pre-input">我猜（1–1000）：</label>
+      <input id="pre-input" type="text" inputmode="decimal" autocomplete="off" placeholder="例如 8">
+      <span>罐</span>
+      <button class="btn" id="pre-btn" type="button">送出我的猜測</button>
+    </p>
+    <div class="owl-say" aria-live="polite">
+      <img src="assets/img/owl_teacher.png" alt="呼呼老師">
+      <p id="pre-msg">可以填小數（例如 9.5），送出後就不能改囉。</p>
+    </div>
+  </section>
+
+  <div id="after-pre" hidden>
+
+    <!-- 2. 親手買蜂蜜 -->
+    <section class="panel" id="play" aria-labelledby="play-title">
+      <h2 id="play-title">② 陪蜜蜜買蜂蜜</h2>
+      <p>按「買一罐」，看看會拿到哪一張貼紙。重複的貼紙不算新的喔！</p>
+      <div class="play-head">
+        <img id="play-bear" src="assets/img/bear.png" alt="小熊蜜蜜">
+        <img src="assets/img/honey_jar.png" alt="蜂蜜罐">
+      </div>
+      <ul class="sticker-board" aria-label="貼紙收集冊">
+        <li><img id="sticker1" src="assets/img/sticker_1.png" alt="貼紙 1（還沒拿到）"></li>
+        <li><img id="sticker2" src="assets/img/sticker_2.png" alt="貼紙 2（還沒拿到）"></li>
+        <li><img id="sticker3" src="assets/img/sticker_3.png" alt="貼紙 3（還沒拿到）"></li>
+        <li><img id="sticker4" src="assets/img/sticker_4.png" alt="貼紙 4（還沒拿到）"></li>
+        <li><img id="sticker5" src="assets/img/sticker_5.png" alt="貼紙 5（還沒拿到）"></li>
+        <li><img id="sticker6" src="assets/img/sticker_6.png" alt="貼紙 6（還沒拿到）"></li>
+      </ul>
+      <p class="input-row">
+        <button class="btn" id="buy-btn" type="button">買一罐</button>
+        <button class="btn btn-secondary" id="until-btn" type="button">一直買到集滿</button>
+        <button class="btn btn-secondary" id="reset-btn" type="button">重新收集</button>
+      </p>
+      <p id="play-msg" class="feedback" aria-live="polite">還沒開始買。</p>
+      <p id="play-tally" class="pending">還沒有集滿過。</p>
+    </section>
+
+    <!-- 3. 模擬 -->
+    <section class="panel" id="sim" aria-labelledby="sim-title">
+      <h2 id="sim-title">③ 讓電腦幫蜜蜜集很多次</h2>
+      <p>電腦一次又一次從頭開始收集，記錄每次集滿買了幾罐，最後算平均。</p>
+      <div class="param-grid">
+        <p><label for="sim-n">貼紙種類 n（1–50）</label><br>
+          <input id="sim-n" type="number" min="1" max="50" step="1" value="6" inputmode="numeric"></p>
+        <p><label for="sim-runs">收集次數 N（100–20000）</label><br>
+          <input id="sim-runs" type="number" min="100" max="20000" step="100" value="10000" inputmode="numeric"></p>
+      </div>
+      <p><button class="btn" id="sim-btn" type="button">開始模擬</button></p>
+      <p id="sim-msg" class="feedback" aria-live="polite"></p>
+      <div id="sim-out" hidden>
+        <canvas id="sim-canvas" width="640" height="340" role="img"
+                aria-label="平均罐數隨模擬次數變化的收斂圖：藍線是模擬累積平均，橘色虛線是理論值"></canvas>
+        <div class="table-scroll">
+          <table>
+            <caption id="sim-caption">表 3-1　網頁即時模擬結果</caption>
+            <thead>
+              <tr><th scope="col">項目</th><th scope="col">模擬估計值</th><th scope="col">標準誤 SE</th><th scope="col">95% 信賴區間</th><th scope="col">理論值</th></tr>
+            </thead>
+            <tbody id="sim-rows"></tbody>
+          </table>
+        </div>
+        <p class="pending">網頁用瀏覽器的亂數，每次結果會略有不同；可重現的正式結果請看下面的 R 模擬。</p>
+      </div>
+    </section>
+
+    <!-- 4. R 與 Python -->
+    <section class="panel" id="r-results" aria-labelledby="r-title">
+      <h2 id="r-title">④ 對照：R 模擬與精確理論值</h2>
+      <p>本組用 R 每個情境模擬 10,000 次收集（固定亂數種子）。R 用 n × H<sub>n</sub> 算理論值，Python 改用另一種方法（排容原理）算出精確分數來核對。</p>
+      <div class="table-scroll">
+        <table>
+          <caption>表 3-2　R 模擬（N = 10,000）與 Python 精確值（單位：罐）</caption>
+          <thead>
+            <tr><th scope="col">貼紙種類</th><th scope="col">R 平均罐數</th><th scope="col">95% 信賴區間</th><th scope="col">精確值</th><th scope="col">交叉驗證</th></tr>
+          </thead>
+          <tbody id="r-rows"><tr><td colspan="5">載入中…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="pending">n = 1 是邊界情況：只有一種貼紙，第 1 罐就集滿，每次都剛好 1 罐，標準誤為 0，所以要求和精確值完全相等。</p>
+      <figure>
+        <img src="assets/img/r_level3_histogram.png"
+             alt="圖 3-3：6 種貼紙時集滿所需罐數的分布，最常見約 10 到 12 罐，右邊拖著長長的尾巴，平均 14.7 罐落在高峰右邊">
+        <figcaption>圖 3-3　6 種貼紙：集滿需要的罐數分布（N = 10,000，種子 115007，本組 R 模擬）。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/r_level3_convergence.png"
+             alt="圖 3-1：6 種貼紙時，平均罐數隨模擬次數增加，藍線逐漸貼近 14.7 罐的理論值">
+        <figcaption>圖 3-1　6 種貼紙：平均罐數隨模擬次數收斂（N = 10,000）。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/r_level3_coverage.png"
+             alt="圖 3-2：重複 1000 次模擬，95% 信賴區間包含理論值的比例，最後落在 93.5% 到 96.5% 的合理範圍內">
+        <figcaption id="cov-caption">圖 3-2　95% 信賴區間的涵蓋率（重複 1,000 次、每次 N = 1,000）。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 5. 解釋 -->
+    <section class="panel" id="explain" aria-labelledby="explain-title">
+      <h2 id="explain-title">⑤ 呼呼老師解釋</h2>
+      <div class="owl-say">
+        <img src="assets/img/owl_explain.png" alt="呼呼老師拿著指示棒解說">
+        <div>
+          <p id="explain-pre"></p>
+          <p><strong>答案是平均 14.7 罐</strong>。很多人會猜 6 罐或 7、8 罐，因為忘了「越到後面越難抽到新貼紙」。</p>
+          <p><strong>一張一張來想：</strong>第 1 張一定是新的（1 罐）；有 1 種之後，新貼紙的機會是 5/6，平均要 6/5 罐；有 2 種之後是 4/6，平均 6/4 罐……最後一種只剩 1/6 的機會，平均要 <strong>6 罐</strong>才等得到！</p>
+          <p>加起來：6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1 = 6 × (1 + 1/2 + 1/3 + 1/4 + 1/5 + 1/6) = <strong>14.7 罐</strong>。</p>
+          <p><strong>推廣：</strong>n 種貼紙平均要 n × (1 + 1/2 + … + 1/n) 罐，括號裡叫「調和數」H<sub>n</sub>。種類變多時，罐數比種類數增加得更快。</p>
+          <p><strong>平均不等於「通常」：</strong>罐數的分布右邊拖著長尾巴（運氣不好要買 30 罐以上），所以<strong>一半的機會在 13 罐內</strong>就集滿，比平均 14.7 罐少。</p>
+          <p><strong>統計小提醒：</strong>平均的標準誤 = 樣本標準差 ÷ √N，估計值 ± 1.96 SE 是 95% 信賴區間。<span id="cov-sentence"></span></p>
+          <p><strong>限制：</strong>這裡假設每種貼紙出現的機會一樣，而且每罐互相獨立。真實商品如果有「稀有款」，要買的罐數會更多。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 後測 -->
+    <section class="panel" id="post" aria-labelledby="post-title">
+      <h2 id="post-title">⑥ 變化題</h2>
+      <p>蜂蜜工廠推出新系列，貼紙變成 <strong>10 種</strong>。平均要買幾罐才能集滿？</p>
+      <p class="input-row">
+        <label for="post-input">我的答案（1–1000）：</label>
+        <input id="post-input" type="text" inputmode="decimal" autocomplete="off">
+        <span>罐</span>
+        <button class="btn" id="post-btn" type="button">送出答案</button>
+      </p>
+      <div class="owl-say" aria-live="polite">
+        <img id="post-owl" src="assets/img/owl_teacher.png" alt="呼呼老師">
+        <p id="post-msg">提示：可以用上面的模擬，把貼紙種類改成 10 試試看。</p>
+      </div>
+    </section>
+
+    <section class="panel" id="next" aria-labelledby="next-title" hidden>
+      <h2 id="next-title">完成第 3 關！</h2>
+      <p><a class="btn" href="summary.htm">到總結頁看看我的直覺</a></p>
+      <p><a href="game.htm">回關卡選單</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="game.htm">回關卡選單</a>｜<a href="index.htm">回成果首頁</a></p></div>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/results_data.js"></script>
+<script src="assets/js/level3_coupon.js"></script>
+</body>
+</html>

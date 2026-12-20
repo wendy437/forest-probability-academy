@@ -133,3 +133,10 @@ video { display: block; width: 100%; height: auto; background: #000; border-radi
 .guest-list { columns: 2 14rem; margin: .5rem 0; padding-left: 1.6rem; }
 .guest-list li { margin: .15rem 0; break-inside: avoid; }
 .guest-list li.clash { color: #9a3412; font-weight: bold; }
+
+/* 第 3 關：貼紙收集冊 */
+.sticker-board { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; list-style: none; padding: 0; margin: .75rem 0; max-width: 32rem; }
+.sticker-board img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; transition: filter .2s, opacity .2s; }
+.sticker-board img.sticker-missing { filter: grayscale(1); opacity: .3; }
+.sticker-board img.sticker-got { filter: none; opacity: 1; outline: 3px solid #e0a526; }
+@media (max-width: 520px) { .sticker-board { grid-template-columns: repeat(3, 1fr); } }
