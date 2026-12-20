@@ -1,13 +1,18 @@
-/* summary.js：四關直覺誤差與前後測對照（只讀本機紀錄） */
+/* summary.js：森林慶典結局＋四關直覺誤差與前後測對照（只讀本機紀錄）
+   vibe coding 第 2 輪（2026-12-20）：四關的變化題都完成，慶典就順利舉行；否則列出還差哪幾件事。 */
 "use strict";
 
 (function () {
   var LEVELS = [
     // common：常見直覺答案；truth：該題正確答案（用來畫橘色對照線）
-    { id: "level1", name: "第 1 關 三個樹洞", unit: "%", common: 50, truth: 200 / 3 },
-    { id: "level2", name: "第 2 關 森林生日派對", unit: "隻", common: 183, truth: 23 },
-    { id: "level3", name: "第 3 關 小熊集蜂蜜貼紙", unit: "罐", common: 6, truth: 14.7 },
-    { id: "level4", name: "第 4 關 狐狸偵探抓小偷", unit: "%", common: 95, truth: 1900 / 118 }
+    { id: "level1", name: "第 1 關 三個樹洞", unit: "%", common: 50, truth: 200 / 3,
+      href: "level1_monty.htm", task: "幫栗栗找回橡果" },
+    { id: "level2", name: "第 2 關 森林生日派對", unit: "隻", common: 183, truth: 23,
+      href: "level2_birthday.htm", task: "幫蜜蜜準備生日蛋糕" },
+    { id: "level3", name: "第 3 關 小熊集蜂蜜貼紙", unit: "罐", common: 6, truth: 14.7,
+      href: "level3_coupon.htm", task: "集滿貼紙換慶典蜂蜜" },
+    { id: "level4", name: "第 4 關 狐狸偵探抓小偷", unit: "%", common: 95, truth: 1900 / 118,
+      href: "level4_bayes.htm", task: "陪橘探長找回蜂蜜" }
   ];
   var AXIS_MAX = 16;   // 橫軸上限 16 倍；超過的畫到最右邊並標示
 
@@ -66,8 +71,37 @@
       (got === FPA.BADGES.length ? "，全部集滿！" : "");
   }
 
+  /* 慶典結局：完成變化題（有後測紀錄）才算解決那件事 */
+  function done(data, id) { return !!(data[id] && data[id].post); }
+
+  function castImg(file, alt) {
+    return "<img class=\"bob\" src=\"assets/img/" + file + "\" alt=\"" + alt + "\">";
+  }
+
+  function renderFestival(data) {
+    var todo = LEVELS.filter(function (lv) { return !done(data, lv.id); });
+    var all = todo.length === 0;
+    document.getElementById("festival-title").textContent = all ? "森林慶典順利舉行！" : "森林慶典還在準備中……";
+    document.getElementById("festival-cast").innerHTML =
+      castImg(all ? "owl_happy.png" : "owl_teacher.png", "呼呼老師") +
+      castImg(done(data, "level1") ? "squirrel_happy.png" : "squirrel.png", "松鼠栗栗") +
+      castImg(done(data, "level2") && done(data, "level3") ? "bear_happy.png" : "bear.png", "小熊蜜蜜") +
+      castImg(done(data, "level4") ? "fox_happy.png" : "fox.png", "狐狸橘探長");
+    var solved = LEVELS.length - todo.length;
+    document.getElementById("festival-msg").textContent = all
+      ? "慶典開始了！栗栗的橡果堆成小山，生日蛋糕點上了蠟燭，大罐蜂蜜擺在正中央，橘探長的警報器也安安靜靜。" +
+        "呼呼老師舉起杯子：「謝謝新同學，用機率幫大家解決了四件事！」"
+      : "明天就是森林慶典！" + (solved > 0 ? "你已經解決 " + solved + " 件事，" : "") +
+        "還差 " + todo.length + " 件事要幫忙：";
+    document.getElementById("festival-todo").innerHTML = todo.map(function (lv) {
+      return "<li><a href=\"" + lv.href + "\">" + lv.name.slice(0, 5) + "：" + lv.task + "</a></li>";
+    }).join("");
+    document.getElementById("festival-confetti").hidden = !all;
+  }
+
   function render() {
     var data = FPA.loadProgress();
+    renderFestival(data);
     renderBadges(data);
     var rows = "", worst = null;
     LEVELS.forEach(function (lv) {
@@ -81,7 +115,7 @@
     document.getElementById("summary-rows").innerHTML = rows;
     renderChart(data);
     document.getElementById("owl-summary").textContent = worst
-      ? "呼呼老師：目前你的直覺在「" + worst.name + "」差最多，前測差了 " + worst.ratio.toFixed(2) + " 倍。"
+      ? "呼呼老師：你的直覺在「" + worst.name + "」差最多，一開始差了 " + worst.ratio.toFixed(2) + " 倍。看看藍色的後測，是不是短多了？"
       : "呼呼老師：你還沒有挑戰任何關卡，先去玩一關吧！";
     if (!FPA.storageAvailable) {
       document.getElementById("storage-note").textContent =

@@ -14,142 +14,181 @@
   </div>
 </header>
 
-<main class="wrap level-page">
-  <p class="step-label">第 4 關（挑戰）</p>
+<main class="wrap level-page" id="level-root">
+  <div class="level-top">
+    <p class="step-label">第 4 關．慶典前一天傍晚</p>
+    <button class="btn-skip" id="skip-btn" type="button" aria-pressed="false">跳過劇情</button>
+  </div>
   <h1>狐狸偵探抓小偷</h1>
+  <p class="story-only story-link">慶典要用的大罐蜂蜜不見了！你和蜜蜜一路跑到路口，找狐狸橘探長幫忙。</p>
 
-  <section class="story" aria-labelledby="story-title">
-    <h2 id="story-title" class="visually-hidden">故事</h2>
-    <img src="assets/img/fox.png" alt="狐狸橘探長拿著警報器">
-    <p>最近森林的蜂蜜一直被偷！狐狸橘探長在路口裝了警報器。森林裡大約 <strong>1%</strong> 的動物是小偷；這台警報器的「準確率是 95%」。一隻動物經過，<strong>警報響了</strong>——牠真的是小偷的機率有多少？</p>
-  </section>
+  <!-- ① 事件＋前測（包在劇情裡）＋陪橘探長巡邏 -->
+  <section class="panel" id="play" aria-labelledby="play-title">
+    <h2 id="play-title" class="visually-hidden">陪橘探長巡邏</h2>
+    <div class="talk">
+      <img id="play-fox" class="bob" src="assets/img/fox.png" alt="狐狸橘探長的表情">
+      <div class="bubble" aria-live="polite">
+        <p class="story-only" id="play-story">森林裡大約 <strong>1%</strong> 的動物是小偷。我的警報器：小偷經過有 95% 會響，一般動物經過也有 5% 會誤響。</p>
+        <p id="play-msg">嗶嗶！剛剛有一隻動物經過，<strong>警報響了</strong>！牠真的是小偷的機率有多少？</p>
+      </div>
+      <img id="play-alarm" class="alarm-ring" src="assets/img/alarm.png" alt="警報器（響了）">
+    </div>
+    <details class="more">
+      <summary>「準確率 95%」是什麼意思？</summary>
+      <ul>
+        <li><strong>敏感度 95%</strong>：小偷經過時，警報有 95% 的機會會響。</li>
+        <li><strong>誤報率 5%</strong>：一般動物經過時，警報有 5% 的機會會<strong>誤響</strong>。</li>
+        <li>每隻動物是不是小偷、警報響不響，都和其他動物無關。</li>
+      </ul>
+    </details>
 
-  <section class="panel definitions" aria-labelledby="def-title">
-    <h2 id="def-title">「準確率 95%」是什麼意思？</h2>
-    <ul>
-      <li><strong>敏感度 95%</strong>：小偷經過時，警報有 95% 的機會會響。</li>
-      <li><strong>誤報率 5%</strong>：一般動物經過時，警報有 5% 的機會會<strong>誤響</strong>。</li>
-      <li>每隻動物是不是小偷、警報響不響，都和其他動物無關。</li>
-    </ul>
-  </section>
+    <div class="guess-box ask" id="pre">
+      <p class="ask-q"><label for="pre-range">警報響了，牠真的是小偷的機率？</label></p>
+      <p class="big-num"><span id="pre-val">50</span> %</p>
+      <input id="pre-range" type="range" min="1" max="100" step="1" value="50">
+      <p class="range-ends"><span>1 %</span><span>100 %</span></p>
+      <button class="btn" id="pre-btn" type="button">就這樣，去巡邏！</button>
+      <p class="pending" id="pre-msg" aria-live="polite"></p>
+    </div>
 
-  <!-- 1. 前測 -->
-  <section class="panel" id="pre" aria-labelledby="pre-title">
-    <h2 id="pre-title">① 先猜猜看</h2>
-    <p>警報響了。這隻動物<strong>真的是小偷</strong>的機率是幾 %？</p>
-    <p class="input-row">
-      <label for="pre-input">我猜（1–100）：</label>
-      <input id="pre-input" type="text" inputmode="decimal" autocomplete="off" placeholder="例如 90">
-      <span>%</span>
-      <button class="btn" id="pre-btn" type="button">送出我的猜測</button>
-    </p>
-    <div class="owl-say" aria-live="polite">
-      <img src="assets/img/owl_teacher.png" alt="呼呼老師">
-      <p id="pre-msg">先憑直覺猜一個百分比，送出後就不能改囉。</p>
+    <div id="patrol" hidden>
+      <p class="icon-caption" id="patrol-cap"></p>
+      <div class="icon-row" id="alarm-row" aria-hidden="true"></div>
+      <p id="play-tally" class="pending">警報響的時候，真的是小偷的比例：還沒有警報。</p>
+      <p class="input-row">
+        <button class="btn btn-secondary" id="reset-btn" type="button">重新巡邏</button>
+        <button class="btn btn-secondary" id="one-btn" type="button">讓 1 隻經過</button>
+        <button class="btn btn-secondary" id="many-btn" type="button">再讓 1,000 隻經過</button>
+      </p>
+      <details class="more">
+        <summary>想看巡邏紀錄表</summary>
+        <div class="table-scroll">
+          <table>
+            <caption>表 4-1　巡邏紀錄（隻）</caption>
+            <thead><tr><th scope="col"></th><th scope="col">警報響</th><th scope="col">沒響</th><th scope="col">合計</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">小偷</th><td id="t-thief-alarm">0</td><td id="t-thief-quiet">0</td><td id="t-thief">0</td></tr>
+              <tr><th scope="row">一般動物</th><td id="t-inno-alarm">0</td><td id="t-inno-quiet">0</td><td id="t-inno">0</td></tr>
+              <tr><th scope="row">合計</th><td id="t-alarm">0</td><td id="t-quiet">0</td><td id="t-total">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </div>
   </section>
 
   <div id="after-pre" hidden>
 
-    <!-- 2. 親手巡邏 -->
-    <section class="panel" id="play" aria-labelledby="play-title">
-      <h2 id="play-title">② 陪橘探長巡邏</h2>
-      <p>每按一次，就有動物經過警報器（1% 是小偷、敏感度 95%、誤報率 5%）。看看警報響的時候，抓到的到底是誰。</p>
-      <div class="play-head">
-        <img id="play-fox" src="assets/img/fox.png" alt="狐狸橘探長的表情">
-        <img id="play-alarm" src="assets/img/alarm.png" alt="警報器（響了）" hidden>
-        <p id="play-msg" aria-live="polite">還沒有動物經過。</p>
-      </div>
-      <p class="input-row">
-        <button class="btn" id="one-btn" type="button">讓 1 隻經過</button>
-        <button class="btn btn-secondary" id="many-btn" type="button">讓 1,000 隻經過</button>
-        <button class="btn btn-secondary" id="reset-btn" type="button">重新巡邏</button>
-      </p>
-      <div class="table-scroll">
-        <table>
-          <caption>表 4-1　巡邏紀錄（隻）</caption>
-          <thead><tr><th scope="col"></th><th scope="col">警報響</th><th scope="col">沒響</th><th scope="col">合計</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">小偷</th><td id="t-thief-alarm">0</td><td id="t-thief-quiet">0</td><td id="t-thief">0</td></tr>
-            <tr><th scope="row">一般動物</th><td id="t-inno-alarm">0</td><td id="t-inno-quiet">0</td><td id="t-inno">0</td></tr>
-            <tr><th scope="row">合計</th><td id="t-alarm">0</td><td id="t-quiet">0</td><td id="t-total">0</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p id="play-tally" class="pending">警報響的時候，真的是小偷的比例：還沒有警報。</p>
-    </section>
-
-    <!-- 3. 模擬 -->
+    <!-- ② 電腦巡邏很多隻＋揭曉 -->
     <section class="panel" id="sim" aria-labelledby="sim-title">
-      <h2 id="sim-title">③ 讓電腦巡邏很多隻</h2>
-      <p>可以改變小偷比例、敏感度、誤報率，以及「連續響幾次才算」。電腦只看警報響的那些動物，算其中小偷的比例。</p>
-      <div class="param-grid">
-        <p><label for="sim-p">小偷比例 %（0–100）</label><br>
-          <input id="sim-p" type="number" min="0" max="100" step="0.1" value="1" inputmode="decimal"></p>
-        <p><label for="sim-s">敏感度 %（0–100）</label><br>
-          <input id="sim-s" type="number" min="0" max="100" step="0.1" value="95" inputmode="decimal"></p>
-        <p><label for="sim-f">誤報率 %（0–100）</label><br>
-          <input id="sim-f" type="number" min="0" max="100" step="0.1" value="5" inputmode="decimal"></p>
-        <p><label for="sim-m">連續響幾次（1–3）</label><br>
-          <input id="sim-m" type="number" min="1" max="3" step="1" value="1" inputmode="numeric"></p>
-        <p><label for="sim-runs">經過的動物 N（1000–200000）</label><br>
-          <input id="sim-runs" type="number" min="1000" max="200000" step="1000" value="100000" inputmode="numeric"></p>
-      </div>
-      <p><button class="btn" id="sim-btn" type="button">開始模擬</button></p>
+      <h2 id="sim-title">呼呼老師的魔法：讓 100,000 隻經過</h2>
+      <p class="story-only">「巡邏一晚太少了，讓電腦放十萬隻動物走過警報器，只看響了的那些！」</p>
+      <p><button class="btn btn-big" id="sim-btn" type="button">開始！</button></p>
+      <details class="more">
+        <summary>自己調參數（小偷比例、敏感度、誤報率、連響幾次、隻數）</summary>
+        <div class="param-grid">
+          <p><label for="sim-p">小偷比例：<strong id="p-val">1</strong> %</label>
+            <input id="sim-p" type="range" min="0" max="100" step="0.5" value="1"></p>
+          <p><label for="sim-s">敏感度：<strong id="s-val">95</strong> %</label>
+            <input id="sim-s" type="range" min="0" max="100" step="1" value="95"></p>
+          <p><label for="sim-f">誤報率：<strong id="f-val">5</strong> %</label>
+            <input id="sim-f" type="range" min="0" max="100" step="0.5" value="5"></p>
+          <p><label for="sim-m">連續響幾次才算：<strong id="m-val">1</strong> 次</label>
+            <input id="sim-m" type="range" min="1" max="3" step="1" value="1"></p>
+          <p><label for="sim-runs">經過的動物 N</label><br>
+            <select id="sim-runs">
+              <option value="1000">1,000 隻</option>
+              <option value="10000">10,000 隻</option>
+              <option value="100000" selected>100,000 隻</option>
+              <option value="200000">200,000 隻</option>
+            </select></p>
+        </div>
+      </details>
       <p id="sim-msg" class="feedback" aria-live="polite"></p>
       <div id="sim-out" hidden>
-        <canvas id="sim-canvas" width="640" height="340" role="img"
-                aria-label="警報響時是小偷的比例隨警報次數變化的收斂圖：藍線是模擬累積估計值，橘色虛線是理論值"></canvas>
-        <div class="table-scroll">
-          <table>
-            <caption id="sim-caption">表 4-2　網頁即時模擬結果</caption>
-            <thead>
-              <tr><th scope="col">項目</th><th scope="col">模擬估計值</th><th scope="col">標準誤 SE</th><th scope="col">95% 信賴區間</th><th scope="col">理論值</th></tr>
-            </thead>
-            <tbody id="sim-rows"></tbody>
-          </table>
+        <p class="center-big"><span class="pending">警報響了之後，真的是小偷</span><br><span class="big-num" id="num-post"></span></p>
+        <p class="icon-caption" id="sim-icons-cap"></p>
+        <div class="icon-row" id="sim-icons" aria-hidden="true"></div>
+
+        <div class="reveal" id="reveal" hidden>
+          <div class="reveal-nums">
+            <p><span class="pending">你剛剛猜</span><br><span class="big-num" id="reveal-guess"></span></p>
+            <p><span class="pending">真正的答案</span><br><span class="big-num big-orange">16.1 %</span></p>
+          </div>
+          <div class="talk talk-small" aria-live="polite">
+            <img id="reveal-face" class="bob" src="assets/img/fox.png" alt="狐狸橘探長的表情">
+            <div class="bubble"><p id="reveal-msg"></p></div>
+          </div>
         </div>
-        <p class="pending">網頁用瀏覽器的亂數，每次結果會略有不同；可重現的正式結果請看下面的 R 模擬。</p>
+
+        <details class="more">
+          <summary>想看詳細數字（收斂圖、標準誤、信賴區間）</summary>
+          <canvas id="sim-canvas" width="640" height="340" role="img"
+                  aria-label="警報響時是小偷的比例隨警報次數變化的收斂圖：藍線是模擬累積估計值，橘色虛線是理論值"></canvas>
+          <div class="table-scroll">
+            <table>
+              <caption id="sim-caption">表 4-2　網頁即時模擬結果</caption>
+              <thead>
+                <tr><th scope="col">項目</th><th scope="col">模擬估計值</th><th scope="col">標準誤 SE</th><th scope="col">95% 信賴區間</th><th scope="col">理論值</th></tr>
+              </thead>
+              <tbody id="sim-rows"></tbody>
+            </table>
+          </div>
+          <p class="pending">網頁用瀏覽器的亂數，每次結果會略有不同；可重現的正式結果請看最下面的 R 模擬。</p>
+        </details>
       </div>
     </section>
 
-    <!-- 4. R 與 Python -->
-    <section class="panel" id="r-results" aria-labelledby="r-title">
-      <h2 id="r-title">④ 對照：R 模擬與精確理論值</h2>
-      <p>本組用 R 讓每個情境 200,000 隻動物一隻一隻經過（固定亂數種子），只看警報響的那些；R 用貝氏公式算理論值，Python 改用「自然頻率表」把每一格的隻數數出來核對。</p>
-      <div class="table-scroll">
-        <table>
-          <caption>表 4-3　R 模擬（200,000 隻動物）與 Python 精確值</caption>
-          <thead>
-            <tr><th scope="col">情況</th><th scope="col">警報次數</th><th scope="col">R 估計值</th><th scope="col">95% 信賴區間</th><th scope="col">精確值</th><th scope="col">交叉驗證</th></tr>
-          </thead>
-          <tbody id="r-rows"><tr><td colspan="6">載入中…</td></tr></tbody>
-        </table>
-      </div>
-      <p class="pending">「沒有小偷」（一定是 0）和「完美警報器」（敏感度 100%、誤報率 0%，一定是 1）是邊界情況：模擬結果剛好是 0 或 1，標準誤為 0，所以要求和精確值完全相等。</p>
-      <figure>
-        <img src="assets/img/r_level4_frequency.png"
-             alt="圖 4-3：每 10,000 隻動物中，警報響了的有 95 隻是小偷、495 次是一般動物誤報，模擬換算的長條和理論幾乎一樣高">
-        <figcaption>圖 4-3　自然頻率：每 10,000 隻動物中警報響了的是誰（本組 R 模擬，種子 115007）。</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/img/r_level4_convergence.png"
-             alt="圖 4-1：小偷比例 1% 時，警報響時是小偷的比例隨警報次數增加，藍線逐漸貼近約 0.161 的理論值">
-        <figcaption>圖 4-1　小偷比例 1%：比例隨警報次數收斂。</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/img/r_level4_coverage.png"
-             alt="圖 4-2：重複 1000 次、每次收集 1000 次警報，95% 信賴區間包含理論值的比例落在 93.5% 到 96.5% 的合理範圍內">
-        <figcaption id="cov-caption">圖 4-2　95% 信賴區間的涵蓋率（重複 1,000 次、每次 1,000 次警報）。</figcaption>
-      </figure>
-    </section>
+    <div id="after-reveal" hidden>
 
-    <!-- 5. 解釋 -->
-    <section class="panel" id="explain" aria-labelledby="explain-title">
-      <h2 id="explain-title">⑤ 呼呼老師解釋</h2>
-      <div class="owl-say">
-        <img src="assets/img/owl_explain.png" alt="呼呼老師拿著指示棒解說">
-        <div>
+      <!-- ③ 變化題 -->
+      <section class="panel" id="post" aria-labelledby="post-title">
+        <h2 id="post-title">慶典彩排：隔壁森林</h2>
+        <div class="talk talk-small">
+          <img src="assets/img/fox_happy.png" class="bob" alt="狐狸橘探長">
+          <div class="bubble">
+            <p class="story-only">「隔壁森林的小偷比較多，也想借我的警報器……」</p>
+            <p><label for="post-range">小偷變成 <strong>10%</strong>（警報器不變），警報響了，真的是小偷的機率？</label></p>
+          </div>
+        </div>
+        <div class="guess-box">
+          <p class="big-num"><span id="post-val">50</span> %</p>
+          <input id="post-range" type="range" min="1" max="100" step="1" value="50">
+          <p class="range-ends"><span>1 %</span><span>100 %</span></p>
+          <button class="btn" id="post-btn" type="button">決定！</button>
+        </div>
+        <div class="talk talk-small" id="post-result" aria-live="polite" hidden>
+          <img id="post-owl" class="bob" src="assets/img/owl_teacher.png" alt="呼呼老師">
+          <div class="bubble"><p id="post-msg"></p></div>
+        </div>
+      </section>
+
+      <!-- ④ 過關 -->
+      <section class="panel celebrate" id="next" aria-labelledby="next-title" hidden>
+        <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 id="next-title">蜂蜜找回來了！</h2>
+        <div class="badge-get">
+          <span class="badge badge-new"><img src="assets/img/alarm.png" alt="警報器徽章"></span>
+          <p>你拿到 <strong>警報器徽章</strong>！</p>
+        </div>
+        <p class="story-only story-link">橘探長學會了：響一次先別急著抓人。等警報連響兩次，才在樹叢後找到偷吃蜂蜜的浣熊。明天的森林慶典，終於可以開始了！</p>
+        <p class="input-row">
+          <a class="btn" href="summary.htm">前往森林慶典！</a>
+          <a class="btn btn-secondary" href="game.htm">回關卡選單</a>
+        </p>
+      </section>
+
+      <!-- ⑤ 解釋放最後 -->
+      <section class="panel" id="explain" aria-labelledby="explain-title">
+        <h2 id="explain-title">呼呼老師的三句話</h2>
+        <div class="talk talk-small">
+          <img src="assets/img/owl_explain.png" alt="呼呼老師拿著指示棒解說">
+          <div class="bubble">
+            <p id="explain-short">小偷本來就很少：10,000 隻動物裡只有 100 隻小偷，其中 95 隻會讓警報響。一般動物有 9,900 隻，就算只有 5% 誤響，也有 495 隻。響了的 590 隻裡只有 95 隻是小偷，95 ÷ 590 ≈ 16.1%。</p>
+          </div>
+        </div>
+        <details class="more">
+          <summary>想知道為什麼（完整解釋、貝氏定理、統計小提醒、限制）</summary>
           <p id="explain-pre"></p>
           <p><strong>答案只有約 16.1%</strong>（19/118）。很多人會猜 95%，因為把「小偷會讓警報響」（敏感度）和「響了就是小偷」搞反了。</p>
           <p><strong>用 10,000 隻動物來數：</strong>小偷 100 隻，其中 95 隻會響；一般動物 9,900 隻，雖然只有 5% 誤響，也有 <strong>495 隻</strong>。響了的一共 95 + 495 = 590 隻，真的小偷只有 95 隻：95 ÷ 590 ≈ 16.1%。</p>
@@ -158,31 +197,39 @@
           <p><strong>連響兩次呢？</strong>如果兩次警報互相獨立，機率會升到 361/460 ≈ 78.5%。但如果兩次偵測會犯同樣的錯（例如同一個誤會），實際機率會比這個低。</p>
           <p><strong>統計小提醒：</strong>這裡的樣本數是「警報響的次數」，不是經過的動物數，所以 SE = √( p̂ (1 − p̂) / 響的次數 )。<span id="cov-sentence"></span></p>
           <p><strong>限制：</strong>數字是教學用的假設；真實的偵測器敏感度、誤報率與小偷比例都需要資料估計，而且可能隨情境改變。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. 後測 -->
-    <section class="panel" id="post" aria-labelledby="post-title">
-      <h2 id="post-title">⑥ 變化題</h2>
-      <p>隔壁森林的小偷比較多，大約 <strong>10%</strong> 的動物是小偷（警報器一樣是敏感度 95%、誤報率 5%）。警報響了，這隻動物真的是小偷的機率是幾 %？</p>
-      <p class="input-row">
-        <label for="post-input">我的答案（1–100）：</label>
-        <input id="post-input" type="text" inputmode="decimal" autocomplete="off">
-        <span>%</span>
-        <button class="btn" id="post-btn" type="button">送出答案</button>
-      </p>
-      <div class="owl-say" aria-live="polite">
-        <img id="post-owl" src="assets/img/owl_teacher.png" alt="呼呼老師">
-        <p id="post-msg">提示：可以用上面的模擬，把小偷比例改成 10 試試看，或用 10,000 隻動物數數看。</p>
-      </div>
-    </section>
-
-    <section class="panel" id="next" aria-labelledby="next-title" hidden>
-      <h2 id="next-title">完成第 4 關！</h2>
-      <p><a class="btn" href="summary.htm">到總結頁看看我的直覺</a></p>
-      <p><a href="game.htm">回關卡選單</a></p>
-    </section>
+        </details>
+        <details class="more" id="r-results">
+          <summary>想看驗證證據（R 模擬與 Python 精確值：表 4-3、圖 4-1～4-3）</summary>
+          <p class="big-line" id="r-big">載入中…</p>
+          <p>本組用 R 讓每個情境 200,000 隻動物一隻一隻經過（固定亂數種子），只看警報響的那些；R 用貝氏公式算理論值，Python 改用「自然頻率表」把每一格的隻數數出來核對。</p>
+          <div class="table-scroll">
+            <table>
+              <caption>表 4-3　R 模擬（200,000 隻動物）與 Python 精確值</caption>
+              <thead>
+                <tr><th scope="col">情況</th><th scope="col">警報次數</th><th scope="col">R 估計值</th><th scope="col">95% 信賴區間</th><th scope="col">精確值</th><th scope="col">交叉驗證</th></tr>
+              </thead>
+              <tbody id="r-rows"><tr><td colspan="6">載入中…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="pending">「沒有小偷」（一定是 0）和「完美警報器」（敏感度 100%、誤報率 0%，一定是 1）是邊界情況：模擬結果剛好是 0 或 1，標準誤為 0，所以要求和精確值完全相等。</p>
+          <figure>
+            <img src="assets/img/r_level4_frequency.png"
+                 alt="圖 4-3：每 10,000 隻動物中，警報響了的有 95 隻是小偷、495 次是一般動物誤報，模擬換算的長條和理論幾乎一樣高">
+            <figcaption>圖 4-3　自然頻率：每 10,000 隻動物中警報響了的是誰（本組 R 模擬，種子 115007）。</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/r_level4_convergence.png"
+                 alt="圖 4-1：小偷比例 1% 時，警報響時是小偷的比例隨警報次數增加，藍線逐漸貼近約 0.161 的理論值">
+            <figcaption>圖 4-1　小偷比例 1%：比例隨警報次數收斂。</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/r_level4_coverage.png"
+                 alt="圖 4-2：重複 1000 次、每次收集 1000 次警報，95% 信賴區間包含理論值的比例落在 93.5% 到 96.5% 的合理範圍內">
+            <figcaption id="cov-caption">圖 4-2　95% 信賴區間的涵蓋率（重複 1,000 次、每次 1,000 次警報）。</figcaption>
+          </figure>
+        </details>
+      </section>
+    </div>
   </div>
 </main>
 

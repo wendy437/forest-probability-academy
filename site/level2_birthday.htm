@@ -14,120 +14,162 @@
   </div>
 </header>
 
-<main class="wrap level-page">
-  <p class="step-label">第 2 關（必做）</p>
-  <h1>森林生日派對</h1>
-
-  <section class="story" aria-labelledby="story-title">
-    <h2 id="story-title" class="visually-hidden">故事</h2>
-    <img src="assets/img/cake.png" alt="插著蠟燭的生日蛋糕">
-    <p>森林裡要辦生日派對！兔子、刺蝟、青蛙……一隻一隻來報到，每隻動物都報上自己的生日。呼呼老師問：要來<strong>幾隻</strong>動物，「有兩隻同一天生日」的機會才會超過一半？</p>
-  </section>
-  <div class="guest-row">
-    <img src="assets/img/guest_rabbit.png" alt="客人兔子">
-    <img src="assets/img/guest_hedgehog.png" alt="客人刺蝟">
-    <img src="assets/img/guest_frog.png" alt="客人青蛙">
+<main class="wrap level-page" id="level-root">
+  <div class="level-top">
+    <p class="step-label">第 2 關．慶典前一天中午</p>
+    <button class="btn-skip" id="skip-btn" type="button" aria-pressed="false">跳過劇情</button>
   </div>
+  <h1>森林生日派對</h1>
+  <p class="story-only story-link">橡果才剛找到，你就被小熊蜜蜜拉進了廚房。</p>
 
-  <!-- 1. 前測 -->
-  <section class="panel" id="pre" aria-labelledby="pre-title">
-    <h2 id="pre-title">① 先猜猜看</h2>
-    <p>一年有 365 天（不算閏年）。派對至少要來幾隻動物，「至少有兩隻同一天生日」的機率才會<strong>超過一半</strong>？</p>
-    <p class="input-row">
-      <label for="pre-input">我猜（1–1000）：</label>
-      <input id="pre-input" type="text" inputmode="numeric" autocomplete="off" placeholder="例如 100">
-      <span>隻</span>
-      <button class="btn" id="pre-btn" type="button">送出我的猜測</button>
-    </p>
-    <div class="owl-say" aria-live="polite">
-      <img src="assets/img/owl_teacher.png" alt="呼呼老師">
-      <p id="pre-msg">先憑直覺猜一個整數，送出後就不能改囉。</p>
+  <!-- ① 事件＋前測（包在劇情裡）＋親手開派對 -->
+  <section class="panel" id="play" aria-labelledby="play-title">
+    <h2 id="play-title" class="visually-hidden">幫蜜蜜準備生日蛋糕</h2>
+    <div class="talk">
+      <img id="play-bear" class="bob" src="assets/img/bear.png" alt="小熊蜜蜜的表情">
+      <div class="bubble" aria-live="polite">
+        <p class="story-only" id="play-story">慶典上要幫壽星準備生日蛋糕！可是客人一多，好像就會有人同一天生日……</p>
+        <p id="play-msg">一年 365 天，你覺得要來幾隻客人，撞生日的機會才會超過一半？</p>
+      </div>
+    </div>
+    <div class="guest-row">
+      <img class="bob" src="assets/img/guest_rabbit.png" alt="客人兔子">
+      <img class="bob" src="assets/img/cake.png" alt="生日蛋糕">
+      <img class="bob" src="assets/img/guest_hedgehog.png" alt="客人刺蝟">
+      <img class="bob" src="assets/img/guest_frog.png" alt="客人青蛙">
+    </div>
+
+    <div class="guess-box ask" id="pre">
+      <p class="ask-q"><label for="pre-range">要來幾隻客人，撞生日的機會才過半？</label></p>
+      <p class="big-num"><span id="pre-val">100</span> 隻</p>
+      <input id="pre-range" type="range" min="1" max="365" step="1" value="100">
+      <p class="range-ends"><span>1 隻</span><span>365 隻</span></p>
+      <button class="btn" id="pre-btn" type="button">就這樣，開派對！</button>
+      <p class="pending" id="pre-msg" aria-live="polite"></p>
+    </div>
+
+    <div id="party" hidden>
+      <p id="party-msg" class="feedback" aria-live="polite"></p>
+      <ol id="guest-list" class="guest-list"></ol>
+      <p id="play-tally" class="pending"></p>
+      <p class="input-row">
+        <button class="btn btn-secondary" id="reset-btn" type="button">重新開派對</button>
+        <button class="btn btn-secondary" id="invite-btn" type="button">邀請一隻</button>
+        <button class="btn btn-secondary" id="until-btn" type="button">一直邀請到撞生日</button>
+      </p>
     </div>
   </section>
 
   <div id="after-pre" hidden>
 
-    <!-- 2. 親手辦一場派對 -->
-    <section class="panel" id="play" aria-labelledby="play-title">
-      <h2 id="play-title">② 親手辦一場派對</h2>
-      <p>按「邀請一隻動物」，每隻動物會隨機抽一個生日。看看第幾隻來的時候會撞生日。</p>
-      <p class="input-row">
-        <button class="btn" id="invite-btn" type="button">邀請一隻動物</button>
-        <button class="btn btn-secondary" id="until-btn" type="button">一直邀請到撞生日</button>
-        <button class="btn btn-secondary" id="reset-btn" type="button">重新開派對</button>
-      </p>
-      <p id="play-msg" class="feedback" aria-live="polite">派對還沒開始。</p>
-      <ol id="guest-list" class="guest-list"></ol>
-      <p id="play-tally" class="pending">還沒有辦過派對。</p>
-    </section>
-
-    <!-- 3. 模擬 -->
+    <!-- ② 電腦辦很多場派對＋揭曉 -->
     <section class="panel" id="sim" aria-labelledby="sim-title">
-      <h2 id="sim-title">③ 讓電腦辦很多場派對</h2>
-      <p>每場派對來 k 隻動物，電腦記錄「有沒有人同一天生日」，辦很多場之後算比例。</p>
-      <div class="param-grid">
-        <p><label for="sim-d">一年天數 d（1–1000）</label><br>
-          <input id="sim-d" type="number" min="1" max="1000" step="1" value="365" inputmode="numeric"></p>
-        <p><label for="sim-k">動物隻數 k（0–2000）</label><br>
-          <input id="sim-k" type="number" min="0" max="2000" step="1" value="23" inputmode="numeric"></p>
-        <p><label for="sim-runs">派對場數 N（100–50000）</label><br>
-          <input id="sim-runs" type="number" min="100" max="50000" step="100" value="10000" inputmode="numeric"></p>
-      </div>
-      <p><button class="btn" id="sim-btn" type="button">開始模擬</button></p>
+      <h2 id="sim-title">呼呼老師的魔法：一口氣辦 10,000 場派對</h2>
+      <p class="story-only">「一場說不準，讓電腦每場請 23 位客人，辦一萬場看看！」</p>
+      <p><button class="btn btn-big" id="sim-btn" type="button">開始！</button></p>
+      <details class="more">
+        <summary>自己調參數（一年天數、客人數、場數）</summary>
+        <div class="param-grid">
+          <p><label for="sim-d">一年天數 d：<strong id="d-val">365</strong></label>
+            <input id="sim-d" type="range" min="1" max="1000" step="1" value="365"></p>
+          <p><label for="sim-k">每場客人數 k：<strong id="k-val">23</strong></label>
+            <input id="sim-k" type="range" min="0" max="120" step="1" value="23"></p>
+          <p><label for="sim-runs">要辦幾場 N</label><br>
+            <select id="sim-runs">
+              <option value="100">100 場</option>
+              <option value="1000">1,000 場</option>
+              <option value="10000" selected>10,000 場</option>
+              <option value="50000">50,000 場</option>
+            </select></p>
+        </div>
+      </details>
       <p id="sim-msg" class="feedback" aria-live="polite"></p>
       <div id="sim-out" hidden>
-        <canvas id="sim-canvas" width="640" height="340" role="img"
-                aria-label="有人同一天生日的比例隨模擬場數變化的收斂圖：藍線是模擬累積估計值，橘色虛線是理論值"></canvas>
-        <div class="table-scroll">
-          <table>
-            <caption id="sim-caption">表 2-1　網頁即時模擬結果</caption>
-            <thead>
-              <tr><th scope="col">項目</th><th scope="col">模擬估計值</th><th scope="col">標準誤 SE</th><th scope="col">95% 信賴區間</th><th scope="col">理論值</th></tr>
-            </thead>
-            <tbody id="sim-rows"></tbody>
-          </table>
+        <div class="rbars">
+          <p class="rbar"><span class="rbar-label">撞生日</span><span class="rbar-track"><span class="rbar-fill rbar-blue" id="bar-p"></span></span><span class="rbar-num" id="num-p"></span></p>
         </div>
-        <p class="pending">網頁用瀏覽器的亂數，每次結果會略有不同；可重現的正式結果請看下面的 R 模擬。</p>
+        <p class="icon-caption" id="sim-icons-cap"></p>
+        <div class="icon-row" id="sim-icons" aria-hidden="true"></div>
+
+        <div class="reveal" id="reveal" hidden>
+          <div class="reveal-nums">
+            <p><span class="pending">你剛剛猜</span><br><span class="big-num" id="reveal-guess"></span></p>
+            <p><span class="pending">真正的答案</span><br><span class="big-num big-orange">23 隻</span></p>
+          </div>
+          <div class="talk talk-small" aria-live="polite">
+            <img id="reveal-face" class="bob" src="assets/img/bear.png" alt="小熊蜜蜜的表情">
+            <div class="bubble"><p id="reveal-msg"></p></div>
+          </div>
+        </div>
+
+        <details class="more">
+          <summary>想看詳細數字（收斂圖、標準誤、信賴區間）</summary>
+          <canvas id="sim-canvas" width="640" height="340" role="img"
+                  aria-label="有人同一天生日的比例隨模擬場數變化的收斂圖：藍線是模擬累積估計值，橘色虛線是理論值"></canvas>
+          <div class="table-scroll">
+            <table>
+              <caption id="sim-caption">表 2-1　網頁即時模擬結果</caption>
+              <thead>
+                <tr><th scope="col">項目</th><th scope="col">模擬估計值</th><th scope="col">標準誤 SE</th><th scope="col">95% 信賴區間</th><th scope="col">理論值</th></tr>
+              </thead>
+              <tbody id="sim-rows"></tbody>
+            </table>
+          </div>
+          <p class="pending">網頁用瀏覽器的亂數，每次結果會略有不同；可重現的正式結果請看最下面的 R 模擬。</p>
+        </details>
       </div>
     </section>
 
-    <!-- 4. R 與 Python -->
-    <section class="panel" id="r-results" aria-labelledby="r-title">
-      <h2 id="r-title">④ 對照：R 模擬與精確理論值</h2>
-      <p>本組用 R 每個情境模擬 10,000 場派對（固定亂數種子），再用 Python 精確分數核對；天數與隻數很少時，Python 直接列出所有生日組合來數。</p>
-      <div class="table-scroll">
-        <table>
-          <caption>表 2-2　R 模擬（N = 10,000）與 Python 精確值</caption>
-          <thead>
-            <tr><th scope="col">情況</th><th scope="col">R 估計值</th><th scope="col">95% 信賴區間</th><th scope="col">精確值</th><th scope="col">交叉驗證</th></tr>
-          </thead>
-          <tbody id="r-rows"><tr><td colspan="5">載入中…</td></tr></tbody>
-        </table>
-      </div>
-      <p class="pending">k = 1（一定是 0）和 d = 7、k = 8（一定是 1）是邊界情況：模擬結果剛好是 0 或 1，標準誤為 0，所以要求和精確值完全相等。</p>
-      <figure>
-        <img src="assets/img/r_level2_curve.png"
-             alt="圖 2-3：一年 365 天，有人同一天生日的機率隨動物隻數增加而上升，在 23 隻時超過一半，藍點模擬值都貼著橘色理論曲線">
-        <figcaption>圖 2-3　機率隨動物隻數變化（每點模擬 2,000 場，種子 115007，本組 R 模擬）。</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/img/r_level2_convergence.png"
-             alt="圖 2-1：23 隻動物時，有人同一天生日的比例隨模擬次數增加，藍線逐漸貼近約 0.507 的理論值">
-        <figcaption>圖 2-1　23 隻動物：比例隨模擬次數收斂（N = 10,000）。</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/img/r_level2_coverage.png"
-             alt="圖 2-2：重複 1000 次模擬，95% 信賴區間包含理論值的比例，最後落在 93.5% 到 96.5% 的合理範圍內">
-        <figcaption id="cov-caption">圖 2-2　95% 信賴區間的涵蓋率（重複 1,000 次、每次 N = 1,000）。</figcaption>
-      </figure>
-    </section>
+    <div id="after-reveal" hidden>
 
-    <!-- 5. 解釋 -->
-    <section class="panel" id="explain" aria-labelledby="explain-title">
-      <h2 id="explain-title">⑤ 呼呼老師解釋</h2>
-      <div class="owl-say">
-        <img src="assets/img/owl_explain.png" alt="呼呼老師拿著指示棒解說">
-        <div>
+      <!-- ③ 變化題 -->
+      <section class="panel" id="post" aria-labelledby="post-title">
+        <h2 id="post-title">慶典彩排：100 天星球</h2>
+        <div class="talk talk-small">
+          <img src="assets/img/bear_happy.png" class="bob" alt="小熊蜜蜜">
+          <div class="bubble">
+            <p class="story-only">「聽說有顆星球的一年只有 100 天，那裡的派對呢？」</p>
+            <p><label for="post-range">一年 <strong>100 天</strong>，要來幾隻客人，撞生日的機會才過半？</label></p>
+          </div>
+        </div>
+        <div class="guess-box">
+          <p class="big-num"><span id="post-val">50</span> 隻</p>
+          <input id="post-range" type="range" min="1" max="100" step="1" value="50">
+          <p class="range-ends"><span>1 隻</span><span>100 隻</span></p>
+          <button class="btn" id="post-btn" type="button">決定！</button>
+        </div>
+        <div class="talk talk-small" id="post-result" aria-live="polite" hidden>
+          <img id="post-owl" class="bob" src="assets/img/owl_teacher.png" alt="呼呼老師">
+          <div class="bubble"><p id="post-msg"></p></div>
+        </div>
+      </section>
+
+      <!-- ④ 過關 -->
+      <section class="panel celebrate" id="next" aria-labelledby="next-title" hidden>
+        <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 id="next-title">蛋糕搞定了！</h2>
+        <div class="badge-get">
+          <span class="badge badge-new"><img src="assets/img/cake.png" alt="蛋糕徽章"></span>
+          <p>你拿到 <strong>蛋糕徽章</strong>！</p>
+        </div>
+        <p class="story-only story-link">蜜蜜擦擦手又皺起眉頭：「糟糕，我還差好幾張貼紙，才能換到慶典要用的蜂蜜！」</p>
+        <p class="input-row">
+          <a class="btn" href="level3_coupon.htm">前往第 3 關</a>
+          <a class="btn btn-secondary" href="summary.htm">看我的徽章</a>
+        </p>
+      </section>
+
+      <!-- ⑤ 解釋放最後 -->
+      <section class="panel" id="explain" aria-labelledby="explain-title">
+        <h2 id="explain-title">呼呼老師的三句話</h2>
+        <div class="talk talk-small">
+          <img src="assets/img/owl_explain.png" alt="呼呼老師拿著指示棒解說">
+          <div class="bubble">
+            <p id="explain-short">23 隻客人可以湊出 253 對，每一對都可能撞生日。配對一多，總有一對撞到的機會就超過一半。猜 183 隻，是把題目想成「有人跟我同一天」了。</p>
+          </div>
+        </div>
+        <details class="more">
+          <summary>想知道為什麼（完整解釋、統計小提醒、限制）</summary>
           <p id="explain-pre"></p>
           <p><strong>答案是 23 隻</strong>（機率約 50.7%）。很多人會猜 183 隻（365 的一半），因為想成了「有人跟<strong>我</strong>同一天生日」。但題目問的是<strong>任意兩隻</strong>撞生日。</p>
           <p><strong>關鍵是「配對」：</strong>23 隻動物可以湊出 23 × 22 ÷ 2 = <strong>253 對</strong>，每一對都有 1/365 的機會撞生日，配對多了，總有一對撞到的機會就變大。</p>
@@ -135,31 +177,39 @@
           <p><strong>推廣：</strong>一年 d 天、k 隻動物時，P = 1 − d/d × (d − 1)/d × … × (d − k + 1)/d。k 比 d 還多時一定會撞（鴿籠原理），機率是 1。</p>
           <p><strong>統計小提醒：</strong>估計值 ± 1.96 SE 是 95% 信賴區間。<span id="cov-sentence"></span></p>
           <p><strong>限制：</strong>這裡假設每一天出生的機會一樣、動物之間的生日互相獨立，而且不算閏年。真實的出生日期並不完全平均，撞生日的機率會比這裡算的再高一點點。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. 後測 -->
-    <section class="panel" id="post" aria-labelledby="post-title">
-      <h2 id="post-title">⑥ 變化題</h2>
-      <p>有個星球的一年只有 <strong>100 天</strong>。派對至少要來幾隻動物，「至少有兩隻同一天生日」的機率才會超過一半？</p>
-      <p class="input-row">
-        <label for="post-input">我的答案（1–1000）：</label>
-        <input id="post-input" type="text" inputmode="numeric" autocomplete="off">
-        <span>隻</span>
-        <button class="btn" id="post-btn" type="button">送出答案</button>
-      </p>
-      <div class="owl-say" aria-live="polite">
-        <img id="post-owl" src="assets/img/owl_teacher.png" alt="呼呼老師">
-        <p id="post-msg">提示：可以用上面的模擬，把天數改成 100 試試看。</p>
-      </div>
-    </section>
-
-    <section class="panel" id="next" aria-labelledby="next-title" hidden>
-      <h2 id="next-title">完成第 2 關！</h2>
-      <p><a class="btn" href="summary.htm">到總結頁看看我的直覺</a></p>
-      <p><a href="level3_coupon.htm">挑戰第 3 關：小熊集蜂蜜貼紙</a>｜<a href="game.htm">回關卡選單</a></p>
-    </section>
+        </details>
+        <details class="more" id="r-results">
+          <summary>想看驗證證據（R 模擬與 Python 精確值：表 2-2、圖 2-1～2-3）</summary>
+          <p class="big-line" id="r-big">載入中…</p>
+          <p>本組用 R 每個情境模擬 10,000 場派對（固定亂數種子），再用 Python 精確分數核對；天數與隻數很少時，Python 直接列出所有生日組合來數。</p>
+          <div class="table-scroll">
+            <table>
+              <caption>表 2-2　R 模擬（N = 10,000）與 Python 精確值</caption>
+              <thead>
+                <tr><th scope="col">情況</th><th scope="col">R 估計值</th><th scope="col">95% 信賴區間</th><th scope="col">精確值</th><th scope="col">交叉驗證</th></tr>
+              </thead>
+              <tbody id="r-rows"><tr><td colspan="5">載入中…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="pending">k = 1（一定是 0）和 d = 7、k = 8（一定是 1）是邊界情況：模擬結果剛好是 0 或 1，標準誤為 0，所以要求和精確值完全相等。</p>
+          <figure>
+            <img src="assets/img/r_level2_curve.png"
+                 alt="圖 2-3：一年 365 天，有人同一天生日的機率隨動物隻數增加而上升，在 23 隻時超過一半，藍點模擬值都貼著橘色理論曲線">
+            <figcaption>圖 2-3　機率隨動物隻數變化（每點模擬 2,000 場，種子 115007，本組 R 模擬）。</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/r_level2_convergence.png"
+                 alt="圖 2-1：23 隻動物時，有人同一天生日的比例隨模擬次數增加，藍線逐漸貼近約 0.507 的理論值">
+            <figcaption>圖 2-1　23 隻動物：比例隨模擬次數收斂（N = 10,000）。</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/r_level2_coverage.png"
+                 alt="圖 2-2：重複 1000 次模擬，95% 信賴區間包含理論值的比例，最後落在 93.5% 到 96.5% 的合理範圍內">
+            <figcaption id="cov-caption">圖 2-2　95% 信賴區間的涵蓋率（重複 1,000 次、每次 N = 1,000）。</figcaption>
+          </figure>
+        </details>
+      </section>
+    </div>
   </div>
 </main>
 

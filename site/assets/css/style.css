@@ -193,6 +193,9 @@ select { min-height: 44px; font-size: 1.05rem; padding: 0.2rem 0.5rem; border: 2
 .icon-caption { margin: 0.6rem 0 0.2rem; }
 .icon-row { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; }
 .icon-row img { width: 40px; height: 40px; object-fit: contain; }
+.center-big { text-align: center; margin: 0.4rem 0; }
+.sticker-board img.sticker-got { animation: fpa-pop 0.45s cubic-bezier(.3,1.6,.5,1); }
+.icon-dim { filter: grayscale(1); opacity: 0.3; }
 .icon-cell { display: inline-flex; flex-direction: column; align-items: center; font-size: 0.8rem; color: var(--muted); }
 details.more { margin: 0.8rem 0 0; border: 2px dashed #c9c9c0; border-radius: 12px; padding: 0 0.9rem; background: #fafaf6; }
 details.more > summary { cursor: pointer; font-weight: bold; color: var(--forest); padding: 0.7rem 0; min-height: 44px; }
@@ -254,6 +257,20 @@ details.more[open] { padding-bottom: 0.8rem; }
 .confetti i:nth-child(11) { left: 69%; animation-delay: .25s; } .confetti i:nth-child(12) { left: 75%; animation-delay: .45s; }
 .confetti i:nth-child(13) { left: 82%; animation-delay: .1s; } .confetti i:nth-child(14) { left: 88%; animation-delay: .35s; }
 .confetti i:nth-child(15) { left: 93%; animation-delay: .2s; } .confetti i:nth-child(16) { left: 97%; animation-delay: .5s; }
+/* 第 4 關：警報器響的時候晃幾下 */
+.talk > img.alarm-ring { width: 56px; align-self: flex-start; animation: fpa-shake 0.5s ease-in-out 4; }
+/* 總結頁：森林慶典 */
+.festival { text-align: center; }
+.festival-cast { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin: 0.6rem 0; }
+.festival-cast img { width: 88px; height: auto; }
+.festival-cast img:nth-child(2) { animation-delay: 0.3s; } .festival-cast img:nth-child(3) { animation-delay: 0.6s; }
+.festival-cast img:nth-child(4) { animation-delay: 0.9s; }
+.festival-msg { font-size: 1.15rem; max-width: 36rem; margin: 0.6rem auto; }
+.festival-todo { list-style: none; padding: 0; margin: 0.4rem 0; }
+.festival-todo li { margin: 0.3rem 0; }
+.festival .badge-row { justify-content: center; }
+.festival-todo a { font-weight: bold; }
+@media (max-width: 520px) { .festival-cast img { width: 64px; } .talk > img.alarm-ring { width: 36px; } .talk > img { width: 72px; } }
 /* 系統設定「減少動態效果」：全部關閉 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

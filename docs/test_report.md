@@ -49,6 +49,8 @@
 | T41 | 全部 pytest（vibe coding 第 1 輪第 1 關後） | 409 passed、1 skipped（影片尚未放入） | 通過 |
 | T42 | vibe coding 第 2 輪（第 1 關＋首頁）：`level1_smoke.js` 新流程（一進來就選洞、開空洞後問把握、模擬即揭曉、動畫 class、解釋 ≤ 3 句、收合區內容保留、過關點擊數 = 5、跳過劇情）；首頁、剛進關、問把握、完成狀態截圖人工檢視 | node 印出 OK；畫面正常 | 通過 |
 | T43 | 全部 pytest（vibe coding 第 2 輪第 1 關後） | 409 passed、1 skipped（影片尚未放入） | 通過 |
+| T44 | vibe coding 第 2 輪套用到第 2–4 關與總結頁：`level2_smoke.js`～`level4_smoke.js` 新流程（事件＋前測一個動作、自動玩、模擬即揭曉、小圖示、R 證據在收合區、原防呆與邊界保留、解釋 ≤ 3 句、過關點擊數 = 3、回訪、跳過劇情；總結頁慶典全部完成／完成 1 關／沒有紀錄）；剛進關、手機寬 500、完成狀態、總結頁兩種狀態截圖人工檢視 | node 四關與 about 都印出 OK；截圖發現第 4 關回訪時警報器仍顯示、手機寬度警報器擠壓對話框，修正後重截正常 | 通過 |
+| T45 | 全部 pytest（vibe coding 第 2 輪第 2–4 關與總結頁後） | 409 passed、1 skipped（影片尚未放入） | 通過 |
 
 ## 執行紀錄
 
@@ -609,3 +611,12 @@ SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
 ```
 
 撰寫測試時 `level1_smoke.js` 第一次失敗一項：測試用假 DOM 不讀頁面靜態文字，`play-story` 的檢查改為直接讀 HTML 原始檔（測試寫法問題，頁面本身無誤）。
+
+### 2026-12-20 vibe coding 第 2 輪（第 2–4 關＋總結頁）：pytest（`python -m pytest -q -rs`）
+
+```
+SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
+409 passed, 1 skipped in 36.03s
+```
+
+第一次執行時 1 項失敗（已修正後重跑）：`test_page_encoding_and_meta[level2_birthday.htm]`（客人與蛋糕圖示 `alt=""`）。修正方式：補上「客人兔子」「生日蛋糕」等 alt 文字；測試本身沒有修改。
