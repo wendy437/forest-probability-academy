@@ -45,6 +45,8 @@
 | T37 | 縮圖後的圖檔檢查：30 張尺寸與透明通道；首頁與第 3 關截圖人工檢視 | 29 張 512×512（`title_banner` 裁邊後 512×179）、`bg_forest` 1600×900，全部色彩型態 6（含透明通道）；合計 4.65 MB；畫質正常，首頁上方留白消失 | 通過 |
 | T38 | 全部 pytest（縮圖後） | 409 passed、1 skipped（影片尚未放入）；交件模式 4 failed、84 passed（皆為交件檔尚未放入） | 通過 |
 | T39 | 成果包（縮圖後） | 155 個檔案、受限 2 列、ZIP 5.31 MB，解壓核對 SHA-256 全部相符 | 通過 |
+| T40 | vibe coding 第 1 輪（第 1 關）：`level1_smoke.js` 新流程（故事一次一句、拉桿、確定／再想想、模擬後揭曉、表情、解釋 8 句、徽章 1 / 4；原有防呆與數字檢查保留）；首頁到完成的截圖人工檢視（寬 1100 與 500 px） | node 印出 OK；畫面正常 | 通過 |
+| T41 | 全部 pytest（vibe coding 第 1 輪第 1 關後） | 409 passed、1 skipped（影片尚未放入） | 通過 |
 
 ## 執行紀錄
 
@@ -588,3 +590,12 @@ ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（23.00 MB），解壓核對 SHA-256 
 manifest：dist/G05_manifest.csv（公開 155 列、受限 2 列）
 ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（5.31 MB），解壓核對 SHA-256 全部相符
 ```
+
+### 2026-12-20 vibe coding 第 1 輪（第 1 關）：pytest（`python -m pytest -q -rs`）
+
+```
+SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
+409 passed, 1 skipped in 47.25s
+```
+
+第一次執行時有 2 項失敗（已修正後重跑）：`test_page_encoding_and_meta[level1_monty.htm]`（徽章圖片缺 alt 文字）、`test_every_character_image_is_used`（JS 以字串組合檔名，`squirrel_happy.png`、`squirrel_sad.png` 沒有以完整檔名出現）。修正方式：補 alt 文字、JS 改寫完整檔名；測試本身沒有修改。

@@ -162,6 +162,58 @@ video { display: block; width: 100%; height: auto; background: #000; border-radi
   transform: translateX(-1.5px); pointer-events: none; }
 .bar-note { font-size: 0.85rem; color: var(--muted); margin: 0.2rem 0 0; }
 
+/* ---- vibe coding 第 1 輪：角色對話框、拉桿、圖像化結果、收合區、徽章 ---- */
+.talk { display: flex; gap: 0.8rem; align-items: flex-end; margin: 1rem 0; }
+.talk > img { width: 104px; height: auto; flex: none; }
+.talk-small > img { width: 72px; }
+.bubble { position: relative; flex: 1; background: #fff; border: 3px solid var(--forest); border-radius: 18px; padding: 0.7rem 1rem; font-size: 1.1rem; }
+.bubble::before { content: ""; position: absolute; left: -14px; bottom: 18px; border: 7px solid transparent; border-right: 10px solid var(--forest); }
+.bubble p { margin: 0.2rem 0; }
+.btn-next { min-height: 44px; margin-top: 0.4rem; padding: 0.3rem 1rem; border: 2px solid var(--forest); border-radius: 999px; background: #e6efe9; color: var(--forest); font-size: 1rem; cursor: pointer; }
+.confirm-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem !important; }
+.guess-box { text-align: center; max-width: 30rem; margin: 0 auto; }
+.big-num { font-size: 2.6rem; font-weight: bold; color: var(--forest); line-height: 1.2; margin: 0.2rem 0; font-variant-numeric: tabular-nums; }
+.big-orange { color: var(--orange); }
+.big-line { font-size: 1.2rem; font-weight: bold; color: var(--forest); }
+.range-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 12px; background: #d8e6dc; border-radius: 6px; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -11px; border-radius: 50%; background: var(--forest); border: 4px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+input[type="range"]::-moz-range-track { height: 12px; background: #d8e6dc; border-radius: 6px; }
+input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: var(--forest); border: 4px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+input[type="range"]:disabled { cursor: default; opacity: 0.6; }
+select { min-height: 44px; font-size: 1.05rem; padding: 0.2rem 0.5rem; border: 2px solid #999; border-radius: 8px; background: #fff; }
+.rbars { margin: 0.6rem 0; }
+.rbar { display: grid; grid-template-columns: 3em 1fr 4.5em; align-items: center; gap: 0.5rem; margin: 0.4rem 0; }
+.rbar-label { font-weight: bold; }
+.rbar-track { height: 1.6rem; background: #eef0ec; border-radius: 8px; overflow: hidden; }
+.rbar-fill { display: block; height: 100%; width: 0; border-radius: 8px; transition: width 0.6s ease-out; }
+.rbar-blue { background: var(--blue); }
+.rbar-grey { background: #9e9e9e; }
+.rbar-num { font-size: 1.3rem; font-weight: bold; font-variant-numeric: tabular-nums; }
+.icon-caption { margin: 0.6rem 0 0.2rem; }
+.icon-row { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; }
+.icon-row img { width: 40px; height: 40px; object-fit: contain; }
+.icon-cell { display: inline-flex; flex-direction: column; align-items: center; font-size: 0.8rem; color: var(--muted); }
+details.more { margin: 0.8rem 0 0; border: 2px dashed #c9c9c0; border-radius: 12px; padding: 0 0.9rem; background: #fafaf6; }
+details.more > summary { cursor: pointer; font-weight: bold; color: var(--forest); padding: 0.7rem 0; min-height: 44px; }
+details.more[open] { padding-bottom: 0.8rem; }
+.reveal-nums { display: grid; grid-template-columns: 1fr 1fr; text-align: center; gap: 0.5rem; }
+.reveal-nums p { margin: 0.3rem 0; }
+.badge { display: inline-flex; align-items: center; justify-content: center; width: 92px; height: 92px; border-radius: 50%; background: #fff4d6; border: 5px solid #e0a526; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+.badge img { width: 68%; height: auto; }
+.badge-missing { filter: grayscale(1); opacity: 0.35; }
+.badge-get { display: flex; align-items: center; gap: 1rem; font-size: 1.15rem; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0.6rem 0; }
+.badge-item { text-align: center; font-size: 0.9rem; width: 92px; }
+@media (max-width: 480px) {
+  .talk > img { width: 72px; }
+  .talk-small > img { width: 56px; }
+  .big-num { font-size: 2.2rem; }
+  .rbar { grid-template-columns: 2.6em 1fr 4em; }
+  .icon-row img { width: 30px; height: 30px; }
+}
+
 /* 方法與結果頁 */
 .toc ol { columns: 2 12rem; padding-left: 1.4rem; }
 .flowchart { background: #fff; padding: 0.5rem; border-radius: var(--radius); }

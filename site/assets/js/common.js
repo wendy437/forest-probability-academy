@@ -94,4 +94,45 @@ FPA.drawConvergence = function (canvas, values, theory, yLabel) {
   ctx.fillText("模擬次數（對數刻度）→ " + values.length, pad, h - 12);
 };
 
+/* ---------- vibe coding 第 1 輪：讓呈現更像遊戲（計算不變） ---------- */
+
+/* 角色對話框：一次一句，按「下一句」才繼續；最後一句後隱藏按鈕並呼叫 onDone。
+   textEl：放句子的元素；nextBtn：下一句按鈕；lines：句子陣列。 */
+FPA.talk = function (textEl, nextBtn, lines, onDone) {
+  var i = 0, finished = false;
+  function show() {
+    textEl.textContent = lines[i];
+    nextBtn.textContent = i < lines.length - 1 ? "下一句 ▸（" + (i + 1) + "/" + lines.length + "）" : "好！";
+    nextBtn.hidden = false;
+  }
+  function finish() {
+    if (finished) { return; }
+    finished = true;
+    nextBtn.hidden = true;
+    if (onDone) { onDone(); }
+  }
+  nextBtn.addEventListener("click", function () {
+    if (finished) { return; }
+    if (i < lines.length - 1) { i++; show(); } else { finish(); }
+  });
+  show();
+  /* 回訪時直接顯示最後一句 */
+  return { skip: function () { i = lines.length - 1; textEl.textContent = lines[i]; finish(); } };
+};
+
+/* 依誤差倍數決定角色表情：happy（≤ 1.25 倍，接近）、near（≤ 2 倍）、far（其他，含猜 0） */
+FPA.mood = function (ratio) {
+  if (isNaN(ratio)) { return "far"; }
+  if (ratio <= FPA.CLOSE_ENOUGH) { return "happy"; }
+  return ratio <= 2 ? "near" : "far";
+};
+
+/* 過關徽章：完成該關變化題（後測）即獲得；總結頁依本機紀錄顯示 */
+FPA.BADGES = [
+  { id: "level1", name: "橡果徽章", img: "acorn" },
+  { id: "level2", name: "蛋糕徽章", img: "cake" },
+  { id: "level3", name: "蜂蜜徽章", img: "honey_jar" },
+  { id: "level4", name: "警報器徽章", img: "alarm" }
+];
+
 window.FPA = FPA;

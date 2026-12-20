@@ -9,7 +9,7 @@ function makeElement(id) {
   const handlers = {};
   return {
     id, value: "", textContent: "", innerHTML: "", hidden: false, disabled: false,
-    className: "", max: "", width: 640, height: 340,
+    className: "", max: "", width: 640, height: 340, src: "", style: {},
     addEventListener(type, fn) { (handlers[type] = handlers[type] || []).push(fn); },
     fire(type) { (handlers[type] || []).forEach((fn) => fn({ target: this })); },
     focus() {},

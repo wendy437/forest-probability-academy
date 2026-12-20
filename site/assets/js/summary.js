@@ -53,8 +53,22 @@
            "<td>" + (isNaN(r) ? "—" : r.toFixed(2) + " 倍（" + FPA.direction(rec.guess, rec.truth) + "）") + "</td>";
   }
 
+  /* 徽章：完成變化題（有後測紀錄）就亮起來 */
+  function renderBadges(data) {
+    var got = 0;
+    document.getElementById("badge-row").innerHTML = FPA.BADGES.map(function (b) {
+      var has = !!(data[b.id] && data[b.id].post);
+      if (has) { got++; }
+      return "<div class=\"badge-item\"><span class=\"badge" + (has ? "" : " badge-missing") + "\">" +
+        "<img src=\"assets/img/" + b.img + ".png\" alt=\"\"></span><br>" + b.name + (has ? "" : "（未獲得）") + "</div>";
+    }).join("");
+    document.getElementById("badge-count").textContent = "已集到 " + got + " / " + FPA.BADGES.length + " 枚徽章" +
+      (got === FPA.BADGES.length ? "，全部集滿！" : "");
+  }
+
   function render() {
     var data = FPA.loadProgress();
+    renderBadges(data);
     var rows = "", worst = null;
     LEVELS.forEach(function (lv) {
       var d = data[lv.id] || {};

@@ -266,6 +266,18 @@
 <td>155 個檔案、受限 2 列、ZIP 5.31 MB，解壓核對 SHA-256 全部相符</td>
 <td>通過</td>
 </tr>
+<tr>
+<td>T40</td>
+<td>vibe coding 第 1 輪（第 1 關）：<code>level1_smoke.js</code> 新流程（故事一次一句、拉桿、確定／再想想、模擬後揭曉、表情、解釋 8 句、徽章 1 / 4；原有防呆與數字檢查保留）；首頁到完成的截圖人工檢視（寬 1100 與 500 px）</td>
+<td>node 印出 OK；畫面正常</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>T41</td>
+<td>全部 pytest（vibe coding 第 1 輪第 1 關後）</td>
+<td>409 passed、1 skipped（影片尚未放入）</td>
+<td>通過</td>
+</tr>
 </tbody>
 </table>
 <h2 id="執行紀錄">執行紀錄</h2>
@@ -735,6 +747,11 @@ ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（23.00 MB），解壓核對 SHA-256 
 manifest：dist/G05_manifest.csv（公開 155 列、受限 2 列）
 ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（5.31 MB），解壓核對 SHA-256 全部相符
 </code></pre>
+<h3 id="2026-12-20-vibe-coding-第-1-輪-第-1-關-pytest-python--m-pytest--q--rs">2026-12-20 vibe coding 第 1 輪（第 1 關）：pytest（<code>python -m pytest -q -rs</code>）</h3>
+<pre><code>SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
+409 passed, 1 skipped in 47.25s
+</code></pre>
+<p>第一次執行時有 2 項失敗（已修正後重跑）：<code>test_page_encoding_and_meta[level1_monty.htm]</code>（徽章圖片缺 alt 文字）、<code>test_every_character_image_is_used</code>（JS 以字串組合檔名，<code>squirrel_happy.png</code>、<code>squirrel_sad.png</code> 沒有以完整檔名出現）。修正方式：補 alt 文字、JS 改寫完整檔名；測試本身沒有修改。</p>
 </main>
 
 <footer class="site-footer">
