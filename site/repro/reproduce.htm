@@ -68,7 +68,7 @@
    .venv\Scripts\activate
    python -m pip install -r python/requirements.txt</code></p>
 <ol start="3">
-<li><strong>交叉驗證</strong>：<code>python python/cross_validate.py --level 1</code>（第 2、3 關改成 <code>--level 2</code>、<code>--level 3</code>）。</li>
+<li><strong>交叉驗證</strong>：<code>python python/cross_validate.py --level 1</code>（其他關改成 <code>--level 2</code>～<code>--level 4</code>）。</li>
 <li><strong>產生網站資料與文件頁</strong>：<code>python python/build_site.py</code>（任何一關交叉驗證失敗就停止）。</li>
 <li><strong>測試</strong>：<code>python -m pytest</code>。</li>
 <li><strong>打包</strong>：<code>python python/make_package.py</code>，產生 <code>dist/G05/</code>、<code>dist/G05_manifest.csv</code> 與 ZIP。</li>
@@ -85,8 +85,8 @@
 <tbody>
 <tr>
 <td><code>run_all.R</code></td>
-<td>每一關的 <code>stopifnot()</code> 全部通過；涵蓋率第 1 關 0.940、第 2 關 0.946、第 3 關 0.958</td>
-<td>約 6 分鐘</td>
+<td>每一關的 <code>stopifnot()</code> 全部通過；涵蓋率第 1 關 0.940、第 2 關 0.946、第 3 關 0.958、第 4 關 0.959</td>
+<td>約 10 分鐘</td>
 </tr>
 <tr>
 <td>重跑一致性</td>
@@ -101,7 +101,7 @@
 <tr>
 <td>pytest</td>
 <td>全部通過（開發期間「影片尚未放入」那一項會略過）</td>
-<td>約 10 秒</td>
+<td>約 30–40 秒</td>
 </tr>
 </tbody>
 </table>

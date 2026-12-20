@@ -23,7 +23,7 @@
 </blockquote>
 <h2 id="專題問題與功能範圍">專題問題與功能範圍</h2>
 <p>用原創動物闖關遊戲測試機率直覺：使用者先猜 → 電腦模擬 → 對照理論值 → 貓頭鷹呼呼老師解釋 → 變化題。
-研究問題：三類機率問題中，哪一類的直覺誤差最大？看完模擬與解釋後，變化題的誤差是否變小？</p>
+研究問題：四類機率問題中，哪一類的直覺誤差最大？看完模擬與解釋後，變化題的誤差是否變小？</p>
 <table>
 <thead>
 <tr>
@@ -48,11 +48,16 @@
 <td>集券問題：n 種貼紙平均要買 n·H<sub>n</sub> 罐</td>
 <td>n = 6 → 14.7 罐；n = 10 → 約 29.29 罐</td>
 </tr>
+<tr>
+<td>第 4 關 狐狸偵探抓小偷（狐狸橘探長，挑戰）</td>
+<td>貝氏定理：警報「準確率 95%」，響了真的是小偷的機率</td>
+<td>小偷 1% → 19/118 ≈ 16.1%；小偷 10% → 19/28 ≈ 67.9%</td>
+</tr>
 </tbody>
 </table>
 <ul>
-<li>總結頁：三關前測／後測的誤差倍數 max(猜測 ÷ 答案, 答案 ÷ 猜測) 與比較圖；資料只存在瀏覽器（localStorage），不上傳。</li>
-<li>第 4 關（貝氏定理）：2026-12-20 決定不做，之後視時間有條件加回（見 <a href="meeting_notes.htm">docs/meeting_notes.md</a> ⑩、⑪）。</li>
+<li>總結頁：四關前測／後測的誤差倍數 max(猜測 ÷ 答案, 答案 ÷ 猜測) 與比較圖；資料只存在瀏覽器（localStorage），不上傳。</li>
+<li>第 4 關（貝氏定理）：2026-12-20 一度決定不做，三關與整合完成、測試全過後加回（見 <a href="meeting_notes.htm">docs/meeting_notes.md</a> ⑩～⑫）。</li>
 <li>詳細規劃：<a href="plan.htm">docs/PLAN.md</a>；課程要求對照：<a href="requirements_checklist.htm">docs/requirements_checklist.md</a>。</li>
 </ul>
 <h2 id="成員與責任">成員與責任</h2>
@@ -105,15 +110,15 @@
 <h2 id="執行順序-完整重跑">執行順序（完整重跑）</h2>
 <ol>
 <li><strong>R 模擬</strong>：用 RStudio 開啟 <code>R/forest_probability.Rproj</code>（工作目錄自動是 <code>R/</code>），在 Console 執行 <code>renv::restore()</code>，再執行 <code>source("run_all.R")</code>。
-   命令列：在 <code>R/</code> 資料夾執行 <code>Rscript run_all.R</code>。約 6 分鐘，結果寫到 <code>R/output/</code>、<code>R/figures/</code>，執行環境寫到 <code>R/output/session_info.txt</code>。</li>
+   命令列：在 <code>R/</code> 資料夾執行 <code>Rscript run_all.R</code>。約 10 分鐘，結果寫到 <code>R/output/</code>、<code>R/figures/</code>，執行環境寫到 <code>R/output/session_info.txt</code>。</li>
 <li><strong>Python 環境</strong>（repo 根目錄，Windows PowerShell）：</li>
 </ol>
 <p><code>python -m venv .venv
    .venv\Scripts\activate
    python -m pip install -r python/requirements.txt</code></p>
 <ol start="3">
-<li><strong>交叉驗證</strong>：<code>python python/cross_validate.py --level 1</code>（2、3 關改 <code>--level 2</code>、<code>--level 3</code>）；任何一項失敗就停止並回傳 1。</li>
-<li><strong>網站資料與文件頁</strong>：<code>python python/build_site.py</code>（先驗證三關，失敗就不產生網站資料）。</li>
+<li><strong>交叉驗證</strong>：<code>python python/cross_validate.py --level 1</code>（其他關改 <code>--level 2</code>～<code>--level 4</code>）；任何一項失敗就停止並回傳 1。</li>
+<li><strong>網站資料與文件頁</strong>：<code>python python/build_site.py</code>（先驗證四關，失敗就不產生網站資料）。</li>
 <li><strong>測試</strong>：<code>python -m pytest</code>（約 30–40 秒）。</li>
 <li><strong>成果包</strong>：<code>python python/make_package.py</code>（開發版）；交件時 <code>python python/make_package.py --release --version final-v1.0</code>。輸出在 <code>dist/</code>（不進 git）。</li>
 </ol>
@@ -145,6 +150,12 @@
 <td>平均 14.6468 罐，理論 14.7</td>
 <td>同上（SE ≈ 0.062）</td>
 <td>約 3 分 40 秒（含其他情境）</td>
+</tr>
+<tr>
+<td>第 4 關：小偷 1%、響 1 次，R 讓 200,000 隻動物經過（11,681 次警報）</td>
+<td>估計值 0.1632，理論 19/118 ≈ 0.1610</td>
+<td>同上（SE ≈ 0.0034，N 為警報次數）</td>
+<td>約 3 分鐘（含其他情境）</td>
 </tr>
 <tr>
 <td><code>python python/cross_validate.py --level 3</code></td>
@@ -181,6 +192,7 @@
 <li>手機 375 px 版面尚未用實機測試（無頭瀏覽器最小寬度約 500 px）。</li>
 <li>試用（3–5 人）、獨立重跑、vibe coding 尚未進行；相關紀錄在進行後才填寫。</li>
 <li>第 3 關平均的 95% CI 使用常態近似；罐數分布右偏，但 N = 10,000 時涵蓋率實驗 0.958 支持這個近似。</li>
+<li>第 4 關假設連續兩次警報互相獨立；警報器的敏感度、誤報率與小偷比例都是教學用假設。</li>
 </ul>
 </main>
 

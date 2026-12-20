@@ -1,4 +1,4 @@
-執行時間： 2026-12-20 19:53:53
+執行時間： 2026-12-20 20:39:30
 RNGkind： Mersenne-Twister, Inversion, Rejection
 
 R version 4.3.3 (2024-02-29 ucrt)

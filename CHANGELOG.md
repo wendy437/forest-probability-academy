@@ -16,4 +16,6 @@
 - 2026-12-20　`chore(R):` run_all.R 完整重跑、session_info、renv::snapshot()（becbe75）
 - 2026-12-20　`feat(site):` 文件轉網頁、AI 協作總覽頁、重現說明、成果包內附程式與資料（2b1b67a）
 - 2026-12-20　`feat(release):` make_package.py、manifest、ZIP（d9735fc）
-- 2026-12-20　`docs:` data_notes、test_report、debug_log、ai_log 第 5 筆、README 完稿等（本則所在 commit）
+- 2026-12-20　`docs:` data_notes、test_report、debug_log、ai_log 第 5 筆、README 完稿等（318978f）
+- 2026-12-20　`feat(level4):` 第 4 關加回：Python（588337d）、R 與涵蓋率（9aca19d）、交叉驗證（108dc1b）、關卡頁與網站改回四關（3732c89）
+- 2026-12-20　`docs:` 範圍改回四關（PLAN v1.2、提案、README 等）、第 4 關資料說明與測試紀錄（本則所在 commit）

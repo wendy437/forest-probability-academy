@@ -33,6 +33,12 @@
 | T25 | 完整重跑（`run_all.R`，2026-12-20 19:48–19:53）：三關一起重跑，csv 必須與重跑前相同 | 7 個 csv 的 SHA-256 完全相同，圖檔無變動；涵蓋率 0.940、0.946、0.958；`renv::snapshot()`：lockfile 已是最新 | 通過 |
 | T26 | 交件模式負向檢查（2026-12-20 晚上重做）：`FPA_RELEASE=1` | 4 項 FAILED（連結、複製後連結、交件檔、MP4），都是報告、簡報、影片、字幕尚未放入；docs 頁面已產生，所以「必要頁面」改為通過 | 符合預期 |
 | T27 | 全部 pytest（2026-12-20 整合完成後） | 345 passed、1 skipped（影片尚未放入） | 通過 |
+| T28 | 第 4 關 Python（`test_bayes.py`，54 項）：1% → 19/118、10% → 19/28、連響兩次 → 361/460；自然頻率表（每 10,000 隻：100 隻小偷 95 響、9,900 隻 495 誤響）；公式＝逐格數隻數（6 種比例 × 1–3 次）；邊界（沒有小偷 → 0、完美警報器 → 1、全部是小偷 → 1、無用警報器 → 等於事前比例）；異常（機率超出 [0,1]、不是分數、警報永遠不響、m 不是正整數、未知情境、模擬次數不合法）；模擬誤差與可重現 | 54 passed | 通過 |
+| T29 | 第 4 關 R（`level4_bayes.R`，`stopifnot()`）：5 個情境各 200,000 隻動物；邊界列估計值剛好 0 與 1；與理論值差距 ≤ 4·SE；涵蓋率在 93.5%–96.5% | 全部通過；涵蓋率 0.959（`9aca19d`，單關約 3 分 8 秒） | 通過 |
+| T30 | 第 4 關交叉驗證：`cross_validate.py --level 4`；新增 2 項測試：邊界列（沒有小偷、完美警報器）完全相等；把 two_alarms_p01 的 k 改成 1 必須報錯 | 5/5 通過；2 項 PASSED | 通過 |
+| T31 | 第 4 關網頁（node `level4_smoke.js`）：錯誤輸入 5 種提示且不記錄；全形「９５％」可接受、誤差 5.90 倍（高估）；R 表 5 列含 19/118、19/28、361/460，涵蓋率 95.9%；固定亂數測「讓 1 隻經過」四種結果（抓到、誤報、沒響、溜走）與 2×2 表；模擬防呆 7 種；p = 1%、N = 200,000 估計值在 4·SE 內；連響 2 次理論 78.5%；邊界（0、1、警報永遠不響）；後測 60 判「很接近」；重開頁答案保留；總結頁有四關、第 4 關排第一。另外 `level3_smoke.js`、`about_smoke.js` 改為四關的計數，`test_level4_present` 取代 `test_level4_removed` | 5 個冒煙測試 PASSED；`test_level4_present` PASSED | 通過 |
+| T32 | 完整重跑（`run_all.R`，2026-12-20 20:29:30–20:39:30）：四關一起重跑，csv 必須與重跑前相同 | 9 個 csv 的 SHA-256 完全相同，圖檔無變動；涵蓋率 0.940、0.946、0.958、0.959 | 通過 |
+| T33 | 全部 pytest（2026-12-20 第 4 關加回後） | 407 passed、1 skipped（影片尚未放入） | 通過 |
 
 ## 執行紀錄
 
@@ -443,3 +449,100 @@ FAILED python/tests/test_site_files.py::test_video_file_is_valid_mp4_when_presen
 ```
 
 說明：報告、簡報、影片、字幕、文字稿尚未放入，失敗是預期結果（T26）。開發模式允許的待產生連結剩 8 個（`pending_links.txt`），全部是本人製作的交件檔。
+
+### 2026-12-20 第 4 關：`python -m pytest -q python/tests/test_bayes.py`
+
+```
+54 passed in 2.44s
+```
+
+### 2026-12-20 第 4 關：交叉驗證（`python python/cross_validate.py --level 4`）
+
+```
+## sim-validation 報告：第 4 關（2026-12-20）
+- 輸入：R/output/level4_bayes.csv（5 列）
+- 欄位檢查：通過
+- 範圍檢查：通過
+- 交叉驗證：5/5 通過；失敗列：無
+- R 的 theory 欄與 Python 精確值一致：是
+- 95% CI 包含理論值：5/5（參考）
+- 圖檔檢查：通過
+- 涵蓋率：0.959（在 93.5%–96.5%）
+
+| 情境 | n | k | d | R 估計值 | SE | Python 精確值 | 差距/SE | 4·SE 內 | CI 含理論值 |
+|---|---|---|---|---|---|---|---|---|---|
+| one_alarm_p01 | — | 1 | — | 0.1632 | 0.0034 | 19/118 ≈ 0.1610 | +0.63 | 是 | 是 |
+| one_alarm_p10 | — | 1 | — | 0.6745 | 0.0028 | 19/28 ≈ 0.6786 | -1.45 | 是 | 是 |
+| two_alarms_p01 | — | 2 | — | 0.7874 | 0.0085 | 361/460 ≈ 0.7848 | +0.31 | 是 | 是 |
+| prev0 | — | 1 | — | 0.0000 | 0.0000 | 0 ≈ 0.0000 | +0.00 | 是 | 是 |
+| perfect | — | 1 | — | 1.0000 | 0.0000 | 1 ≈ 1.0000 | +0.00 | 是 | 是 |
+
+- 結論：可以進入下一步（統計結論仍由本人判斷）
+```
+
+### 2026-12-20 第 4 關：網頁冒煙測試（`python -m pytest -v python/tests/test_site_js.py python/tests/test_site_files.py::test_level4_present`）
+
+```
+python/tests/test_site_js.py::test_level_page_js[level1_smoke.js] PASSED [ 16%]
+python/tests/test_site_js.py::test_level_page_js[level2_smoke.js] PASSED [ 33%]
+python/tests/test_site_js.py::test_level_page_js[level3_smoke.js] PASSED [ 50%]
+python/tests/test_site_js.py::test_level_page_js[level4_smoke.js] PASSED [ 66%]
+python/tests/test_site_js.py::test_level_page_js[about_smoke.js] PASSED  [ 83%]
+python/tests/test_site_files.py::test_level4_present PASSED              [100%]
+============================== 6 passed in 6.37s ==============================
+```
+
+### 2026-12-20 R 完整重跑（四關；在 `R/` 執行 `Rscript run_all.R`）
+
+```
+開始執行： 2026-12-20 20:29:30
+第 1 關涵蓋率： 0.94
+第 2 關涵蓋率： 0.946
+第 3 關涵蓋率： 0.958
+第 4 關涵蓋率： 0.959
+全部完成： 2026-12-20 20:39:30
+```
+
+重跑前後 `sha256sum R/output/*.csv` 用 `diff` 比對：無差異（9 個 csv）；`git status` 只有 `session_info.txt` 的執行時間改變，圖檔沒有變動。
+
+第 4 關 R 結果（`print(result)`）：
+
+```
+  level       scenario  n k  d n_sim  estimate          se    ci_low   ci_high
+1     4  one_alarm_p01 NA 1 NA 11681 0.1631710 0.003419005 0.1564697 0.1698722
+2     4  one_alarm_p10 NA 1 NA 28196 0.6745283 0.002790377 0.6690592 0.6799974
+3     4 two_alarms_p01 NA 2 NA  2305 0.7874187 0.008521773 0.7707160 0.8041213
+4     4          prev0 NA 1 NA  9890 0.0000000 0.000000000 0.0000000 0.0000000
+5     4        perfect NA 1 NA  2062 1.0000000 0.000000000 1.0000000 1.0000000
+     theory   seed
+1 0.1610169 115007
+2 0.6785714 115007
+3 0.7847826 115007
+4 0.0000000 115007
+5 1.0000000 115007
+第 4 關涵蓋率： 0.959
+```
+
+### 2026-12-20 第 4 關加回後：pytest（`python -m pytest -q -rs`）
+
+```
+=========================== short test summary info ===========================
+SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
+407 passed, 1 skipped in 41.19s
+```
+
+各檔測試數（`pytest --co -q`）：
+
+```
+     54 python/tests/test_bayes.py
+     43 python/tests/test_birthday.py
+     15 python/tests/test_build_site.py
+     61 python/tests/test_coupon.py
+     36 python/tests/test_cross_validation.py
+     33 python/tests/test_docs_build.py
+     61 python/tests/test_monty.py
+      3 python/tests/test_no_secrets.py
+     11 python/tests/test_package.py
+     86 python/tests/test_site_files.py
+      5 python/tests/test_site_js.py
+```

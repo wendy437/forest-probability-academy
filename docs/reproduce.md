@@ -26,7 +26,7 @@
    python -m pip install -r python/requirements.txt
    ```
 
-3. **交叉驗證**：`python python/cross_validate.py --level 1`（第 2、3 關改成 `--level 2`、`--level 3`）。
+3. **交叉驗證**：`python python/cross_validate.py --level 1`（其他關改成 `--level 2`～`--level 4`）。
 4. **產生網站資料與文件頁**：`python python/build_site.py`（任何一關交叉驗證失敗就停止）。
 5. **測試**：`python -m pytest`。
 6. **打包**：`python python/make_package.py`，產生 `dist/G05/`、`dist/G05_manifest.csv` 與 ZIP。
@@ -35,10 +35,10 @@
 
 | 步驟 | 預期 | 大約時間 |
 |---|---|---|
-| `run_all.R` | 每一關的 `stopifnot()` 全部通過；涵蓋率第 1 關 0.940、第 2 關 0.946、第 3 關 0.958 | 約 6 分鐘 |
+| `run_all.R` | 每一關的 `stopifnot()` 全部通過；涵蓋率第 1 關 0.940、第 2 關 0.946、第 3 關 0.958、第 4 關 0.959 | 約 10 分鐘 |
 | 重跑一致性 | 同一種子（115007）重跑，`R/output/*.csv` 的 SHA-256 和[資料說明](data_notes.md)記錄的一樣 | — |
 | 交叉驗證 | 每一列 \|R 估計值 − Python 精確值\| ≤ 4·SE；SE = 0 的列完全相等 | 1 秒內 |
-| pytest | 全部通過（開發期間「影片尚未放入」那一項會略過） | 約 10 秒 |
+| pytest | 全部通過（開發期間「影片尚未放入」那一項會略過） | 約 30–40 秒 |
 
 **最小示例**：第 1 關三洞、老師開 1 洞，R 模擬 N = 10,000 次，換洞贏的估計值應在 2/3 ± 4·SE（約 0.648–0.686）之內；本組結果是 0.6601。
 

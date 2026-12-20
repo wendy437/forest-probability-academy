@@ -169,3 +169,13 @@ exit code: 1
 - 另外以測試 `test_level3_wrong_mean_fails` 確認：把 n = 6 的平均改成 16 罐時只有該列失敗。
 - 結論（本人判斷）：（待本人填寫）
 
+---
+
+### 補充｜第 4 關（非正式案例）
+
+- 日期：2026-12-20
+- 說明：第 4 關 R 模擬完成後，Claude Code 直接執行 `.venv/Scripts/python.exe python/cross_validate.py --level 4`，檢查內容與 skill 相同，但**沒有透過 Skill 工具呼叫**，所以只當補充紀錄。
+- 輸出（摘要，全文見 `test_report.md`）：欄位、範圍檢查通過；交叉驗證 5/5 通過（沒有小偷、完美警報器兩列 SE = 0，完全相等）；R theory 欄與 Python 自然頻率表的精確值一致；圖檔通過；涵蓋率 0.959。
+- 另外以測試 `test_level4_wrong_alarm_count_raises` 確認：情境名稱與連響次數 k 對不上時會停止。
+- 結論（本人判斷）：（待本人填寫）
+- 後續處理：（待本人填寫）

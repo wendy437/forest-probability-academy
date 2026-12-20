@@ -10,12 +10,13 @@
 
 - [ ] **用 GitHub Desktop push**：從 `0d73401` 到最新一個 commit（12/20 連續作業共新增 20 多個 commit，`git log --oneline` 可看）
 - [ ] 瀏覽一次 git diff 或下列頁面，能用自己的話說明 AI 做了什麼：
-  - 網站：`site/index.htm` → 開始遊戲 → 三關；`site/summary.htm`；`site/about.htm`；`site/docs/index.htm`（文件總覽）；`site/repro/reproduce.htm`
+  - 網站：`site/index.htm` → 開始遊戲 → 四關（第 4 關是 12/20 加回的挑戰關）；`site/summary.htm`；`site/about.htm`；`site/docs/index.htm`（文件總覽）；`site/repro/reproduce.htm`
   - 文件：`docs/ai.md`（AI 協作總覽）、`docs/agent_workflow.md` 最後一張表與「反思」
 
 ## B. 試玩驗證與 vibe coding（12/20 起集中處理）
 
-- [ ] **用手機和電腦試玩三關＋總結頁**（從首頁 → 開始遊戲）。特別注意：
+- [ ] **用手機和電腦試玩四關＋總結頁**（從首頁 → 開始遊戲）。特別注意：
+  - 第 4 關：「準確率 95%」拆成敏感度與誤報率的說明是否清楚；巡邏表（2×2）在手機上是否看得懂
   - 手機 375 px：表格在窄螢幕是否擠在一起、按鈕好不好按（我只能用約 500 px 寬的無頭瀏覽器截圖，測試報告 T09 待測）
   - 第 2 關「一直邀請到撞生日」、第 3 關「一直買到集滿」的速度和清單長度是否合適
   - 總結頁的橫條圖看不看得懂（對數刻度、橘色對照線）
@@ -26,11 +27,11 @@
 
 ## C. 我要親自填的欄位（AI 都留白了）
 
-- [ ] `docs/ai_log.md` **第 3、4、5 筆**的「人類判斷」四欄（原先想法、接受的內容與理由、修改或拒絕的內容與理由、我自己的驗證方式）
-- [ ] `docs/skill_usage.md`：案例 1、2、3 與第 3 關補充紀錄的「結論（本人判斷）」與「後續處理」
+- [ ] `docs/ai_log.md` **第 3、4、5、6 筆**的「人類判斷」四欄（原先想法、接受的內容與理由、修改或拒絕的內容與理由、我自己的驗證方式）
+- [ ] `docs/skill_usage.md`：案例 1、2、3 與第 3、4 關補充紀錄的「結論（本人判斷）」與「後續處理」
 - [ ] `docs/debug_log.md`：看 D03～D07 是否同意列為正式紀錄；D07 的涵蓋率合理範圍 93.5%–96.5%（約 ± 2.2 SE）要不要維持
 - [ ] `docs/agent_workflow.md`：最後一張表的「反思」由 AI 整理，請確認或改寫成自己的話
-- [ ] `docs/meeting_notes.md`：確認 ⑦、⑩、⑪ 符合事實（⑧、⑨ 你已確認）
+- [ ] `docs/meeting_notes.md`：確認 ⑦、⑩、⑪、⑫ 符合事實（⑧、⑨ 你已確認）；⑫ 是 AI 依 ⑪ 的授權加回第 4 關後記錄的
 - [ ] `docs/licenses.md`：引用文獻查核後確認
 
 ## D. 角色與道具圖
@@ -38,6 +39,7 @@
 - [ ] **提供 30 張 PNG**，放進 `site/assets/img/`，用下列檔名直接覆蓋暫代圖即可生效（不用改程式）：
   owl_teacher, owl_explain, owl_happy, squirrel, squirrel_happy, squirrel_sad, bear, bear_happy, bear_surprised, fox, fox_happy, fox_surprised, hole_closed, hole_open, acorn, cake, honey_jar, alarm, blackboard, guest_rabbit, guest_hedgehog, guest_frog, sticker_1～sticker_6, bg_forest, title_banner（都是 `.png`）
   - 放好後告訴我 ChatGPT 的模型名稱與大概的提示內容（要寫進 `licenses.md` 與 ai_log）
+  - 第 4 關用到 `fox`、`fox_happy`、`fox_surprised`、`alarm`（12/20 加回第 4 關後才實際出現在網頁上）
   - 建議尺寸：角色 512×512 左右、透明背景；`bg_forest` 寬 1600 以上；`title_banner` 橫幅
 - [ ] **同意刪除舊的暫代 SVG** `site/assets/img/owl_teacher.svg`、`squirrel_lili.svg`？（網頁已不引用，但目前仍會被打包進成果包；刪除檔案要你同意）
 

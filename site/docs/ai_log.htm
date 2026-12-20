@@ -374,6 +374,46 @@
 <li>已刪除的個資或敏感欄位類型：對話紀錄的 email、本機使用者名稱與路徑、系統自動附加內容與自動摘要；不輸出 AI 隱藏思考內容。</li>
 <li>公開摘要與私密紀錄位置：同第 1 筆。</li>
 </ul>
+<hr>
+<h2 id="第-6-筆-2026-12-20-連續作業模式-第-4-關加回">第 6 筆｜2026-12-20：連續作業模式：第 4 關加回</h2>
+<h3 id="工具與任務_5">工具與任務</h3>
+<ul>
+<li>日期：2026-12-20</li>
+<li>工具／模型：Claude Code（VS Code 擴充套件）；Claude Opus 5.5（<code>claude-opus-5-5</code>）</li>
+<li>操作者：許伃萱</li>
+<li>任務：依第 5 筆同一則指示的第 3 點：三關與整合完成、測試全過後，把第 4 關（貝氏定理）加回來做完，並把 PLAN、提案、網站的範圍說明改回四關；遇到問題就保留三關版本</li>
+<li>費用或 API 依賴：Claude 訂閱方案（付費）；未使用外部 API；沒有安裝新套件，沒有刪除檔案，沒有網路傳送</li>
+</ul>
+<h3 id="輸入與回應_5">輸入與回應</h3>
+<ul>
+<li>提示原文（摘要）：同第 5 筆（「以上都完成且測試全過之後，再把第 4 關（貝氏定理）加回來做完，並把 PLAN、提案、網站的範圍說明改回四關。第 4 關若遇到問題就保留三關版本，不要影響已完成的部分。」）</li>
+<li>提供的資料類型：無個資；只有本人的文字指示</li>
+<li>主要回應（AI 實際做的事，依 commit 順序）：</li>
+<li><code>bayes.py</code>：貝氏公式與「自然頻率表」兩種算法（精確分數），以及 54 項測試（<code>588337d</code>）。</li>
+<li><code>R/level4_bayes.R</code>：5 個情境各 200,000 隻動物，只看警報響的那些；SE 用警報次數當 N；涵蓋率 0.959；收斂圖、涵蓋率圖、自然頻率圖（<code>9aca19d</code>）。</li>
+<li>交叉驗證：Python 以自然頻率表的精確值核對 R，5/5 通過，邊界列完全相等（<code>108dc1b</code>）。</li>
+<li>關卡頁 <code>level4_bayes.htm</code>：前測、陪橘探長巡邏、可調參數的即時模擬、R 與 Python 對照、解釋、後測；選單、總結頁、about 頁、首頁改回四關；node 冒煙測試（<code>3732c89</code>）。</li>
+<li>文件：PLAN v1.2、proposal、README、requirements_checklist、data_notes、test_report、meeting_notes ⑫、本筆、agent_workflow、CHANGELOG、skill_usage、licenses、todo_for_me（本筆所在 commit）。</li>
+<li>對話或檔案連結：<code>docs/transcripts/stage1_development.md</code>；各 commit 如上</li>
+</ul>
+<h3 id="人類判斷_5">人類判斷</h3>
+<ul>
+<li>原先想法：（待本人填寫）</li>
+<li>接受的內容與理由：（待本人填寫）</li>
+<li>修改或拒絕的內容與理由：（待本人填寫）</li>
+<li>我自己的驗證方式：（待本人填寫）</li>
+</ul>
+<h3 id="驗證與修正_5">驗證與修正</h3>
+<ul>
+<li>使用的獨立證據：<code>test_bayes.py</code> 54 項；R <code>stopifnot()</code> 通過；<code>cross_validate.py --level 4</code> 5/5；node <code>level4_smoke.js</code>（固定亂數測巡邏的四種結果、模擬防呆與邊界、前後測、總結頁）；完整重跑 9 個 csv 的 SHA-256 不變；全部 pytest 407 passed、1 skipped（<code>test_report.md</code> T28–T33）；網頁以無頭 Edge 截圖人工檢視。</li>
+<li>預期與實際結果：符合預期；沒有需要退回三關版本的問題。</li>
+<li>修改前後與 commit：見上方 commit 清單</li>
+</ul>
+<h3 id="公開處理_5">公開處理</h3>
+<ul>
+<li>已刪除的個資或敏感欄位類型：同第 5 筆。</li>
+<li>公開摘要與私密紀錄位置：同第 1 筆。</li>
+</ul>
 </main>
 
 <footer class="site-footer">
