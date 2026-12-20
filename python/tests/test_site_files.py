@@ -291,12 +291,16 @@ def test_no_old_group_id_in_site():
     assert all(GROUP + "_" in f.rsplit("/", 1)[-1] for f in DELIVERABLES)
 
 
-def test_level4_removed():
-    """第 4 關 2026-12-20 決定不做：網站不可再連到第 4 關。"""
-    found = [p.relative_to(SITE_ROOT).as_posix() for p in SITE_ROOT.rglob("*")
-             if p.suffix in (".htm", ".js") and not _is_history_copy(p)
-             and "level4" in p.read_text(encoding="utf-8")]
-    assert not found, f"仍有第 4 關的連結或資料：{found}"
+def test_level4_present():
+    """第 4 關 2026-12-20 先刪除、三關完成後加回（meeting_notes ⑫）：四關都要能從選單與總結頁找到。"""
+    assert (SITE_ROOT / "level4_bayes.htm").exists()
+    assert 'href="level4_bayes.htm"' in (SITE_ROOT / "game.htm").read_text(encoding="utf-8")
+    assert '"level4"' in (SITE_ROOT / "assets" / "js" / "summary.js").read_text(encoding="utf-8")
+    assert 'id="rows-4"' in (SITE_ROOT / "about.htm").read_text(encoding="utf-8")
+    assert "四關" in (SITE_ROOT / "index.htm").read_text(encoding="utf-8")
+    for name in ("fox", "fox_happy", "fox_surprised", "alarm"):
+        assert f"assets/img/{name}.png" in (SITE_ROOT / "level4_bayes.htm").read_text(encoding="utf-8") \
+            + (SITE_ROOT / "assets" / "js" / "level4_bayes.js").read_text(encoding="utf-8"), name
 
 
 # ---------------- 角色與道具圖（本人提供 PNG，同名覆蓋即生效） ----------------

@@ -9,7 +9,7 @@ from conftest import REPO_ROOT, SITE_ROOT
 from forest_prob import validate
 
 RESULTS_JS = SITE_ROOT / "assets" / "js" / "results_data.js"
-DONE_LEVELS = [1, 2, 3]
+DONE_LEVELS = [1, 2, 3, 4]
 
 
 def load_results():

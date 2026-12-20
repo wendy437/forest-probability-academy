@@ -1,0 +1,2 @@
+"level","scenario","n","k","d","n_sim","n_rep","coverage","seed"
+4,"one_alarm_p01",NA,1,NA,1000,1000,0.959,115007

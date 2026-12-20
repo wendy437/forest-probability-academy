@@ -1,4 +1,4 @@
-/* summary.js：三關直覺誤差與前後測對照（只讀本機紀錄） */
+/* summary.js：四關直覺誤差與前後測對照（只讀本機紀錄） */
 "use strict";
 
 (function () {
@@ -6,7 +6,8 @@
     // common：常見直覺答案；truth：該題正確答案（用來畫橘色對照線）
     { id: "level1", name: "第 1 關 三個樹洞", unit: "%", common: 50, truth: 200 / 3 },
     { id: "level2", name: "第 2 關 森林生日派對", unit: "隻", common: 183, truth: 23 },
-    { id: "level3", name: "第 3 關 小熊集蜂蜜貼紙", unit: "罐", common: 6, truth: 14.7 }
+    { id: "level3", name: "第 3 關 小熊集蜂蜜貼紙", unit: "罐", common: 6, truth: 14.7 },
+    { id: "level4", name: "第 4 關 狐狸偵探抓小偷", unit: "%", common: 95, truth: 1900 / 118 }
   ];
   var AXIS_MAX = 16;   // 橫軸上限 16 倍；超過的畫到最右邊並標示
 

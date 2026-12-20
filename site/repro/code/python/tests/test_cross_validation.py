@@ -11,7 +11,7 @@ from forest_prob import validate
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 R_ROOT = REPO_ROOT / "R"
-DONE_LEVELS = [1, 2, 3]         # 已完成 R 模擬的關卡；完成新關卡時加進來
+DONE_LEVELS = [1, 2, 3, 4]         # 已完成 R 模擬的關卡；完成新關卡時加進來
 
 
 # ---------- 一般：真實 R 輸出 ----------
@@ -156,7 +156,7 @@ def test_cross_validation_output_file():
     assert path.exists(), "請先執行 python/cross_validate.py --level 1"
     with path.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
-    counts = {"1": 8, "2": 9, "3": 5}
+    counts = {"1": 8, "2": 9, "3": 5, "4": 5}
     for level, n in counts.items():
         level_rows = [r for r in rows if r["level"] == level]
         assert len(level_rows) == n, f"第 {level} 關應有 {n} 列"
@@ -229,3 +229,31 @@ def test_level3_wrong_mean_fails(tmp_path):
     assert not report["ranges"]
     assert not report["ok"]
     assert [c["n"] for c in report["comparisons"] if not c["pass_4se"]] == [6]
+
+
+def test_level4_boundary_rows_are_exact():
+    """第 4 關：盛行率 0 → 0、完美警報器 → 1，SE = 0，必須和精確值完全相等。"""
+    report = validate.validate_level(4, R_ROOT)
+    rows = {c["scenario"]: c for c in report["comparisons"]}
+    assert rows["prev0"]["r_estimate"] == 0 and rows["prev0"]["se"] == 0 and rows["prev0"]["pass_4se"]
+    assert rows["perfect"]["r_estimate"] == 1 and rows["perfect"]["se"] == 0 and rows["perfect"]["pass_4se"]
+    assert rows["one_alarm_p01"]["python_fraction"] == "19/118"
+    assert rows["two_alarms_p01"]["python_fraction"] == "361/460"
+
+
+def test_level4_wrong_alarm_count_raises(tmp_path):
+    """情境名稱與 k（連響次數）對不上時要停止，不可默默用錯的參數。"""
+    with (R_ROOT / "output" / "level4_bayes.csv").open(encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        header, rows = reader.fieldnames, list(reader)
+    for r in rows:
+        if r["scenario"] == "two_alarms_p01":
+            r["k"] = "1"
+    path = tmp_path / "bad_level4.csv"
+    with path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=header, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    with pytest.raises(validate.ValidationError, match="連響次數"):
+        validate.validate_level(4, R_ROOT, csv_path=path)
+

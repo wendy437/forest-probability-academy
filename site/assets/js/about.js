@@ -4,11 +4,17 @@
 (function () {
   var data = window.FPA_RESULTS && window.FPA_RESULTS.levels;
 
+  var BAYES = {
+    one_alarm_p01: "小偷 1%、響 1 次", one_alarm_p10: "小偷 10%、響 1 次", two_alarms_p01: "小偷 1%、連響 2 次",
+    prev0: "沒有小偷（邊界）", perfect: "完美警報器（邊界）"
+  };
+
   /* 每一關的「情境」怎麼寫 */
   function label(level, row) {
     if (level === "1") { return (row.scenario === "switch" ? "換洞" : "不換") + "（n = " + row.n + "、k = " + row.k + "）"; }
     if (level === "2") { return "d = " + row.d + "、k = " + row.k; }
     if (level === "3") { return "n = " + row.n; }
+    if (level === "4") { return BAYES[row.scenario] || row.scenario; }
     return row.scenario;
   }
 
@@ -39,7 +45,7 @@
 
   if (data) { Object.keys(data).forEach(render); }   // 只畫有結果的關卡
 
-  var names = { "1": "第 1 關 三個樹洞", "2": "第 2 關 森林生日派對", "3": "第 3 關 小熊集蜂蜜貼紙", "4": "第 4 關 狐狸探長的警報器" };
+  var names = { "1": "第 1 關 三個樹洞", "2": "第 2 關 森林生日派對", "3": "第 3 關 小熊集蜂蜜貼紙", "4": "第 4 關 狐狸偵探抓小偷" };
   var cov = document.getElementById("coverage-rows");
   if (data) {
     cov.innerHTML = Object.keys(data).sort().map(function (k) {

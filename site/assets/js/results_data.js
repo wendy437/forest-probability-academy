@@ -359,6 +359,92 @@ window.FPA_RESULTS = {
       },
       "csv": "R/output/level3_coupon.csv",
       "csv_sha256": "5303f7fdbf3913d386301fd7dde051689fea15451129533ac8615e3842b9f549"
+    },
+    "4": {
+      "rows": [
+        {
+          "scenario": "one_alarm_p01",
+          "n": null,
+          "k": 1,
+          "d": null,
+          "n_sim": 11681,
+          "estimate": 0.163170961390292,
+          "se": 0.00341900546741372,
+          "ci_low": 0.156469710674161,
+          "ci_high": 0.169872212106423,
+          "theory": 0.161016949152542,
+          "python_fraction": "19/118",
+          "pass_4se": true
+        },
+        {
+          "scenario": "one_alarm_p10",
+          "n": null,
+          "k": 1,
+          "d": null,
+          "n_sim": 28196,
+          "estimate": 0.674528301886792,
+          "se": 0.00279037744126786,
+          "ci_low": 0.669059162101907,
+          "ci_high": 0.679997441671678,
+          "theory": 0.678571428571428,
+          "python_fraction": "19/28",
+          "pass_4se": true
+        },
+        {
+          "scenario": "two_alarms_p01",
+          "n": null,
+          "k": 2,
+          "d": null,
+          "n_sim": 2305,
+          "estimate": 0.787418655097614,
+          "se": 0.00852177297404745,
+          "ci_low": 0.770715980068481,
+          "ci_high": 0.804121330126747,
+          "theory": 0.784782608695652,
+          "python_fraction": "361/460",
+          "pass_4se": true
+        },
+        {
+          "scenario": "prev0",
+          "n": null,
+          "k": 1,
+          "d": null,
+          "n_sim": 9890,
+          "estimate": 0.0,
+          "se": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "theory": 0.0,
+          "python_fraction": "0",
+          "pass_4se": true
+        },
+        {
+          "scenario": "perfect",
+          "n": null,
+          "k": 1,
+          "d": null,
+          "n_sim": 2062,
+          "estimate": 1.0,
+          "se": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "theory": 1.0,
+          "python_fraction": "1",
+          "pass_4se": true
+        }
+      ],
+      "coverage": {
+        "rate": 0.959,
+        "n_sim": 1000,
+        "n_rep": 1000
+      },
+      "figures": {
+        "convergence": "assets/img/r_level4_convergence.png",
+        "coverage": "assets/img/r_level4_coverage.png",
+        "frequency": "assets/img/r_level4_frequency.png"
+      },
+      "csv": "R/output/level4_bayes.csv",
+      "csv_sha256": "eb05b182258f7c7e9709f06d916749feb6b0beb06eb26b777da1614363b249d4"
     }
   }
 };

@@ -94,13 +94,14 @@ const s = loadPage(site, "summary.htm", ["assets/js/common.js", "assets/js/progr
 assert.ok(s.els["summary-rows"].innerHTML.includes("猜 7.5，正確 14.7"), s.els["summary-rows"].innerHTML);
 assert.ok(s.els["summary-rows"].innerHTML.includes("猜 28，正確 29.29"));
 assert.ok(s.els["owl-summary"].textContent.includes("第 3 關"));
-// 三關比較橫條圖：只玩了第 3 關 → 第 3 關排第一、有前測與後測橫條，其他關顯示尚未挑戰
+// 四關比較橫條圖：只玩了第 3 關 → 第 3 關排第一、有前測與後測橫條，其他關顯示尚未挑戰
 const chart = s.els["summary-chart"].innerHTML;
 assert.ok(chart.indexOf("第 3 關") < chart.indexOf("第 1 關"), "前測誤差大的關卡要排前面");
 assert.strictEqual((chart.match(/bar bar-pre/g) || []).length, 1);
 assert.strictEqual((chart.match(/bar bar-post/g) || []).length, 1);
-assert.strictEqual((chart.match(/尚未挑戰/g) || []).length, 4);
-assert.strictEqual((chart.match(/bar-common/g) || []).length, 3, "每關一條常見直覺答案對照線");
-assert.ok(chart.includes("差 7.96 倍") && chart.includes("差 2.45 倍") && chart.includes("差 1.33 倍"));
+assert.strictEqual((chart.match(/尚未挑戰/g) || []).length, 6);
+assert.strictEqual((chart.match(/bar-common/g) || []).length, 4, "每關一條常見直覺答案對照線");
+assert.ok(chart.includes("差 7.96 倍") && chart.includes("差 2.45 倍") && chart.includes("差 1.33 倍") &&
+          chart.includes("差 5.90 倍"));
 
 console.log("OK");

@@ -25,7 +25,8 @@
       <li><a href="#level1">第 1 關 三個樹洞</a></li>
       <li><a href="#level2">第 2 關 森林生日派對</a></li>
       <li><a href="#level3">第 3 關 小熊集蜂蜜貼紙</a></li>
-      <li><a href="#coverage">三關涵蓋率</a></li>
+      <li><a href="#level4">第 4 關 狐狸偵探抓小偷</a></li>
+      <li><a href="#coverage">四關涵蓋率</a></li>
       <li><a href="#limits">限制</a></li>
     </ol>
   </nav>
@@ -89,7 +90,7 @@
   <section class="panel" id="method" aria-labelledby="method-title">
     <h2 id="method-title">2. 模擬與統計方法</h2>
     <ul>
-      <li><strong>蒙地卡羅模擬：</strong>用 R 的 for 迴圈與 <code>sample()</code> 把遊戲重複玩 N 次（每個情境 N = 10,000），以「成功的比例」或「平均罐數」當估計值。</li>
+      <li><strong>蒙地卡羅模擬：</strong>用 R 的 for 迴圈與 <code>sample()</code> 把遊戲重複玩 N 次（第 1–3 關每個情境 N = 10,000；第 4 關每個情境讓 200,000 隻動物經過，只看警報響的那些），以「成功的比例」或「平均罐數」當估計值。</li>
       <li><strong>比例的標準誤：</strong>SE = √( p̂ (1 − p̂) / N )。<strong>平均的標準誤：</strong>SE = s / √N（s 為樣本標準差）。</li>
       <li><strong>95% 信賴區間：</strong>估計值 ± 1.96 × SE。理論值大約有 95% 的機會落在區間內，所以偶爾不包含是正常的。</li>
       <li><strong>收斂圖：</strong>畫出前 i 次的累積估計值，灰帶是理論值 ± 1.96 SE；次數越多，藍線越貼近理論值。</li>
@@ -109,12 +110,13 @@
           <tr><th scope="row">第 1 關</th><td>公式 (n − 1) / [n (n − 1 − k)]</td><td>窮舉所有（橡果位置、首選、老師開哪些洞、換到哪個洞）並加權；n &gt; 7 改用精確分數公式</td></tr>
           <tr><th scope="row">第 2 關</th><td>連乘 1 − ∏ (d − i) / d</td><td>d<sup>k</sup> 不大時列出全部生日組合來數；其餘用精確分數連乘</td></tr>
           <tr><th scope="row">第 3 關</th><td>n × H<sub>n</sub></td><td>排容原理 Σ (−1)<sup>j+1</sup> C(n, j) · n / j（精確分數）</td></tr>
+          <tr><th scope="row">第 4 關</th><td>貝氏定理 p s<sup>m</sup> / [p s<sup>m</sup> + (1 − p) f<sup>m</sup>]</td><td>自然頻率表：取能讓每一格都是整數的動物總數，逐格數出「小偷且響」與「全部響」的隻數再相除（精確分數）</td></tr>
         </tbody>
       </table>
     </div>
     <ul>
       <li>一般列：|R 估計值 − Python 精確值| ≤ 4 × SE 才算通過（容差固定，不為了通過而調整）。</li>
-      <li>SE = 0 的列（答案必定是 0 或 1、或集券 n = 1）：要求完全相等。</li>
+      <li>SE = 0 的列（答案必定是 0 或 1、集券 n = 1、或警報器邊界情況）：要求完全相等。</li>
       <li>欄位、範圍、圖檔、涵蓋率任何一項失敗，sim-validation skill 會立即停止，不產生網站資料。</li>
     </ul>
   </section>
@@ -166,11 +168,27 @@
     <p class="pending" id="sha-3"></p>
   </section>
 
-  <section class="panel" id="coverage" aria-labelledby="coverage-title">
-    <h2 id="coverage-title">7. 三關涵蓋率</h2>
+  <section class="panel" id="level4" aria-labelledby="level4-title">
+    <h2 id="level4-title">7. 第 4 關 狐狸偵探抓小偷（貝氏定理）</h2>
+    <p>小偷比例 p、敏感度 s、誤報率 f，連續響 m 次（假設每次警報互相獨立）時，真的是小偷的機率 = p s<sup>m</sup> / [p s<sup>m</sup> + (1 − p) f<sup>m</sup>]。p = 1%、s = 95%、f = 5% 時只有 19/118 ≈ 16.1%。這一關的樣本數是「警報響的次數」，不是經過的動物數，所以 SE = √( p̂ (1 − p̂) / 響的次數 )。</p>
     <div class="table-scroll">
       <table>
-        <caption>表 0-2　涵蓋率實驗（每關重複 1,000 次、每次 N = 1,000）</caption>
+        <caption>表 4-3　R 模擬（每個情境 200,000 隻動物）與 Python 精確值</caption>
+        <thead><tr><th scope="col">情境</th><th scope="col">R 估計值</th><th scope="col">SE</th><th scope="col">95% 信賴區間</th><th scope="col">精確值</th><th scope="col">交叉驗證</th></tr></thead>
+        <tbody id="rows-4"><tr><td colspan="6">載入中…</td></tr></tbody>
+      </table>
+    </div>
+    <figure><img src="assets/img/r_level4_frequency.png" alt="圖 4-3：每 10,000 隻動物中，警報響了的有 95 隻是小偷、495 次是一般動物誤報，模擬換算的長條和理論幾乎一樣高"><figcaption>圖 4-3　自然頻率。</figcaption></figure>
+    <figure><img src="assets/img/r_level4_convergence.png" alt="圖 4-1：小偷比例 1% 時，警報響時是小偷的比例隨警報次數收斂到約 0.161"><figcaption>圖 4-1　小偷比例 1% 的收斂圖。</figcaption></figure>
+    <figure><img src="assets/img/r_level4_coverage.png" alt="圖 4-2：貝氏警報器的 95% 信賴區間涵蓋率落在合理範圍內"><figcaption>圖 4-2　95% 信賴區間的涵蓋率（每次收集 1,000 次警報）。</figcaption></figure>
+    <p class="pending" id="sha-4"></p>
+  </section>
+
+  <section class="panel" id="coverage" aria-labelledby="coverage-title">
+    <h2 id="coverage-title">8. 四關涵蓋率</h2>
+    <div class="table-scroll">
+      <table>
+        <caption>表 0-2　涵蓋率實驗（每關重複 1,000 次、每次 N = 1,000；第 4 關的 N 是警報次數）</caption>
         <thead><tr><th scope="col">關卡</th><th scope="col">涵蓋率</th><th scope="col">在 93.5%–96.5% 內</th></tr></thead>
         <tbody id="coverage-rows"><tr><td colspan="3">載入中…</td></tr></tbody>
       </table>
@@ -178,9 +196,9 @@
   </section>
 
   <section class="panel" id="limits" aria-labelledby="limits-title">
-    <h2 id="limits-title">8. 限制</h2>
+    <h2 id="limits-title">9. 限制</h2>
     <ul>
-      <li><strong>模型假設：</strong>每個樹洞、每一天、每種貼紙機會都一樣，而且彼此獨立；生日不算閏年。真實情況（出生日期不平均、稀有款貼紙）會讓答案不同。</li>
+      <li><strong>模型假設：</strong>每個樹洞、每一天、每種貼紙機會都一樣，而且彼此獨立；生日不算閏年。真實情況（出生日期不平均、稀有款貼紙）會讓答案不同。第 4 關假設連續兩次警報互相獨立；如果兩次偵測會犯同樣的錯，真實機率會比公式低，警報器的數字也只是教學用的假設。</li>
       <li><strong>蒙地卡羅誤差：</strong>N = 10,000 時，比例的 SE 最多約 0.5 個百分點；表中的估計值都和精確值差在 4 個 SE 以內，但不會剛好相等。</li>
       <li><strong>網頁即時模擬：</strong>用瀏覽器亂數，無法重現，只用來體驗；正式數字以 R 結果為準。</li>
       <li><strong>直覺誤差：</strong>總結頁只描述玩家自己的前後測，試用人數少且非隨機抽樣，不推論因果。</li>
