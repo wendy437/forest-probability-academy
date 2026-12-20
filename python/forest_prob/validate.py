@@ -13,7 +13,7 @@ import math
 from fractions import Fraction
 from pathlib import Path
 
-from forest_prob import birthday, coupon, monty
+from forest_prob import bayes, birthday, coupon, monty
 
 RESULT_COLUMNS = ["level", "scenario", "n", "k", "d", "n_sim",
                   "estimate", "se", "ci_low", "ci_high", "theory", "seed"]
@@ -33,6 +33,9 @@ LEVEL_FILES = {
     3: {"csv": "level3_coupon.csv",
         "figures": ["level3_convergence.png", "level3_coverage.png", "level3_histogram.png"],
         "coverage": "level3_coverage.csv"},
+    4: {"csv": "level4_bayes.csv",
+        "figures": ["level4_convergence.png", "level4_coverage.png", "level4_frequency.png"],
+        "coverage": "level4_coverage.csv"},
 }
 PROBABILITY_LEVELS = {1, 2, 4}   # 第 3 關是「平均罐數」，不是機率
 
@@ -163,6 +166,15 @@ def exact_value(row):
             raise ValidationError(f"第 3 關沒有情境 {scenario!r}")
         # 排容原理（R 的 theory 欄用 n·H_n，兩種推導互相核對）
         return coupon.expected_inclusion_exclusion(row["n"])
+    if level == 4:
+        # 自然頻率表數出來的精確分數（R 的 theory 欄用貝氏公式）；參數依情境名稱查表
+        try:
+            params = bayes.SCENARIOS[scenario]
+        except KeyError:
+            raise ValidationError(f"第 4 關沒有情境 {scenario!r}") from None
+        if row["k"] != params[3]:
+            raise ValidationError(f"第 4 關情境 {scenario} 的 k（連響次數）應為 {params[3]}，收到 {row['k']}")
+        return bayes.posterior_by_counting(*params)
     raise ValidationError(f"第 {level} 關的 Python 精確值尚未實作")
 
 
