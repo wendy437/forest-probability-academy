@@ -11,14 +11,13 @@ source("level1_monty.R")
 # 之後完成的關卡依序加在這裡：
 # source("level2_birthday.R")
 # source("level3_coupon.R")
-# source("level4_bayes.R")   # 第 4 關為可選
 
 # 記錄執行環境（R 版本、作業系統、亂數方法、套件版本）
 dir.create("output", showWarnings = FALSE)
-writeLines(c(paste("執行時間：", format(Sys.time())),
-             paste("RNGkind：", paste(RNGkind(), collapse = ", ")),
-             "",
-             capture.output(sessionInfo())),
-           file.path("output", "session_info.txt"), useBytes = FALSE)
+write_lf_lines(c(paste("執行時間：", format(Sys.time())),
+                 paste("RNGkind：", paste(RNGkind(), collapse = ", ")),
+                 "",
+                 capture.output(sessionInfo())),
+               file.path("output", "session_info.txt"))
 
 cat("全部完成：", format(Sys.time()), "\n")

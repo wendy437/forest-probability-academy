@@ -4,7 +4,9 @@
 # 工作目錄：R/（用 RStudio 開啟 forest_probability.Rproj 會自動設定）
 # ============================================================
 
-# 所有關卡共用的亂數種子（課程 115、第 07 組）
+# 所有關卡共用的亂數種子
+# 115007 是 2026-12-17 依「課程 115、原第 07 組」訂的；2026-12-18 改為第 05 組後
+# 刻意不改種子，讓已產生的結果可以原樣重現（見 docs/data_notes.md 第 3 節）。
 SEED <- 115007
 
 # 結果 csv 必須包含的欄位（順序固定，欄位說明見 docs/data_notes.md）
@@ -63,6 +65,26 @@ check_results <- function(df, is_probability = TRUE) {
     stopifnot(all(df$estimate >= 0 & df$estimate <= 1)) # 機率在 0 到 1
   }
   invisible(TRUE)
+}
+
+# ------------------------------------------------------------
+# write_lf_csv()：寫出 csv，換行一律用 LF（\n）
+#   Windows 上的 write.csv 預設寫 CRLF，Mac/Linux 寫 LF，
+#   同一份結果在不同電腦的 SHA-256 會不同。用二進位模式開檔可固定為 LF。
+# ------------------------------------------------------------
+write_lf_csv <- function(df, path) {
+  con <- file(path, open = "wb")
+  on.exit(close(con))
+  write.csv(df, con, row.names = FALSE, fileEncoding = "UTF-8", eol = "\n")
+  invisible(path)
+}
+
+# write_lf_lines()：寫出文字檔，換行一律用 LF
+write_lf_lines <- function(lines, path) {
+  con <- file(path, open = "wb")
+  on.exit(close(con))
+  writeLines(enc2utf8(lines), con, sep = "\n", useBytes = TRUE)
+  invisible(path)
 }
 
 # ------------------------------------------------------------

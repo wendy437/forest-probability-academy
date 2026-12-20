@@ -1,7 +1,7 @@
 /* results_data.js：由 python/build_site.py 自動產生，請勿手動修改。
    內容是 R 模擬結果與 Python 精確值；網站不連網，所以用這個檔案代替讀取 csv。 */
 window.FPA_RESULTS = {
-  "generated": "2026-12-17",
+  "generated": "2026-12-20",
   "seed": 115007,
   "source": "本組 R 模擬（R/run_all.R），Python 精確值交叉驗證",
   "levels": {
@@ -130,7 +130,7 @@ window.FPA_RESULTS = {
         "coverage": "assets/img/r_level1_coverage.png"
       },
       "csv": "R/output/level1_monty.csv",
-      "csv_sha256": "f6adee7390ce5aba6f99128b6dcf3f9bcb7ebc342024b031b733dd668086f9d9"
+      "csv_sha256": "57804c327aba7039abfcb412343deaecb6eac6548ee58e82c4c843b5e37c651d"
     }
   }
 };

@@ -9,12 +9,15 @@
 2. 把 R/figures/levelX_*.png 複製成 site/assets/img/r_levelX_*.png。
 3. 產生 site/assets/js/results_data.js（網站不能用 fetch 讀 csv，
    所以把 R 結果寫成一個 JavaScript 物件 window.FPA_RESULTS）。
+4. 如果 site/media/G05_Subtitles.srt 存在，轉成 G05_Subtitles.vtt
+   （瀏覽器的 <video><track> 只能讀 WebVTT 格式；srt 保留給下載）。
 
 docs/*.md 轉成 site/docs/*.htm 的功能排在階段 5（見 docs/PLAN.md 第 10 節）。
 """
 import datetime
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -29,6 +32,9 @@ R_ROOT = REPO_ROOT / "R"
 SITE_ROOT = REPO_ROOT / "site"
 IMG_DIR = SITE_ROOT / "assets" / "img"
 RESULTS_JS = SITE_ROOT / "assets" / "js" / "results_data.js"
+SUBTITLE_SRT = SITE_ROOT / "media" / "G05_Subtitles.srt"
+SUBTITLE_VTT = SITE_ROOT / "media" / "G05_Subtitles.vtt"
+SRT_TIME = re.compile(r"(\d{2}:\d{2}:\d{2}),(\d{3})")
 
 
 def sha256(path):
@@ -62,6 +68,25 @@ def level_data(level, report):
         "csv": "R/output/" + files["csv"],
         "csv_sha256": sha256(R_ROOT / "output" / files["csv"]),
     }
+
+
+def srt_to_vtt(text):
+    """把 SRT 字幕文字轉成 WebVTT：加上 WEBVTT 標頭、時間的逗號改成句點。"""
+    text = text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n").strip()
+    if not text:
+        raise ValueError("字幕檔是空的")
+    if not SRT_TIME.search(text):
+        raise ValueError("看不到 SRT 時間格式（00:00:01,000 --> 00:00:03,000）")
+    return "WEBVTT\n\n" + SRT_TIME.sub(r"\1.\2", text) + "\n"
+
+
+def build_subtitles():
+    """有 srt 就轉出 vtt；沒有就略過（影片與字幕由本人製作）。回傳是否有轉檔。"""
+    if not SUBTITLE_SRT.exists():
+        return False
+    vtt = srt_to_vtt(SUBTITLE_SRT.read_text(encoding="utf-8"))
+    SUBTITLE_VTT.write_text(vtt, encoding="utf-8", newline="\n")
+    return True
 
 
 def build(levels=None):
@@ -99,6 +124,12 @@ def main():
         print(f"第 {lv} 關：{len(info['rows'])} 列結果、圖 {list(info['figures'].values())}、"
               f"csv SHA-256 {info['csv_sha256'][:12]}…")
     print(f"已寫出 {RESULTS_JS.relative_to(REPO_ROOT).as_posix()}")
+    try:
+        converted = build_subtitles()
+    except ValueError as e:
+        print(f"停止：字幕檔有問題：{e}")
+        return 1
+    print("字幕：已轉出 G05_Subtitles.vtt" if converted else "字幕：尚未放入 G05_Subtitles.srt，略過")
     return 0
 
 

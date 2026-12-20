@@ -1,12 +1,11 @@
-/* summary.js：四關直覺誤差與前後測對照（只讀本機紀錄） */
+/* summary.js：三關直覺誤差與前後測對照（只讀本機紀錄） */
 "use strict";
 
 (function () {
   var LEVELS = [
     { id: "level1", name: "第 1 關 三個樹洞", unit: "%" },
     { id: "level2", name: "第 2 關 森林生日派對", unit: "隻" },
-    { id: "level3", name: "第 3 關 小熊集蜂蜜貼紙", unit: "罐" },
-    { id: "level4", name: "第 4 關 狐狸偵探抓小偷（可選）", unit: "%" }
+    { id: "level3", name: "第 3 關 小熊集蜂蜜貼紙", unit: "罐" }
   ];
 
   function cell(rec) {

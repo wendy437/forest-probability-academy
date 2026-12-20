@@ -3,14 +3,15 @@
 # 完成一個檔案就把它從清單刪掉。
 level2_birthday.htm
 level3_coupon.htm
-level4_bayes.htm
 about.htm
-report/G07_Report.pdf
-report/G07_Report.docx
-slides/G07_Slides.pdf
-slides/G07_Slides.pptx
-media/G07_Subtitles.srt
-media/G07_Transcript.pdf
+report/G05_Report.pdf
+report/G05_Report.docx
+slides/G05_Slides.pdf
+slides/G05_Slides.pptx
+media/G05_Subtitles.srt
+media/G05_Subtitles.vtt
+media/G05_Video.mp4
+media/G05_Transcript.pdf
 repro/reproduce.htm
 docs/proposal.htm
 docs/roles.htm

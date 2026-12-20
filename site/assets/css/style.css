@@ -118,3 +118,6 @@ figcaption { font-size: 0.9rem; color: var(--muted); }
 .hole-open { background: #8c7a69; }
 .hole-acorn { background: #E69F00; color: var(--ink); }
 .hole-final { outline: 4px dashed var(--blue); outline-offset: 2px; }
+
+/* 影片頁：本地 MP4 */
+video { display: block; width: 100%; height: auto; background: #000; border-radius: 8px; margin: 1rem 0; }

@@ -1,8 +1,8 @@
 # 森林機率學院｜專題規劃書（PLAN）
 
-> 115-1 程式設計與統計軟體　期末專題　第 07 組（一人一組）　成員：許伃萱
+> 115-1 程式設計與統計軟體　期末專題　第 05 組（一人一組；2026-12-18 由第 07 組改編）　成員：許伃萱
 > 路線：遊戲與教育
-> 版本：v1.0（定案）　日期：2026-12-17
+> 版本：v1.1　日期：2026-12-20（v1.0 定案於 2026-12-17；v1.1 修改內容見第 11.5 節）
 > Repo（公開）：https://github.com/wendy437/forest-probability-academy
 > 依據：課程《分組期末報告指引》v1.1；逐條對照見 `docs/requirements_checklist.md`
 
@@ -18,19 +18,17 @@
 4. **貓頭鷹老師解釋**：呼呼老師用白話說明直覺為什麼會錯。
 5. **變化題（後測）**：換一組參數再答一次，看理解是否能遷移。
 
-**可檢驗的研究問題**：四類機率問題中，哪一類的直覺猜測與正確答案的誤差倍數最大？看完模擬與解釋後，同類型變化題的誤差是否變小？
+**可檢驗的研究問題**：三類機率問題中，哪一類的直覺猜測與正確答案的誤差倍數最大？看完模擬與解釋後，同類型變化題的誤差是否變小？
 
 | 關卡 | 範圍 | 角色 | 經典問題 | 前測題 | 後測變化題（答案） |
 |---|---|---|---|---|---|
 | 第 1 關 三個樹洞 | **必做** | 松鼠栗栗 | 蒙提霍爾（推廣到 n 洞） | n = 3，換洞贏的機率（%） | n = 5、開到只剩一洞（80%） |
 | 第 2 關 森林生日派對 | **必做** | 森林動物們 | 生日問題（推廣到一年 d 天） | d = 365，至少幾隻才過半 | d = 100（13 隻） |
 | 第 3 關 小熊集蜂蜜貼紙 | **必做** | 小熊蜜蜜 | 集點問題（n 種貼紙） | n = 6，平均要買幾罐 | n = 10（約 29.3 罐） |
-| 第 4 關 狐狸偵探抓小偷 | **可選** | 狐狸橘探長 | 貝氏定理（偽陽性） | 警報響時是小偷的機率（%） | 盜賊比例 10%（約 67.9%） |
 
 **範圍**（詳見 `docs/proposal.md`）
 - **必做**：第 1–3 關（Python、R、交叉驗證、網頁），以及第 8 節的所有交件文件。
-- **可選**：第 4 關；時間不夠時捨棄（12/19 檢查點決定）。
-- **不做**：帳號登入、伺服器後端、收集或上傳任何使用者資料、音樂與音效。
+- **不做**：第 4 關「狐狸偵探抓小偷」（貝氏定理；2026-12-20 本人決定不做，見 11.5 節）、帳號登入、伺服器後端、收集或上傳任何使用者資料、音樂與音效。
 
 **紀錄原則**：所有紀錄只寫真實發生的事。尚未發生的事（獨立重跑、試用、除錯）只放空白範本，等實際發生後再填。
 
@@ -46,26 +44,28 @@ forest-probability-academy/
 ├── LICENSE                   程式授權（見 8.4 節）
 ├── CHANGELOG.md              版本變化（修正版區分：安全修補／錯誤訂正／新增功能）
 ├── .env.example              只有一行說明：本專題不需要任何金鑰或帳密
-├── .gitignore                另加 .venv/、dist/、__pycache__/、.pytest_cache/、.claude/settings.local.json
+├── .gitignore                另加 .venv/、dist/、__pycache__/、.pytest_cache/、.claude/settings.local.json、.vscode/、site/media/*.mp4
+├── .gitattributes            文字檔一律 LF（跨作業系統 SHA-256 一致）
 ├── .claude/skills/sim-validation/
 │   └── SKILL.md              AI skill「模擬結果驗證」（7.1 節）
-├── site/                     公開成果包原始檔；打包時整個複製成 G07/（1.2 節）
+├── site/                     公開成果包原始檔；打包時整個複製成 G05/（1.2 節）
 ├── R/                        R 專案資料夾（renv 在這裡）
 │   ├── forest_probability.Rproj  RStudio 點兩下開啟，工作目錄自動是 R/
 │   ├── renv.lock、.Rprofile、renv/（library 不進 git）
-│   ├── utils.R               共用：mc_summary()、plot_convergence()、coverage_check()
-│   ├── level1_monty.R、level2_birthday.R、level3_coupon.R、level4_bayes.R（可選）
+│   ├── utils.R               共用：mc_summary()、write_lf_csv()、plot_convergence()、coverage_check()
+│   ├── level1_monty.R、level2_birthday.R、level3_coupon.R
 │   ├── run_all.R             依序執行並寫出 session_info.txt
 │   ├── output/               模擬結果 csv（進 git）
 │   ├── figures/              圖檔 png
 │   └── session_info.txt
 ├── python/
 │   ├── requirements.txt      固定版本：pytest、markdown
-│   ├── forest_prob/          monty.py、birthday.py、coupon.py、bayes.py、validate.py
+│   ├── forest_prob/          monty.py、birthday.py、coupon.py、validate.py
 │   ├── cross_validate.py     讀 R/output，與精確值比對 → python/output/cross_validation.csv
-│   ├── build_site.py         複製 R 圖、產生 results_data.js、把 docs 的 Markdown 轉成 site/docs/*.htm
+│   ├── build_site.py         複製 R 圖、產生 results_data.js、字幕 srt → vtt、把 docs 的 Markdown 轉成 site/docs/*.htm
+│   ├── list_external_links.py  列出網站所有外部連結，交件前人工逐一點開
 │   ├── export_transcript.py  匯出去識別化的 Claude Code 對話紀錄（不含 AI 思考內容）
-│   ├── make_package.py       產生 dist/G07/、G07_manifest.csv、ZIP
+│   ├── make_package.py       產生 dist/G05/、G05_manifest.csv、ZIP
 │   ├── output/
 │   └── tests/                見第 9 節；fixtures/ 放故意做壞的 csv
 ├── docs/                     原始文件（Markdown），由 build_site.py 轉成 site/docs/*.htm
@@ -94,32 +94,40 @@ forest-probability-academy/
 └── AIReview/                 每位審查者一個 review_<審查者>.md ＋ summary.md
 ```
 
-### 1.2 公開成果包（`site/` → 打包成 `G07/`，依指引第 14 章）
+### 1.2 公開成果包（`site/` → 打包成 `G05/`，依指引第 14 章）
 
 ```
-G07/
+G05/
 ├── index.htm                 成果首頁（5.3 節）
 ├── game.htm                  關卡選單
-├── level1_monty.htm、level2_birthday.htm、level3_coupon.htm、level4_bayes.htm（可選）
-├── summary.htm               四關直覺誤差與前後測對照（資料只存在瀏覽器）
+├── level1_monty.htm、level2_birthday.htm、level3_coupon.htm
+├── summary.htm               三關直覺誤差與前後測對照（資料只存在瀏覽器）
 ├── about.htm                 方法與結果：推導、SE、95% CI、收斂圖、涵蓋率、R 與 Python 比對
 ├── assets/
 │   ├── css/style.css
 │   ├── js/common.js、progress.js、results_data.js、level*.js、summary.js
-│   └── img/                  原創 SVG 角色、流程圖、R 圖（r_ 開頭）
-├── report/                   G07_Report.docx、G07_Report.pdf（本人製作）
-├── slides/                   G07_Slides.pptx、G07_Slides.pdf（本人製作）
-├── media/                    G07_Video_Link.htm（雲端觀看連結）、G07_Subtitles.srt、G07_Transcript.pdf（本人製作）
+│   └── img/                  角色圖（本人提供的 PNG；開發中以 SVG 暫代）、流程圖、R 圖（r_ 開頭）
+├── report/                   G05_Report.docx、G05_Report.pdf（本人製作）
+├── slides/                   G05_Slides.pptx、G05_Slides.pdf（本人製作）
+├── media/                    G05_Video_Link.htm（影片頁：直接播放本地 MP4）、G05_Video.mp4（不進 git，交件時放入）、
+│                             G05_Subtitles.srt、G05_Subtitles.vtt（由 srt 自動轉出，給播放器字幕用）、G05_Transcript.pdf
 ├── docs/                     提案、資料字典、決策日誌、分工、測試、AI 揭露、對話紀錄、授權清單、評分對照表等 .htm
 └── repro/
     ├── reproduce.htm         README 摘要、重現步驟、repo 連結、交件版本標籤與 commit SHA
     └── data/                 公開示例資料（R 輸出 csv 複本）
-G07_manifest.csv              與 G07/ 並列（8.3 節）
+G05_manifest.csv              與 G05/ 並列（8.3 節）
 ```
 
 **檔名規則**：英文、數字、底線（`^[A-Za-z0-9_]+\.[A-Za-z0-9]+$`），`index.htm` 必須全小寫；由測試自動檢查。
 
-**獨立運作**：成果包內所有 `src`、`href`、CSS `url()` 都必須指向 `G07/` 內部；不載入任何外部資源；唯一允許的外部連結是指向本專題 GitHub repo 和影片雲端位置的 `<a>` 超連結。網站不使用 `fetch`，R 結果由 `build_site.py` 轉成 `results_data.js`。
+**獨立運作**：成果包內所有 `src`、`href`、CSS `url()` 都必須指向 `G05/` 內部；不載入任何外部資源；唯一允許的外部連結是指向本專題 GitHub repo 和影片雲端位置的 `<a>` 超連結，而且只能當**補充**（見下一段）。網站不使用 `fetch`，R 結果由 `build_site.py` 轉成 `results_data.js`。
+
+**本地檔案優先**（教師 2026-12-19 課程 FB 公告）：
+- 成果影片 MP4 必須上傳到課程伺服器：放在 `media/G05_Video.mp4`，影片頁用 `<video>` 直接播放；雲端連結可以保留，但**不能只有雲端**。
+- 簡報、書面報告與其他附件都要上傳，並提供**本地端連結**（成果包內的相對路徑）。
+- 首頁與評分對照表的證據連結以成果包內的本地檔案為主；GitHub 連結只當補充。
+- MP4 檔案太大，**不進 git**（`.gitignore` 排除 `site/media/*.mp4`），但列入 manifest（含 SHA-256）；交件模式測試檢查 MP4 與所有附件存在。
+- 繳交前確認所有連結都能開啟：本地連結由測試自動檢查；外部連結（GitHub、雲端）由 `python/list_external_links.py` 列出後人工逐一點開，記在 `docs/final_check.md`。
 
 **R 專案**：開啟 `R/forest_probability.Rproj` → `renv::restore()` → `source("run_all.R")`；所有 R 腳本以 `R/` 為基準使用相對路徑。
 
@@ -200,7 +208,9 @@ G07_manifest.csv              與 G07/ 並列（8.3 節）
 
 ---
 
-### 第 4 關　狐狸偵探抓小偷（貝氏定理）［可選］
+### 第 4 關　狐狸偵探抓小偷（貝氏定理）［不做，2026-12-20 決定］
+
+> 本關不實作。以下推導保留為規劃紀錄，不出現在網站、報告的成果中。
 
 **故事**：森林裡 1% 的動物是盜賊。狐狸橘探長的偵測器「準確率 95%」。警報響了，眼前這隻真的是小偷的機率？
 
@@ -227,10 +237,9 @@ G07_manifest.csv              與 G07/ 並列（8.3 節）
 |---|---|
 | 亂數種子 | R `set.seed(115007)`，每支關卡腳本開頭各設一次；Python 模擬 `random.Random(20261217)` |
 | 亂數方法 | R 記錄 `RNGkind()`（預設 Mersenne-Twister／Inversion／Rejection）；Python `random` 為 MT19937；網站 JS `Math.random()` 無法設種子，網站即時模擬屬**不可重現**步驟 |
-| 模擬次數 | 每個情境 N = 10,000；第 4 關 N = 200,000 隻動物（只有約 5.9% 會響） |
+| 模擬次數 | 每個情境 N = 10,000 |
 | 比例的標準誤 | SE = √(p̂(1 − p̂)/N) |
 | 平均的標準誤 | SE = s/√N（第 3 關） |
-| 條件機率的 SE | 第 4 關以響的隻數 m 為分母：√(p̂(1 − p̂)/m) |
 | 95% 信賴區間 | p̂ ± 1.96·SE |
 | 收斂圖 | x 軸：模擬次數；y 軸：累積估計值；虛線：理論值；灰帶：理論值 ± 1.96·SE(i) |
 | **涵蓋率實驗** | 第 1–3 關各重複 M = 1,000 次「N = 1,000 的模擬＋95% CI」，計算 CI 包含理論值的比例，並畫出涵蓋率隨重複次數變化的圖；合理範圍 93.5%–96.5% |
@@ -257,7 +266,7 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 | 檢查 | `stopifnot()` | pytest |
 | 註解 | 繁體中文，初學者看得懂 | 繁體中文 docstring |
 
-**銜接流程**：`run_all.R` → `R/output/*.csv`、`R/figures/*.png` → `cross_validate.py` → `cross_validation.csv` → `build_site.py` → `site/` → `make_package.py` → `dist/G07/`、`G07_manifest.csv`、ZIP。README 與 about 頁附流程圖。
+**銜接流程**：`run_all.R` → `R/output/*.csv`、`R/figures/*.png` → `cross_validate.py` → `cross_validation.csv` → `build_site.py` → `site/` → `make_package.py` → `dist/G05/`、`G05_manifest.csv`、ZIP。README 與 about 頁附流程圖。
 
 **各關 Python 的獨立方法**
 
@@ -284,8 +293,7 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 - 純前端 HTML＋CSS＋原生 JavaScript；雙擊 `index.htm` 或上傳到伺服器都能執行；UTF-8、相對路徑。
 - 手機與桌機皆可操作：viewport、單欄 RWD、按鈕至少 44×44 px、不依賴 hover、375 px 寬度測試。
 - 無障礙：每張圖都有 alt 文字、連結文字能看出目的、高對比、色盲友善配色。
-- 原創角色：SVG 基本圖形自繪；呼呼老師（貓頭鷹）、栗栗（松鼠）、蜜蜜（小熊）、橘探長（狐狸）。
-- 第 4 關（若完成）頁面明列敏感度與偽陽性率定義，以及兩次警報互相獨立的假設。
+- 自製角色：呼呼老師（貓頭鷹）、栗栗（松鼠）、蜜蜜（小熊）；本人以 ChatGPT 生成 PNG，開發中先用 SVG 暫代；來源與工具寫在 `docs/licenses.md`。
 - 輸入防呆：參數範圍限制（如 n 為 3–20、模擬次數上限 50,000），錯誤輸入時呼呼老師提示，不當掉。
 
 ### 5.2 關卡頁流程
@@ -301,8 +309,8 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 | 專題摘要 | 150–250 字：組別、題目、使用者、痛點、方法、主要成果與限制 | `docs/proposal.htm` |
 | 成員與分工 | 許伃萱（一人一組）、負責項目、審查人 | `docs/roles.htm` |
 | 作品展示 | 遊戲入口、操作說明、主要圖表、測試摘要 | `game.htm`、`about.htm`、`docs/test_report.htm` |
-| 報告與媒體 | Word／PDF 報告、PPTX／PDF 簡報、影片連結、字幕與文字稿 | `report/`、`slides/`、`media/`（未上傳時顯示「尚未上傳」） |
-| 程式與資料 | GitHub repo、交件版本與 commit、README、資料來源、字典與授權 | `repro/reproduce.htm`、`docs/data_notes.htm` |
+| 報告與媒體 | Word／PDF 報告、PPTX／PDF 簡報、影片（本地 MP4 直接播放；雲端連結為補充）、字幕與文字稿 | 全部連到成果包內的 `report/`、`slides/`、`media/` 本地檔案（未上傳時顯示「尚未上傳」） |
+| 程式與資料 | 重現步驟、交件版本與 commit、README、資料來源、字典與授權；GitHub repo 為補充 | `repro/reproduce.htm`、`repro/data/`、`docs/data_notes.htm`（GitHub 連結列在最後） |
 | 合作歷程 | 決策日誌、版本變化、分工紀錄 | `docs/meeting_notes.htm`、`docs/changelog.htm` |
 | AI 協作 | 工具清單、流程圖、skill、公開對話紀錄、人為決策、驗證與修正 | `docs/ai.htm`（AI 協作總覽頁） |
 | 公開與引用 | 引用來源、素材授權、公開範圍、更新日期、已知問題 | `docs/licenses.htm` |
@@ -318,7 +326,7 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 
 - **誤差倍數** = max(g / t, t / g)（g 為猜測、t 為正確答案；1 表示完全猜中），並標示「高估」或「低估」。猜測值必須 > 0（機率題 1%–100%，數量題至少 1）。
 - **前後測**：每關記錄前測與後測的誤差倍數；後測誤差倍數 ≤ 1.25 視為「接近正確」。
-- **基準**：常見直覺答案（第 1 關 50%、第 2 關約 183 隻、第 3 關 n 罐、第 4 關 95%）作為對照線。
+- **基準**：常見直覺答案（第 1 關 50%、第 2 關約 183 隻、第 3 關 n 罐）作為對照線。
 - **頁面**：各關前測誤差倍數的橫條圖（由大到小）、前後測對照表、呼呼老師依錯最多的關卡給總結；未玩過的關卡顯示「尚未挑戰」。
 - **隱私**：資料只存在使用者瀏覽器的 `localStorage`（鍵名 `fpa_guesses_v1`），不上傳、不蒐集、不使用 cookie；網站沒有任何網路請求；提供「清除我的紀錄」按鈕；無法使用 localStorage 時改存記憶體並提示。
 - **試用紀錄**：3–5 位同意參與的試用者，看完告知文字後試玩，由本人以匿名方式彙整各關前後測誤差倍數與困惑點，寫入 `docs/user_testing.md`。只做描述，不宣稱因果；不記錄姓名與學號。
@@ -378,7 +386,7 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 7. **限制**：模型假設（均勻、獨立、忽略閏年、條件獨立）、蒙地卡羅誤差、試用樣本小且非隨機。
 
 ### 8.2 其他文件
-- `docs/proposal.md`：附錄 A 九個欄位、方案比較（基準：只給公式與答案的靜態說明 vs 本作品的互動流程；精確計算 vs 模擬）、成功指標、必做／可選／不做、五個自問、風險與備案。日期寫 2026-12-17，並說明「本專題於 2026-12-17 開始，12/17–12/20 壓縮開發」。
+- `docs/proposal.md`：附錄 A 九個欄位、方案比較（基準：只給公式與答案的靜態說明 vs 本作品的互動流程；精確計算 vs 模擬）、成功指標、必做／不做、五個自問、風險與備案。日期寫 2026-12-17，並說明「本專題於 2026-12-17 開始，12/17–12/20 壓縮開發」。
 - `docs/roles.md`：本人兼任四個工作角色；每個角色列出交叉檢查方式（AI 審查、外部同學重跑或試用）與證據。
 - `docs/meeting_notes.md`：依指引欄位的決策日誌，**自 2026-12-17 起如實記錄**，不補寫過去週次。
 - GitHub Issues 與 Milestones 當任務清單，commit 引用 issue 編號（建立前先取得本人同意）。
@@ -390,9 +398,9 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 ### 8.3 Release、ZIP、manifest
 - **候選版**：12/20 建立 `rc1` 標籤，供外部同學重跑與試用。
 - **交件版**：修正完成後建立 `final-v1.0` 標籤與 GitHub Release，記下 commit SHA；之後若再修正用 `final-v1.1`，並在 CHANGELOG 區分安全修補、錯誤訂正、新增功能。
-- **ZIP**：`115-1_StatSoft_G07_Final_v1.zip`，根目錄為 `G07/` 與 `G07_manifest.csv`。原始碼備份暫以 GitHub Release 的 `final-v1.0` 原始碼 ZIP 提供；ZIP 是否需內含完整原始碼待向教師確認。
-- **`G07_manifest.csv` 欄位**：`檔名,用途,版本,公開或受限,相對路徑或穩定連結,SHA-256,備註`。受限項目（個人反思、同意書）也列出，註明「受限」、理由與存放位置（教師私密收件區）；MP4 列雲端連結。
-- **驗收**：ZIP 解壓到空資料夾後開啟 `index.htm`，核對每個連結；上傳教師主機後再測一次；以另一個帳號測試影片與文件權限。
+- **ZIP**：`115-1_StatSoft_G05_Final_v1.zip`，根目錄為 `G05/` 與 `G05_manifest.csv`。原始碼備份暫以 GitHub Release 的 `final-v1.0` 原始碼 ZIP 提供；ZIP 是否需內含完整原始碼待向教師確認。
+- **`G05_manifest.csv` 欄位**：`檔名,用途,版本,公開或受限,相對路徑或穩定連結,SHA-256,備註`。受限項目（個人反思、同意書）也列出，註明「受限」、理由與存放位置（教師私密收件區）；MP4 列本地相對路徑 `G05/media/G05_Video.mp4` 與 SHA-256（不進 git，由 `make_package.py` 從本機檔案計算），雲端連結寫在備註當補充。
+- **驗收**：ZIP 解壓到空資料夾後開啟 `index.htm`，核對每個連結（含 MP4 能在網頁直接播放）；上傳課程伺服器後再逐一點開所有本地連結與外部連結；以另一個帳號測試雲端影片權限。
 
 ### 8.4 README 與公開前檢查
 - README：專題問題、功能範圍、成員與責任、示範入口、資料來源與授權；作業系統與 R／Python 版本、環境建立（renv、venv）與執行順序；最小示例（輸入、預期輸出、容差、大致執行時間）；完整重跑方式；不需網路或 API、無成本；離線備援（網站可離線開啟）；已知問題；測試方法。
@@ -427,11 +435,7 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 - [ ] P(T ≤ t)：t < n 時為 0，t 增大趨近 1
 - [ ] 異常：n = 0、負數、非整數 → 例外
 
-**test_bayes.py**（第 4 關完成時）
-- [ ] 基本情境 → 19/118；盜賊比例 10% → 19/28；兩次警報 → 361/460
-- [ ] 自然頻率表法 = 公式法
-- [ ] 邊界：比例 0 → 0、比例 1 → 1、完美偵測器 → 1
-- [ ] 異常：P(響) = 0 → `ValueError`；機率 < 0 或 > 1 → `ValueError`
+**test_bayes.py**：第 4 關不做，取消（2026-12-20）。
 
 **test_cross_validation.py**
 - [ ] 已完成關卡的 csv 存在、欄位正確、無缺值、無重複鍵
@@ -442,18 +446,22 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 **test_site_files.py**
 - [ ] `index.htm`、`game.htm`、`summary.htm`、`docs/rubric.htm` 存在；檔名符合規則，`index.htm` 全小寫
 - [ ] 每個 .htm 為 UTF-8、有 `<meta charset="UTF-8">` 與 viewport
-- [ ] 所有本地參照都在 site/ 內且檔案存在；不載入外部資源；外部 `<a>` 只允許本專題 repo 與影片雲端網址
+- [ ] 所有本地參照都在 site/ 內且檔案存在；不載入外部資源；外部 `<a>` 只允許本專題 repo 與影片雲端網址，且首頁每張卡片至少有一個本地連結
 - [ ] JS 不含 `fetch(`、`XMLHttpRequest`、`sendBeacon`、`WebSocket`、`document.cookie`；HTML 無 `<form action=`
 - [ ] 每個 `<img>` 都有非空 alt
 - [ ] 首頁含 8 個必備區塊（以固定 id 檢查）與 rubric 頁尾連結
-- [ ] `report/`、`slides/`、`media/` 的預留檔案：開發期間允許缺少，交件模式必須齊全
+- [ ] `report/`、`slides/`、`media/` 的交件檔案（報告 PDF／Word、簡報 PDF／PPTX、MP4、字幕 srt／vtt、文字稿 PDF）：開發期間允許缺少，交件模式（`FPA_RELEASE=1`）必須存在，MP4 必須是有效的 MP4 檔
+- [ ] 首頁直接連到每個交件檔案的本地路徑；影片頁有 `<video>` 播放本地 MP4（不能只有雲端連結）
+- [ ] `site/media/*.mp4` 被 `.gitignore` 排除（不進 git）
+- [ ] 網站與交件檔名不得再出現 G07（2026-12-18 改為 G05）
 
 **test_no_secrets.py**
 - [ ] 掃描文字檔不得有 `password=`、`passwd`、`api_key`、`secret=`、`token=`、`-----BEGIN`；不得有 email 位址（允許清單除外）
 - [ ] 沒有 `.env`、`.Renviron`、`.httr-oauth`、`.claude/settings.local.json`
 
 **test_package.py**（交件階段）
-- [ ] `G07_manifest.csv` 欄位與指引一致；每個公開檔案都在清單中，SHA-256 相符；受限項目有理由與位置
+- [ ] `G05_manifest.csv` 欄位與指引一致；每個公開檔案都在清單中，SHA-256 相符；受限項目有理由與位置
+- [ ] manifest 含 `G05/media/G05_Video.mp4` 與其 SHA-256
 - [ ] ZIP 解壓後重跑 test_site_files 的連結檢查
 
 ### 9.2 R 內建檢查（`stopifnot`）
@@ -466,7 +474,7 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 - [ ] JS 理論值與 Python 精確值一致（每關抽查 2 組）
 - [ ] summary.htm：誤差倍數手算核對；清除紀錄；重新整理後紀錄仍在
 - [ ] 開發者工具 Network：全程無網路請求
-- [ ] 上傳教師主機後重測；另一帳號測試影片與文件權限
+- [ ] 上傳課程伺服器後重測：MP4 能直接播放、所有本地與外部連結都能開啟（外部連結清單由 `list_external_links.py` 產生）；另一帳號測試雲端影片權限
 
 ---
 
@@ -483,11 +491,10 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 | 12/18（五） | **3 第 2 關切片** | 同 ①–④；skill 案例 2（邊界）、案例 3（異常） |
 | 12/18–19 | **4 第 3 關切片** | 同 ①–④ |
 | 12/19（六） | **5 整合與文件** | about 頁、summary 完成、`docs/ai.htm` 與流程圖、`run_all.R`＋`session_info.txt`＋`renv::snapshot()`、data_notes、test_report、README 完稿、docs 轉 HTML |
-| 12/19 | 檢查點 | 決定是否做第 4 關 |
-| 12/19–20 | **6 第 4 關（可選）** | 同 ①–④；網頁明寫定義與獨立假設 |
+| 12/20 | 檢查點 | 第 4 關確定不做（原階段 6 取消） |
 | 12/20（日） | **7 AI 審查與候選版** | AI 審查 → `AIReview/summary.md` → `fix:`；`make_package.py`、manifest；`rc1` 標籤 |
-| 12/21–23 | **8 外部驗收與修正** | 外部同學獨立重跑（rerun_log）、3–5 位試用者（user_testing）、修正、填寫除錯紀錄；本人完成報告、簡報、影片與字幕 |
-| 12/23 | **9 交件** | `final_check.md` 全部打勾 → `final-v1.0` 標籤與 Release → ZIP → 上傳並重測 |
+| 12/21–23 | **8 外部驗收與修正** | 外部同學獨立重跑（rerun_log）、3–5 位試用者（user_testing）、修正、填寫除錯紀錄；本人完成報告、簡報、影片（MP4 放 `site/media/`）與字幕 |
+| 12/23 | **9 交件** | `final_check.md` 全部打勾 → `final-v1.0` 標籤與 Release → ZIP → 上傳課程伺服器（含 MP4 與所有附件）→ 逐一點開所有連結重測 |
 | 12/24 | — | 上課互評 |
 
 ---
@@ -536,6 +543,15 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 | 9 | ZIP 與 manifest | 依指引：`115-1_StatSoft_G07_Final_v1.zip`、`G07_manifest.csv` |
 | 10 | Claude 對話 | 模型 Claude Fable 5.2；Claude 訂閱方案（付費），未使用外部 API |
 | 11 | 授權 | 程式 MIT；文件與原創圖片 CC BY-NC 4.0 |
+
+### 11.5 第二輪調整（2026-12-18～12-20）
+
+| # | 日期 | 事項 | 決定 |
+|---|---|---|---|
+| 1 | 12/18 | 組別 | 教師重新編組，改為**第 05 組**（一人組，課程網頁 2026-12-18 更新）。成果包、manifest、ZIP（`115-1_StatSoft_G05_Final_v1.zip`）、報告／簡報／影片檔名、網站、文件與測試一律改用 G05；R 亂數種子 115007 是組別變更前訂的，不改。上方 11.1～11.3 的 G07 為當時原文 |
+| 2 | 12/19 | 本地檔案（教師課程 FB 公告） | MP4 上傳課程伺服器並提供本地連結（雲端可保留但不能只有雲端）；簡報、報告與附件都有本地連結；繳交前確認所有連結可開啟。MP4 放 `site/media/`、網頁直接播放、不進 git、列入 manifest；證據連結以本地檔案為主，GitHub 為補充（見第 1.2 節「本地檔案優先」） |
+| 3 | 12/20 | 第 4 關 | **確定不做**（原為可選）。範圍為第 1–3 關與所有交件文件；網站移除第 4 關入口與總結列 |
+| 4 | 12/20 | 換行 | 新增 `.gitattributes`（文字檔一律 LF）；R 以 `write_lf_csv()` 寫 LF 的 csv，讓不同作業系統下載後 SHA-256 一致 |
 
 ### 11.4 待確認
 - ZIP 是否需內含完整原始碼（向教師確認；確認前以 GitHub Release 原始碼 ZIP 提供）。

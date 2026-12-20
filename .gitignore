@@ -56,7 +56,7 @@ src/*.dll
 .venv/
 __pycache__/
 .pytest_cache/
-# 打包輸出（ZIP、G07/ 成果包）不進 git，改附在 GitHub Release
+# 打包輸出（ZIP、G05/ 成果包）不進 git，改附在 GitHub Release
 dist/
 # Claude Code 個人設定（可能含本機路徑）
 .claude/settings.local.json
@@ -65,3 +65,5 @@ R/renv/library/
 R/renv/staging/
 # VS Code 個人編輯器設定
 .vscode/
+# 成果影片 MP4 太大，不進 git；交件時放進 site/media/ 並列入 manifest（教師 2026-12-19 公告）
+site/media/*.mp4

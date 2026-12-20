@@ -35,6 +35,14 @@
 | Code／Test ④ | `build_site.py`、`level1_monty.htm`／`.js`、松鼠 SVG（暫用）、CSS；summary 接上 | — | （待 commit） | T07、T08、D04 |
 | Reflect | （本人試玩、vibe coding 後，於步驟 ⑥ 填寫） | | | |
 
+## 2026-12-20：組別、教師公告與範圍調整（非切片的維護工作）
+
+| 階段 | 做了什麼 | 人工決策點 | commit | 證據 |
+|---|---|---|---|---|
+| Define | 本人提出四項調整：統一換行、組別 G07→G05、教師 12/19 本地檔案公告、第 4 關不做 | ★ 四項都由本人決定；種子不改、歷史紀錄保留原文也由本人指定 | — | `meeting_notes.md` ⑧～⑩ |
+| Code | `.gitattributes`、R `write_lf_csv()`、改名與文件更新、影片頁、首頁本地連結、`build_site.py` 字幕轉檔、`list_external_links.py` | — | （待 commit） | `ai_log.md` 第 4 筆 |
+| Test | 新增 11 項測試；重跑 R 確認結果相同；交件模式負向檢查 | — | （待 commit） | `test_report.md` T10–T13 |
+
 ## 反思範本（每個切片結束時填寫）
 
 ```

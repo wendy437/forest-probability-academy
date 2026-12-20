@@ -11,7 +11,6 @@
 | 1 | n = 3（經典版）、n = 5（後測）；老師開到只剩一洞 | 蒙提霍爾經典設定與其推廣 |
 | 2 | d = 365（一般一年天數，忽略閏年）、d = 100（後測） | 生日問題經典設定與其推廣 |
 | 3 | n = 6（網站預設）、n = 10（後測） | 教學上容易理解的貼紙種類數 |
-| 4（可選） | 盜賊比例 1%、敏感度 95%、偽陽性率 5%；後測盜賊比例 10% | 基本比率謬誤的典型教學數值 |
 
 ## 2. 資料檔清單
 
@@ -44,7 +43,7 @@
 
 | 步驟 | 種子 | 亂數方法 | 可重現？ |
 |---|---|---|---|
-| R 模擬 | `set.seed(115007)`，每支關卡腳本開頭設定 | `RNGkind()`：Mersenne-Twister、Inversion、Rejection（R 4.3.3 預設，2026-12-17 實際查詢） | 是 |
+| R 模擬 | `set.seed(115007)`，每支關卡腳本開頭設定（115007 是 2026-12-17 依「課程 115、原第 07 組」訂的；2026-12-18 改為第 05 組後刻意不改，讓已產生的結果可以原樣重現） | `RNGkind()`：Mersenne-Twister、Inversion、Rejection（R 4.3.3 預設，2026-12-17 實際查詢） | 是 |
 | Python 模擬 | `random.Random(20261217)` | MT19937 | 是 |
 | 網站即時模擬 | 無法設定 | 瀏覽器 `Math.random()` | 否（每次略有不同） |
 
@@ -54,9 +53,11 @@
 
 | 檔案 | 產生方式 | 列數 | SHA-256 | commit |
 |---|---|---|---|---|
-| `R/output/level1_monty.csv` | `R/run_all.R` → `level1_monty.R`，2026-12-17 | 8 | `f6adee7390ce5aba6f99128b6dcf3f9bcb7ebc342024b031b733dd668086f9d9` | 階段 2 commit（待本人同意） |
-| `R/output/level1_coverage.csv` | 同上（涵蓋率實驗 M = 1,000、N = 1,000） | 1 | `95591fad0b20f04583a1a6845496f0699ff9e89cd328e9ffa8745b4442190dab` | 同上 |
+| `R/output/level1_monty.csv` | `R/run_all.R` → `level1_monty.R`，2026-12-17 首次產生，2026-12-20 重跑數字完全相同 | 8 | `57804c327aba7039abfcb412343deaecb6eac6548ee58e82c4c843b5e37c651d` | `6ad7791`（內容）；LF 換行版 SHA-256 自 12/20 起 |
+| `R/output/level1_coverage.csv` | 同上（涵蓋率實驗 M = 1,000、N = 1,000） | 1 | `2b6b76126ecc23deb37f9c41972f5d04c7d4f3eb54710c6791807e35bd272eed` | 同上 |
 | `python/output/cross_validation.csv` | `python/cross_validate.py --level 1` | 8 | `b7035b4aefe33eff548e50ea4c5f1e29721db32f371a198d0bd52d2381b0b246` | 同上 |
+
+**SHA-256 更正（2026-12-20）**：12/17 記錄的 `f6adee73…`、`95591fad…` 是 Windows 工作目錄裡 CRLF 換行副本的值，和 git 裡（LF）的檔案不一致，其他電腦下載後會對不起來。12/20 加入 `.gitattributes`（文字檔一律 LF），R 改用 `write_lf_csv()` 寫 LF，上表為 LF 版本的值；csv 的數字內容沒有改變。
 
 `R/output/session_info.txt` 記錄執行環境（R 4.3.3、Windows 11、RNGkind、套件版本）。網站的 `site/assets/js/results_data.js` 由 `python/build_site.py` 產生，裡面記錄 csv 的 SHA-256；`test_build_site.py` 會檢查兩者一致。
 

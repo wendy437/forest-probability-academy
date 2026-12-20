@@ -1,6 +1,7 @@
 # AI 使用紀錄（ai_log）
 
-> 115-1 程式設計與統計軟體　期末專題　第 07 組　操作者：許伃萱
+> 115-1 程式設計與統計軟體　期末專題　第 05 組　操作者：許伃萱
+> 組別於 2026-12-18 由第 07 組改為第 05 組；以下各筆紀錄保留當時原文（含 G07）。
 > 依課程指引第 6 章「AI 使用揭露的最低內容」與附錄 B 欄位記錄。每個階段新增一筆；「人類判斷」與「驗證」欄由我本人確認後填寫。
 
 ---
@@ -245,4 +246,45 @@
 
 ### 公開處理
 - 已刪除的個資或敏感欄位類型：測試輸出中的本機使用者路徑以 ~ 代替；`session_info.txt` 檢查過不含使用者名稱或路徑。
+- 公開摘要與私密紀錄位置：同第 1 筆。
+
+---
+
+## 第 4 筆｜2026-12-20：組別改為 G05、本地影片與附件連結、第 4 關不做、統一換行
+
+### 工具與任務
+- 日期：2026-12-20
+- 工具／模型：Claude Code（VS Code 擴充套件）；Claude Opus 5.5（`claude-opus-5-5`）
+- 操作者：許伃萱
+- 任務：依本人指示一次處理四件事，改完跑全部測試，給結果與建議 commit 訊息，本人同意後才 commit
+- 費用或 API 依賴：Claude 訂閱方案（付費）；未使用外部 API；沒有安裝套件，也沒有網路傳送
+
+### 輸入與回應
+- 提示原文（摘要，完整原文見對話紀錄）：
+  1. 同意加 `.gitattributes` 統一換行，現在就做。
+  2. 老師重新編組，改為第 05 組（課程網頁 2026-12-18 更新）；所有第 07 組、G07 改成第 05 組、G05（成果包、manifest、ZIP `115-1_StatSoft_G05_Final_v1.zip`、報告簡報影片檔名、網站、README、PLAN、requirements_checklist、proposal、其他 docs 與測試）；種子 115007 不改並在 data_notes 註明；ai_log、meeting_notes、對話紀錄的歷史紀錄保留原文；meeting_notes 新增一則說明 12/18 組別變更。
+  3. 老師 2026-12-19 課程 FB 公告：MP4 須上傳課程伺服器並有本地端影片連結（雲端可保留但不能只有雲端）；簡報、報告與其他附件都要上傳並提供本地端連結；繳交前確認所有連結可開啟。MP4 放 `site/media/`、網頁可直接播放、不進 git 但列入 manifest、交件模式測試檢查存在；證據連結以本地檔案為主，GitHub 只當補充；同步更新 PLAN、requirements_checklist、測試、todo_for_me 與 meeting_notes。
+  4. 第 4 關確定不做，更新 PLAN 與提案的範圍說明。
+- 提供的資料類型：教師公告內容（本人轉述，Claude Code 沒有讀取課程網頁或 FB）
+- 主要回應（AI 實際做的事）：
+  - 換行：新增 `.gitattributes`；`R/utils.R` 新增 `write_lf_csv()`、`write_lf_lines()`；重跑 `run_all.R`，數字與 12/17 相同；更正 data_notes 的 SHA-256（12/17 記錄的是 CRLF 副本）。
+  - 組別：PLAN（v1.1，第 11 節舊紀錄保留原文並新增 11.5）、requirements_checklist（v1.2，第 C 節保留原文）、README、proposal、consent_notice、rubric、final_check、todo_for_me、網站、測試改用 G05；`site/media/G07_Video_Link.htm` 改名為 `G05_Video_Link.htm`；ai_log、test_report 執行輸出、AIReview 只在檔頭加註。
+  - 本地連結：影片頁改為 `<video>` 播放 `G05_Video.mp4`（附 vtt 字幕軌與下載連結，雲端為補充）；首頁「報告與媒體」直接連到每個本地檔案、「程式與資料」把 GitHub 移到最後當補充；`.gitignore` 排除 `site/media/*.mp4`；`build_site.py` 新增 srt → vtt；新增 `python/list_external_links.py`；`test_site_files.py` 新增 7 項、`test_build_site.py` 新增 4 項。
+  - 第 4 關：PLAN、proposal、README、data_notes、requirements_checklist 改為不做；網站移除第 4 關入口與總結列；`run_all.R` 移除第 4 關那行。
+  - meeting_notes 新增 ⑦（補記 12/17 階段 2 驗收）、⑧、⑨、⑩；CHANGELOG、test_report（T10–T13）、agent_workflow 更新。
+- 對話或檔案連結：`docs/transcripts/`（之後匯出）、本次 commit（待本人同意）
+
+### 人類判斷
+- 原先想法：（待本人填寫）
+- 接受的內容與理由：（待本人填寫）
+- 修改或拒絕的內容與理由：（待本人填寫）
+- 我自己的驗證方式：（待本人填寫）
+
+### 驗證與修正
+- 使用的獨立證據：重跑 R 後與 12/17 的 csv 逐字比對（去掉 CR 後相同）；`git ls-files --eol`；pytest 115 項（114 passed、1 skipped）；交件模式 5 項如預期失敗；`grep` 確認網站與現行文件不再出現 G07（歷史紀錄除外）。
+- 預期與實際結果：符合預期；MP4、報告、簡報尚未製作，交件模式仍會失敗，屬預期。
+- 修改前後與 commit：本人回覆「可以」後 commit
+
+### 公開處理
+- 已刪除的個資或敏感欄位類型：測試輸出的本機使用者路徑以 ~ 代替。
 - 公開摘要與私密紀錄位置：同第 1 筆。

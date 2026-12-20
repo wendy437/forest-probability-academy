@@ -1,4 +1,4 @@
-"""檢查 site/（之後打包成 G07/）是否符合課程指引第 10、14 章的網站規定。
+"""檢查 site/（之後打包成 G05/）是否符合課程指引第 10、14 章與教師 2026-12-19 公告的網站規定。
 
 開發期間，python/tests/pending_links.txt 列出的檔案可以暫時不存在；
 設定環境變數 FPA_RELEASE=1 時（交件前），任何缺檔都算失敗。
@@ -6,6 +6,7 @@
 import os
 import re
 import shutil
+import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -26,6 +27,17 @@ HOME_CARDS = ["card-summary", "card-members", "card-demo", "card-media",
               "card-code", "card-history", "card-ai", "card-license"]
 REQUIRED_PAGES = ["index.htm", "game.htm", "summary.htm"]
 RELEASE_ONLY_PAGES = ["docs/rubric.htm"]
+GROUP = "G05"          # 2026-12-18 由 G07 改為 G05
+OLD_GROUP = "G07"
+# 交件檔案：教師 2026-12-19 公告，影片 MP4、報告、簡報與附件都要放進成果包並有本地連結
+DELIVERABLES = [
+    "report/G05_Report.pdf", "report/G05_Report.docx",
+    "slides/G05_Slides.pdf", "slides/G05_Slides.pptx",
+    "media/G05_Video.mp4", "media/G05_Subtitles.srt", "media/G05_Transcript.pdf",
+]
+VIDEO_PAGE = "media/G05_Video_Link.htm"
+VIDEO_FILE = "media/G05_Video.mp4"
+SUBTITLE_VTT = "media/G05_Subtitles.vtt"   # 由 build_site.py 從 srt 轉出，給播放器用
 CSS_URL_RE = re.compile(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)")
 
 
@@ -166,7 +178,7 @@ def test_all_refs_stay_inside_site():
 
 def test_site_works_when_copied_alone(tmp_path):
     """模擬只上傳 site/：複製到暫存資料夾後，連結仍然有效。"""
-    copy = tmp_path / "G07"
+    copy = tmp_path / "G05"
     shutil.copytree(SITE_ROOT, copy)
     problems = check_refs(copy)
     assert not problems, "\n".join(problems)
@@ -190,3 +202,86 @@ def test_home_has_eight_cards_and_rubric_link():
     hrefs = [v for (_, attr, v) in parser.refs if attr == "href"]
     assert "docs/rubric.htm" in hrefs, "首頁頁尾需連到評分項目對照表"
     assert "game.htm" in hrefs, "首頁需有「開始遊戲」連結"
+
+
+# ---------------- 交件檔案與本地連結（教師 2026-12-19 公告） ----------------
+def test_deliverables_exist_or_pending():
+    """交件模式：所有交件檔都要在成果包裡。開發期間：缺的檔案必須列在 pending_links.txt。"""
+    pending = set() if RELEASE else pending_links()
+    missing = [f for f in DELIVERABLES + [SUBTITLE_VTT]
+               if not (SITE_ROOT / f).is_file() and f not in pending]
+    assert not missing, f"缺少交件檔案：{missing}"
+
+
+def test_video_file_is_valid_mp4_when_present():
+    """MP4 存在時（交件模式一定存在）要是真的 MP4：第 5–8 個位元組是 ftyp。"""
+    path = SITE_ROOT / VIDEO_FILE
+    if not path.exists():
+        if RELEASE:
+            pytest.fail(f"交件模式缺少 {VIDEO_FILE}")
+        pytest.skip("開發期間影片尚未放入")
+    with path.open("rb") as f:
+        head = f.read(12)
+    assert head[4:8] == b"ftyp", "不是有效的 MP4 檔"
+    assert path.stat().st_size > 100_000, "MP4 檔案太小，可能放錯檔"
+
+
+def test_home_links_every_deliverable_locally():
+    """首頁「報告與媒體」要直接連到每個交件檔的本地路徑（不能只有雲端連結）。"""
+    hrefs = {v for (_, attr, v) in parse(SITE_ROOT / "index.htm").refs if attr == "href"}
+    missing = [f for f in DELIVERABLES + [VIDEO_PAGE] if f not in hrefs]
+    assert not missing, f"首頁缺少本地連結：{missing}"
+
+
+def test_video_page_plays_local_mp4():
+    """影片頁要用 <video> 直接播放本地 MP4，並附字幕軌與下載連結。"""
+    refs = parse(SITE_ROOT / VIDEO_PAGE).refs
+    assert ("video", "src", "G05_Video.mp4") in refs, "影片頁沒有用 <video> 播放本地 MP4"
+    assert ("track", "src", "G05_Subtitles.vtt") in refs, "影片頁沒有字幕軌"
+    assert ("a", "href", "G05_Video.mp4") in refs, "影片頁沒有 MP4 下載連結"
+
+
+def test_each_home_card_has_local_link():
+    """證據以成果包內的本地檔案為主：首頁每張卡片至少有一個本地連結，GitHub 只當補充。"""
+    html = (SITE_ROOT / "index.htm").read_text(encoding="utf-8")
+    chunks = re.split(r'<section class="card" id="', html)[1:]
+    no_local = []
+    for chunk in chunks:
+        card_id = chunk.split('"', 1)[0]
+        body = chunk.split("</section>", 1)[0]
+        hrefs = re.findall(r'href="([^"]+)"', body)
+        if not any(urlparse(h).scheme == "" for h in hrefs):
+            no_local.append(card_id)
+    assert len(chunks) == len(HOME_CARDS)
+    assert not no_local, f"這些卡片沒有本地連結：{no_local}"
+
+
+def test_mp4_is_not_tracked_by_git():
+    """MP4 不進 git（.gitignore 排除），但交件時要放進成果包。"""
+    git = shutil.which("git")
+    if git is None:
+        pytest.skip("沒有 git")
+    result = subprocess.run([git, "check-ignore", "-q", "site/media/G05_Video.mp4"],
+                            cwd=SITE_ROOT.parent, capture_output=True)
+    assert result.returncode == 0, "site/media/*.mp4 沒有被 .gitignore 排除"
+
+
+def test_no_old_group_id_in_site():
+    """2026-12-18 組別改為 G05：網站檔名與內容不可再出現 G07。"""
+    bad = []
+    for p in SITE_ROOT.rglob("*"):
+        if OLD_GROUP in p.name:
+            bad.append(p.relative_to(SITE_ROOT).as_posix())
+        elif p.suffix in (".htm", ".js", ".css", ".txt") and OLD_GROUP in p.read_text(encoding="utf-8"):
+            bad.append(p.relative_to(SITE_ROOT).as_posix() + "（內容）")
+    assert not bad, f"仍有舊組別代號：{bad}"
+    pending = pending_links()
+    assert not [x for x in pending if OLD_GROUP in x]
+    assert all(GROUP + "_" in f.rsplit("/", 1)[-1] for f in DELIVERABLES)
+
+
+def test_level4_removed():
+    """第 4 關 2026-12-20 決定不做：網站不可再連到第 4 關。"""
+    found = [p.relative_to(SITE_ROOT).as_posix() for p in SITE_ROOT.rglob("*")
+             if p.suffix in (".htm", ".js") and "level4" in p.read_text(encoding="utf-8")]
+    assert not found, f"仍有第 4 關的連結或資料：{found}"

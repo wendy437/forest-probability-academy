@@ -96,8 +96,7 @@ again <- play_monty(settings$n[1], settings$k[1], N)
 stopifnot(identical(mean(again$switch), result$estimate[2]))
 
 dir.create("output", showWarnings = FALSE)
-write.csv(result, file.path("output", "level1_monty.csv"),
-          row.names = FALSE, fileEncoding = "UTF-8")
+write_lf_csv(result, file.path("output", "level1_monty.csv"))
 print(result)
 
 # ------------------------------------------------------------
@@ -120,8 +119,7 @@ cat("第 1 關涵蓋率：", coverage_rate, "\n")
 stopifnot(coverage_rate >= 0.935, coverage_rate <= 0.965)
 plot_coverage(covered, file = "level1_coverage.png",
               main = "圖 1-2　三個樹洞（換洞）：95% 信賴區間的涵蓋率")
-write.csv(data.frame(level = 1, scenario = "switch", n = 3, k = 1,
-                     n_sim = 1000, n_rep = 1000, coverage = coverage_rate,
-                     seed = SEED),
-          file.path("output", "level1_coverage.csv"),
-          row.names = FALSE, fileEncoding = "UTF-8")
+write_lf_csv(data.frame(level = 1, scenario = "switch", n = 3, k = 1,
+                        n_sim = 1000, n_rep = 1000, coverage = coverage_rate,
+                        seed = SEED),
+             file.path("output", "level1_coverage.csv"))

@@ -1,0 +1,17 @@
+# 統一換行（2026-12-20 加入，見 docs/meeting_notes.md）
+# repo 與工作目錄的文字檔一律用 LF，讓 Windows、Mac、Linux 下載後的
+# csv 位元組完全相同，SHA-256 才對得起來（docs/data_notes.md、results_data.js 都記錄 SHA-256）。
+* text=auto eol=lf
+
+# 二進位檔：不做任何換行轉換
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.mp4  binary
+*.zip  binary

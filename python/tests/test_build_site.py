@@ -51,3 +51,32 @@ def test_figures_copied_unchanged(level):
 
 def test_seed_recorded():
     assert load_results()["seed"] == validate.SEED
+
+
+# ---------------- 字幕 srt → vtt ----------------
+import build_site  # noqa: E402
+
+
+def test_srt_to_vtt_converts_times_and_header():
+    srt = "\ufeff1\r\n00:00:01,000 --> 00:00:03,500\r\n大家好\r\n\r\n2\r\n00:00:04,000 --> 00:00:06,000\r\n這是森林機率學院\r\n"
+    vtt = build_site.srt_to_vtt(srt)
+    assert vtt.startswith("WEBVTT\n\n")
+    assert "00:00:01.000 --> 00:00:03.500" in vtt
+    assert "," not in vtt.split("\n")[3]          # 時間行不能再有逗號
+    assert "\r" not in vtt and "\ufeff" not in vtt
+    assert "這是森林機率學院" in vtt
+
+
+@pytest.mark.parametrize("bad", ["", "   \n", "只有文字沒有時間"])
+def test_srt_to_vtt_rejects_bad_input(bad):
+    with pytest.raises(ValueError):
+        build_site.srt_to_vtt(bad)
+
+
+# ---------------- 外部連結清單 ----------------
+def test_list_external_links_finds_github_only_as_listed():
+    import list_external_links
+    links = list_external_links.external_links()
+    assert "https://github.com/wendy437/forest-probability-academy" in links
+    assert all(u.startswith(("https://github.com/wendy437/", "https://drive.google.com/"))
+               for u in links), links
