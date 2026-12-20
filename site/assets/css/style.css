@@ -159,3 +159,8 @@ video { display: block; width: 100%; height: auto; background: #000; border-radi
 .bar-common { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--orange); z-index: 1;
   transform: translateX(-1.5px); pointer-events: none; }
 .bar-note { font-size: 0.85rem; color: var(--muted); margin: 0.2rem 0 0; }
+
+/* 方法與結果頁 */
+.toc ol { columns: 2 12rem; padding-left: 1.4rem; }
+.flowchart { background: #fff; padding: 0.5rem; border-radius: var(--radius); }
+.flow-svg { width: 100%; height: auto; max-width: 720px; display: block; margin: 0 auto; }
