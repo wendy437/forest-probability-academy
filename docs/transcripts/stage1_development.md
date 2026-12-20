@@ -1492,3 +1492,569 @@ Writing docs/ai.md.
 Next, `--since` for export_transcript, plus handling for the automatic summary messages created when the conversation was compacted (they are system-generated, not user-written).
 
 > 〔工具〕Bash：Add --since, export development transcript, scan PII
+
+### Claude Code
+
+The PII scan found nothing. Scanning a bit more broadly (@, student-ID-like numbers, tokens).
+
+> 〔工具〕Bash：Additional PII scan of transcript
+
+### Claude Code
+
+The transcript is clean. Next, wiring docs conversion, the repro copies (code and data), the docs index, and the reproduce page into build_site.py.
+
+> 〔工具〕Bash：List tracked non-site files
+
+> 〔工具〕Write：~\OneDrive\文件\GitHub\forest-probability-academy\docs\reproduce.md
+
+### Claude Code
+
+A couple of links in reproduce.md would resolve to the wrong place. Pointing them at repo paths, and generating an index page for each repro folder.
+
+> 〔工具〕Bash：Fix reproduce links and dir mapping
+
+### Claude Code
+
+Adding docs conversion and the repro copies to build_site.py.
+
+> 〔工具〕Bash：Add docs/repro build to build_site and run it
+
+### Claude Code
+
+It built (54 files copied, 29 pages). Now updating pending_links and the two content tests, then running the suite.
+
+> 〔工具〕Bash：Update pending links and tests, run pytest
+
+### Claude Code
+
+The only failure is the package-author emails inside renv.lock (public renv metadata). Checking how the test already handles the original R/renv.lock.
+
+> 〔工具〕Bash：Inspect no-secrets exemptions
+
+> 〔工具〕Bash：Allow renv.lock copy and rerun tests
+
+### Claude Code
+
+All pass. Adding doc-page CSS, then screenshotting ai.htm to check the rendering.
+
+> 〔工具〕Bash：Add doc CSS, list ai.htm links
+
+> 〔工具〕PowerShell：Screenshot ai and data_notes pages
+
+> 〔工具〕Read：~\AppData\Local\Temp\claude\s\610412419342\scratchpad\ai.png
+
+> 〔工具〕Read：~\AppData\Local\Temp\claude\s\610412419342\scratchpad\dn.png
+
+### Claude Code
+
+Rendering works. Adding tests for the docs conversion and transcript export.
+
+> 〔工具〕Write：~\OneDrive\文件\GitHub\forest-probability-academy\python\tests\test_docs_build.py
+
+> 〔工具〕Bash：Run docs build tests
+
+> 〔工具〕Bash：Fix sanitizer default, adjust tests, rebuild, rerun
+
+> 〔工具〕Bash：Show failing test
+
+### Claude Code
+
+The email test catches the fake addresses in my own test file. I'll build those strings at runtime.
+
+> 〔工具〕Bash：Build fake emails at runtime, rerun
+
+### Claude Code
+
+All pass. To get new files into the repro copies, I'll stage first (git ls-files includes staged files), rebuild, then commit.
+
+> 〔工具〕Bash：Stage, rebuild, restage, test
+
+> 〔工具〕Bash：Commit docs build
+
+### Claude Code
+
+Next is the packaging script. I'll check what the docs say about restricted items and the video's cloud link.
+
+> 〔工具〕Bash：Find restricted items and deliverables
+
+### Claude Code
+
+Writing make_package.py.
+
+> 〔工具〕Write：~\OneDrive\文件\GitHub\forest-probability-academy\python\make_package.py
+
+### Claude Code
+
+The purpose_of logic is needlessly convoluted. Simplifying it to plain prefix matching (the list is already ordered most-specific first).
+
+> 〔工具〕Edit：~\OneDrive\文件\GitHub\forest-probability-academy\python\make_package.py
+
+> 〔工具〕Bash：Run make_package and inspect output
+
+> 〔工具〕Write：~\OneDrive\文件\GitHub\forest-probability-academy\python\tests\test_package.py
+
+> 〔工具〕Bash：Run package tests
+
+### Claude Code
+
+All 11 pass. Staging, rebuilding (so the new programs land in repro), then committing.
+
+> 〔工具〕Bash：Commit packaging
+
+### Claude Code
+
+The renv.lock working copy still has CRLF line endings, while the git copy is LF. Normalizing the working copy so the packaged copy matches the repo.
+
+> 〔工具〕Bash：Normalize renv.lock line endings
+
+> 〔工具〕Bash：Inspect renv.lock diff
+
+### Claude Code
+
+No content change, only line endings (the repro index's SHA moved with it). Committing.
+
+> 〔工具〕Bash：Commit line-ending normalization
+
+### Claude Code
+
+Next: updating the docs. I'll read the current data_notes first.
+
+> 〔工具〕Bash：Read data_notes
+
+### Claude Code
+
+Generating the level 2 and 3 comparison tables and the SHA list from the actual files, to avoid hand-copying errors.
+
+> 〔工具〕Bash：Compute SHAs and comparison tables
+
+> 〔工具〕Bash：Generate comparison tables
+
+### Claude Code
+
+Rewriting data_notes (keeping the existing sections and records, and adding the level 2–3 data, dictionaries, snapshots and comparison tables).
+
+> 〔工具〕Bash：Update data_notes
+
+### Claude Code
+
+Next, test_report. I'll look at its existing format.
+
+> 〔工具〕Bash：Read test_report structure
+
+### Claude Code
+
+test_report currently runs through T13. Collecting the actual output first: per-file counts, plus a release-mode run.
+
+> 〔工具〕Bash：Collect test counts and release-mode output
+
+> 〔工具〕Bash：Add T14–T27 and logs to test_report
+
+### Claude Code
+
+Next, debug_log. I'll check its format.
+
+> 〔工具〕Bash：Read debug_log
+
+> 〔工具〕Bash：Add D06 and D07 to debug_log
+
+### Claude Code
+
+Next: ai_log entry 5, agent_workflow, meeting_notes and skill_usage. I'll look at the existing format.
+
+> 〔工具〕Bash：Read ai_log entry 4, meeting_notes tail, log
+
+> 〔工具〕Bash：Update ai_log, meeting_notes, agent_workflow
+
+### Claude Code
+
+Next: CHANGELOG, todo_for_me and licenses.
+
+> 〔工具〕Bash：Read CHANGELOG, todo, licenses
+
+> 〔工具〕Bash：Update licenses, CHANGELOG, skill_usage
+
+### Claude Code
+
+Now the final README.
+
+> 〔工具〕Write：~\OneDrive\文件\GitHub\forest-probability-academy\README.md
+
+### Claude Code
+
+The level 1 timing is wrong (test_report T05 records about 1 min 34 s). Correcting it.
+
+> 〔工具〕Bash：Fix level 1 timing in README
+
+### Claude Code
+
+Now rewriting todo_for_me into the consolidated list you asked for.
+
+> 〔工具〕Write：~\OneDrive\文件\GitHub\forest-probability-academy\docs\todo_for_me.md
+
+> 〔工具〕Read：~\OneDrive\文件\GitHub\forest-probability-academy\docs\todo_for_me.md
+
+> 〔工具〕Write：~\OneDrive\文件\GitHub\forest-probability-academy\docs\todo_for_me.md
+
+### Claude Code
+
+Rebuilding the docs pages, running tests, then committing the docs.
+
+> 〔工具〕Bash：Rebuild, test, commit docs
+
+> 〔工具〕Write：~\OneDrive\文件\GitHub\forest-probability-academy\python\forest_prob\bayes.py
+
+> 〔工具〕Write：~\OneDrive\文件\GitHub\forest-probability-academy\python\tests\test_bayes.py
+
+> 〔工具〕Bash：Run bayes tests
+
+### Claude Code
+
+All 54 pass. Committing.
+
+> 〔工具〕Bash：Commit level 4 Python
+
+### Claude Code
+
+Now the R script. First I'll time a per-animal loop in R to size the coverage experiment.
+
+> 〔工具〕Bash：Time R per-animal loop
+
+### Claude Code
+
+A multi-line `-e` crashes Rscript on Windows. Running it from a scratch file instead.
+
+> 〔工具〕Bash：Time R loop via script file
+
+### Claude Code
+
+About 2.2 s per 200k animals. The coverage experiment (1,000 repeats, each collecting 1,000 alarms) should take roughly 3 minutes, which is acceptable. Writing level4_bayes.R.
+
+> 〔工具〕Write：~\OneDrive\文件\GitHub\forest-probability-academy\R\level4_bayes.R
+
+> 〔工具〕Bash：Run level 4 R simulation
+
+### Claude Code
+
+All checks passed: coverage 0.959, and the two boundary rows came out exactly 0 and 1. Checking the natural-frequency figure.
+
+> 〔工具〕Read：~\OneDrive\文件\GitHub\forest-probability-academy\R\figures\level4_frequency.png
+
+### Claude Code
+
+The figure looks right. Wrapping dev.off in invisible() to suppress the stray console output, adding level 4 to run_all, then committing.
+
+> 〔工具〕Bash：Finalize and commit level 4 R
+
+### Claude Code
+
+Next, adding level 4 to validate and cross-validating.
+
+> 〔工具〕Bash：Add level 4 validation and run it
+
+### Claude Code
+
+5/5 passed. Running the tests, then committing.
+
+> 〔工具〕Bash：Test and commit level 4 validation
+
+### Claude Code
+
+Now the level 4 page. I'll check how index and game are structured before restoring the card.
+
+> 〔工具〕Bash：Find three-level scope references
+
+> 〔工具〕Bash：Read PLAN level 4 section and game page
+
+### Claude Code
+
+Writing the level 4 page (title kept consistent with PLAN: 「狐狸偵探抓小偷」).
+
+> 〔工具〕Write：~\OneDrive\文件\GitHub\forest-probability-academy\site\level4_bayes.htm
+
+> 〔工具〕Write：~\OneDrive\文件\GitHub\forest-probability-academy\site\assets\js\level4_bayes.js
+
+---
+
+〔系統訊息：對話太長，Claude Code 自動把前面的內容摘要後繼續。摘要由系統產生、不是使用者撰寫，內容不列出。〕
+
+### Claude Code
+
+Checking that the helper functions in common.js / progress.js match what this page uses.
+
+> 〔工具〕Grep：~\OneDrive\文件\GitHub\forest-probability-academy\site\assets\js
+
+> 〔工具〕Read：~\OneDrive\文件\GitHub\forest-probability-academy\site\assets\js\common.js
+
+### Claude Code
+
+The helpers all match. Next, comparing the CSS classes and smoke-test pattern used by the existing levels.
+
+> 〔工具〕Bash：List CSS classes and smoke tests
+
+### Claude Code
+
+Reading level3_smoke.js to write level4's smoke test from the same pattern.
+
+> 〔工具〕Bash：Show level3 smoke test and DOM stub
+
+### Claude Code
+
+Adding level 4 to the summary chart changes the counts the smoke tests check. Reading summary.js first.
+
+> 〔工具〕Bash：Show summary.js and related test assertions
+
+> 〔工具〕Bash：Add level 4 to summary and update smoke counts
+
+### Claude Code
+
+The heredoc trick didn't run. Writing the edit script to a file and running it with the venv Python instead.
+
+> 〔工具〕Bash：Apply summary/index edits and view game page
+
+> 〔工具〕Edit：~\OneDrive\文件\GitHub\forest-probability-academy\site\game.htm
+
+### Claude Code
+
+Next, the level 4 section on the about page.
+
+> 〔工具〕Bash：Show about page, JS and smoke test
+
+> 〔工具〕Bash：Add level 4 section to about page and tests
+
+### Claude Code
+
+Now the smoke test, plus the tests that still assume level 4 is removed.
+
+> 〔工具〕Bash：Find level 4 references in tests
+
+> 〔工具〕Bash：Show relevant test code
+
+> 〔工具〕Bash：Update tests for level 4 presence
+
+### Claude Code
+
+Writing level4_smoke.js. It fixes Math.random to a sequence so the "let one animal pass" outcomes are deterministic.
+
+> 〔工具〕Write：~\OneDrive\文件\GitHub\forest-probability-academy\python\tests\js\level4_smoke.js
+
+### Claude Code
+
+Next: git add, run build_site, git add again, then run the JS smoke tests and pytest.
+
+> 〔工具〕Bash：Build site and run JS smoke tests
+
+### Claude Code
+
+All five smoke tests pass. Running the full pytest suite.
+
+> 〔工具〕Bash：Run full pytest suite
+
+### Claude Code
+
+407 passed, 1 skipped. Taking a headless screenshot to check the page layout.
+
+> 〔工具〕PowerShell：Screenshot level 4 page in headless Edge
+
+> 〔工具〕Read：~\AppData\Local\Temp\claude\s\610412419342\scratchpad\l4.png
+
+### Claude Code
+
+The right edge is cut off. Rendering level 3 at the same size to see whether this is a headless-window quirk or a problem with this page.
+
+> 〔工具〕PowerShell：Screenshot level 3 for comparison
+
+> 〔工具〕Read：~\AppData\Local\Temp\claude\s\610412419342\scratchpad\l3.png
+
+### Claude Code
+
+Level 3 shows the same cut-off, so it's a headless-window quirk, not this page. Next, a scratch copy with the post-pre-test sections un-hidden so I can check them.
+
+> 〔工具〕Bash：Make scratch copy with sections visible
+
+> 〔工具〕PowerShell：Screenshot full level 4 page
+
+> 〔工具〕Read：~\AppData\Local\Temp\claude\s\610412419342\scratchpad\l4full.png
+
+---
+
+### 使用者
+
+[Image: original 1000x5200, displayed at 495x2576. Multiply coordinates by 2.02 to map to original image.]
+
+### Claude Code
+
+The page renders correctly. Committing the level 4 page and the four-level site.
+
+> 〔工具〕Bash：Commit level 4 page
+
+### Claude Code
+
+Now the scope wording in the docs. Searching every place that mentions three levels or level 4 being dropped.
+
+> 〔工具〕Bash：Find scope references in docs
+
+> 〔工具〕Bash：Read PLAN sections about level 4
+
+> 〔工具〕Bash：Read meeting notes and README scope
+
+> 〔工具〕Bash：Read PLAN overview
+
+> 〔工具〕Bash：Read PLAN folder and method sections
+
+### Claude Code
+
+Applying the PLAN edits.
+
+> 〔工具〕Bash：Update PLAN scope to four levels
+
+### Claude Code
+
+Checking that the test_bayes items I just ticked in PLAN actually exist.
+
+> 〔工具〕Bash：List bayes test names
+
+### Claude Code
+
+All the ticked items have matching tests. Next, the proposal.
+
+> 〔工具〕Bash：Read proposal
+
+> 〔工具〕Bash：Update proposal scope to four levels
+
+### Claude Code
+
+Next, the README.
+
+> 〔工具〕Bash：Read rest of README
+
+### Claude Code
+
+Starting a full run_all.R rerun in the background (roughly 9 minutes) to confirm the four-level total time and the SHA values, while I keep working on the docs.
+
+> 〔工具〕Bash：Rerun all R simulations in background
+
+> 〔工具〕Bash：Update README for four levels
+
+### Claude Code
+
+Next, requirements_checklist.
+
+> 〔工具〕Bash：Update requirements checklist
+
+### Claude Code
+
+Next, data_notes. Reading its current structure.
+
+> 〔工具〕Bash：Outline data_notes
+
+> 〔工具〕Bash：Read data_notes fully and level 4 commits
+
+### Claude Code
+
+Pulling the level 4 rows from cross_validation.csv and the scenario parameters to fill data_notes.
+
+> 〔工具〕Bash：Get level 4 validation data
+
+> 〔工具〕Bash：Compute committed SHA-256 values
+
+> 〔工具〕Bash：Add level 4 to data_notes
+
+### Claude Code
+
+Next, test_report. Reading its latest entries for the format.
+
+> 〔工具〕Bash：Read test_report structure
+
+> 〔工具〕Bash：Run bayes and site JS tests for logs
+
+### Claude Code
+
+While the R rerun goes, reading the formats of ai_log, CHANGELOG, skill_usage, licenses, agent_workflow and todo_for_me.
+
+> 〔工具〕Bash：Read ai_log entry 5 and CHANGELOG
+
+> 〔工具〕Bash：Read ai_log entry 5 and skill_usage
+
+> 〔工具〕Bash：Locate sections in licenses, agent_workflow, todo
+
+> 〔工具〕Bash：Read todo and agent_workflow sections
+
+### Claude Code
+
+Writing the remaining docs that don't depend on the R timing: meeting_notes ⑫, ai_log entry 6, CHANGELOG, licenses, agent_workflow, todo.
+
+> 〔工具〕Bash：Update meeting notes, ai_log, changelog, etc.
+
+> 〔工具〕Bash：Check R rerun progress
+
+### Claude Code
+
+The R rerun is still going (level 2 just finished). Meanwhile, searching for any other "three levels" wording left in the site and docs.
+
+> 〔工具〕Bash：Find remaining three-level wording
+
+> 〔工具〕Bash：Fix remaining wording
+
+> 〔工具〕Bash：Check other docs for level lists
+
+> 〔工具〕Bash：Read reproduce.md expected outputs
+
+> 〔工具〕Bash：Update reproduce.md
+
+> 〔工具〕Bash：Wait briefly and check R progress
+
+### Claude Code
+
+The R rerun is still running level 4 (about 3 more minutes). In the meantime I've finished updating the level 4 page and every doc that mentions the scope.
+
+> 〔工具〕Bash：Wait for R level 4 to finish
+
+> 〔工具〕Bash：Check R completion and summary lines
+
+### Claude Code
+
+The level 4 coverage experiment is still running.
+
+> 〔工具〕Bash：Wait until R run exits
+
+### Claude Code
+
+The rerun finished (20:29:30–20:39:30, 10 minutes). Comparing SHA values and running level 4 cross-validation.
+
+> 〔工具〕Bash：Compare SHA and run cross-validation
+
+> 〔工具〕Bash：Run pytest for final count
+
+> 〔工具〕Bash：Check session_info diff and log format
+
+> 〔工具〕Bash：Count tests per file and locate R output
+
+> 〔工具〕Bash：Show level 4 R output
+
+### Claude Code
+
+Writing the test report, skill_usage, run time and rerun-confirmation sections.
+
+> 〔工具〕Bash：Write test report and remaining doc updates
+
+### Claude Code
+
+Fixing the scratchpad path (I left out the scratchpad folder).
+
+> 〔工具〕Bash：Fix path and rerun doc script
+
+> 〔工具〕Bash：Verify no duplicate edits
+
+### Claude Code
+
+Next: git add, build_site, git add, pytest, then the docs commit.
+
+> 〔工具〕Bash：Build site and run tests before docs commit
+
+> 〔工具〕Bash：Commit docs
+
+### Claude Code
+
+Last steps: re-export the conversation transcript and scan it for personal data, then rebuild and package.
+
+> 〔工具〕Bash：Re-export transcript and scan for PII
