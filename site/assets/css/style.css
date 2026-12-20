@@ -126,3 +126,10 @@ figcaption { font-size: 0.9rem; color: var(--muted); }
 video { display: block; width: 100%; height: auto; background: #000; border-radius: 8px; margin: 1rem 0; }
 .play-head { display: flex; gap: 0.6rem; align-items: center; }
 .play-head img { width: 72px; height: auto; flex: none; }
+
+/* 第 2 關：派對客人 */
+.guest-row { display: flex; gap: .75rem; justify-content: center; margin: .5rem 0 1rem; }
+.guest-row img { width: 72px; height: 72px; object-fit: contain; }
+.guest-list { columns: 2 14rem; margin: .5rem 0; padding-left: 1.6rem; }
+.guest-list li { margin: .15rem 0; break-inside: avoid; }
+.guest-list li.clash { color: #9a3412; font-weight: bold; }

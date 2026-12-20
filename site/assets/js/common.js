@@ -42,6 +42,27 @@ FPA.readNumber = function (text, min, max) {
   return x;
 };
 
+/* 輸入整理：全形數字轉半形、全形句點轉半形、去掉 % 與空白 */
+FPA.cleanText = function (text) {
+  return String(text === null || text === undefined ? "" : text)
+    .replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/．/g, ".")
+    .replace(/[%％\s]/g, "");
+};
+
+/* 讀整數（先整理輸入）；不合法回傳 null */
+FPA.readInt = function (text, min, max) {
+  var x = FPA.readNumber(FPA.cleanText(text), min, max);
+  if (x === null || Math.floor(x) !== x) { return null; }
+  return x;
+};
+
+/* 精確分數太長時改顯示小數（完整分數在 python/output/cross_validation.csv） */
+FPA.fracText = function (frac, value, digits) {
+  var dec = value.toFixed(digits === undefined ? 4 : digits);
+  return String(frac).length <= 15 ? frac + "（" + dec + "）" : dec;
+};
+
 FPA.pct = function (p, digits) {
   return (p * 100).toFixed(digits === undefined ? 1 : digits) + "%";
 };
