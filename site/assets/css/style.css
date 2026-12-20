@@ -35,7 +35,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* 首頁主視覺 */
 .hero { text-align: center; padding: 2rem 0 1.5rem; }
+.hero { background: linear-gradient(rgba(251,247,238,0.85), rgba(251,247,238,0.85)), url("../img/bg_forest.png") center bottom / cover no-repeat; border-radius: 0 0 var(--radius) var(--radius); }
 .hero img { width: 140px; height: auto; }
+.hero img.banner { display: block; width: min(90%, 520px); margin: 0 auto 0.5rem; }
 .hero h1 { margin: 0.5rem 0; color: var(--forest); font-size: 2rem; }
 .hero p { max-width: 40em; margin: 0.5rem auto 1.25rem; }
 
@@ -110,14 +112,17 @@ figcaption { font-size: 0.9rem; color: var(--muted); }
 /* 樹洞按鈕：不只靠顏色，文字也會寫「你選的／空的／橡果」 */
 .holes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0.6rem 0; }
 .hole {
-  min-height: 96px; border-radius: 50% 50% 14px 14px; border: 3px solid var(--bark);
-  background: #4a3423; color: #fff; font-size: 1rem; cursor: pointer; padding: 0.4rem;
+  min-height: 132px; border-radius: 14px; border: 3px solid var(--bark);
+  background: #fff url("../img/hole_closed.png") center 6px / 88px no-repeat;
+  color: var(--ink); font-size: 1rem; cursor: pointer; padding: 100px 0.3rem 0.4rem;
 }
 .hole:disabled { cursor: default; }
 .hole-chosen { border-color: var(--blue); border-width: 5px; }
-.hole-open { background: #8c7a69; }
-.hole-acorn { background: #E69F00; color: var(--ink); }
+.hole-open { background-image: url("../img/hole_open.png"); }
+.hole-acorn { background: #fff4d6 url("../img/acorn.png") center 24px / 44px no-repeat; }
 .hole-final { outline: 4px dashed var(--blue); outline-offset: 2px; }
 
 /* 影片頁：本地 MP4 */
 video { display: block; width: 100%; height: auto; background: #000; border-radius: 8px; margin: 1rem 0; }
+.play-head { display: flex; gap: 0.6rem; align-items: center; }
+.play-head img { width: 72px; height: auto; flex: none; }

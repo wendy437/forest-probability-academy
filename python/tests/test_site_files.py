@@ -285,3 +285,28 @@ def test_level4_removed():
     found = [p.relative_to(SITE_ROOT).as_posix() for p in SITE_ROOT.rglob("*")
              if p.suffix in (".htm", ".js") and "level4" in p.read_text(encoding="utf-8")]
     assert not found, f"仍有第 4 關的連結或資料：{found}"
+
+
+# ---------------- 角色與道具圖（本人提供 PNG，同名覆蓋即生效） ----------------
+CHARACTER_IMAGES = [
+    "owl_teacher", "owl_explain", "owl_happy", "squirrel", "squirrel_happy", "squirrel_sad",
+    "bear", "bear_happy", "bear_surprised", "fox", "fox_happy", "fox_surprised",
+    "hole_closed", "hole_open", "acorn", "cake", "honey_jar", "alarm", "blackboard",
+    "guest_rabbit", "guest_hedgehog", "guest_frog",
+    "sticker_1", "sticker_2", "sticker_3", "sticker_4", "sticker_5", "sticker_6",
+    "bg_forest", "title_banner",
+]
+
+
+@pytest.mark.parametrize("name", CHARACTER_IMAGES)
+def test_character_image_is_png(name):
+    """每張角色／道具圖都要是真正的 PNG（暫代圖或本人提供的正式圖）。"""
+    path = SITE_ROOT / "assets" / "img" / f"{name}.png"
+    assert path.is_file(), f"缺少 {path.name}"
+    assert path.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n", f"{path.name} 不是 PNG 檔"
+
+
+def test_pages_use_png_characters_not_old_svg():
+    """網頁引用的角色圖改為 PNG 檔名；舊的 SVG 暫代圖不再被引用。"""
+    used = [v for page in SITE_ROOT.rglob("*.htm") for (_, _, v) in parse(page).refs]
+    assert not [v for v in used if v.endswith(".svg")], "仍有網頁引用 SVG 角色圖"

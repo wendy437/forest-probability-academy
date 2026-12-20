@@ -15,8 +15,8 @@
 
 | 素材 | 來源 | 授權 | 備註 |
 |---|---|---|---|
-| 呼呼老師（`owl_teacher.svg`） | 本組原創（Claude Code 依本人描述以 SVG 基本圖形產生） | CC BY-NC 4.0 | 未參考任何既有卡通角色 |
-| 松鼠栗栗（`squirrel_lili.svg`，暫用） | 本組原創（Claude Code 以 SVG 基本圖形產生） | CC BY-NC 4.0 | 之後換成本人以 ChatGPT 生成的 PNG，屆時更新本列 |
+| 角色與道具暫代圖（`site/assets/img/` 30 張 PNG：owl_teacher、owl_explain、owl_happy、squirrel、squirrel_happy、squirrel_sad、bear、bear_happy、bear_surprised、fox、fox_happy、fox_surprised、hole_closed、hole_open、acorn、cake、honey_jar、alarm、blackboard、guest_rabbit、guest_hedgehog、guest_frog、sticker_1～6、bg_forest、title_banner） | 本組自製：Claude Code 以 R base graphics 畫的幾何圖形（`R/tools/placeholder_images.R`），圖上標示「暫代圖」 | CC BY-NC 4.0 | 之後由本人以 ChatGPT 生成的同名 PNG 覆蓋；屆時更新本列的工具、模型與授權 |
+| 舊暫代圖 `owl_teacher.svg`、`squirrel_lili.svg` | 本組自製（Claude Code 以 SVG 基本圖形產生） | CC BY-NC 4.0 | 網頁已不再引用；刪除須經本人同意（列在 todo_for_me） |
 | R 模擬圖（`r_level1_convergence.png`、`r_level1_coverage.png`） | 本組 R 程式產生（由 `R/figures/` 複製） | CC BY-NC 4.0 | |
 | 字型 | 使用者電腦的系統字型（微軟正黑體等），網站不附字型檔 | — | |
 | 音樂、音效、影片素材 | 無 | — | |

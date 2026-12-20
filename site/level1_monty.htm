@@ -21,7 +21,7 @@
   <!-- 故事 -->
   <section class="story" aria-labelledby="story-title">
     <h2 id="story-title" class="visually-hidden">故事</h2>
-    <img src="assets/img/squirrel_lili.svg" alt="松鼠栗栗抱著一顆橡果">
+    <img src="assets/img/squirrel.png" alt="松鼠栗栗">
     <p>松鼠栗栗把一顆橡果藏進 3 個樹洞的其中一個。你先選一個洞；知道答案的呼呼老師，會打開另外一個<strong>沒有橡果</strong>的洞給你看。接著老師問你：「要不要換到剩下那個洞？」</p>
   </section>
 
@@ -36,7 +36,7 @@
       <button class="btn" id="pre-btn" type="button">送出我的猜測</button>
     </p>
     <div class="owl-say" aria-live="polite">
-      <img src="assets/img/owl_teacher.svg" alt="呼呼老師">
+      <img src="assets/img/owl_teacher.png" alt="呼呼老師">
       <p id="pre-msg">先憑直覺猜一個數字，送出後就不能改囉，這樣才看得出直覺準不準。</p>
     </div>
   </section>
@@ -46,7 +46,10 @@
     <!-- 2. 親手玩一局 -->
     <section class="panel" id="play" aria-labelledby="play-title">
       <h2 id="play-title">② 親手玩一局</h2>
-      <p id="play-msg" aria-live="polite">選一個你覺得藏著橡果的樹洞。</p>
+      <div class="play-head">
+        <img id="play-squirrel" src="assets/img/squirrel.png" alt="松鼠栗栗的表情">
+        <p id="play-msg" aria-live="polite">選一個你覺得藏著橡果的樹洞。</p>
+      </div>
       <div class="holes" id="holes">
         <button class="hole" type="button" data-hole="0">樹洞 1</button>
         <button class="hole" type="button" data-hole="1">樹洞 2</button>
@@ -120,7 +123,7 @@
     <section class="panel" id="explain" aria-labelledby="explain-title">
       <h2 id="explain-title">⑤ 呼呼老師解釋</h2>
       <div class="owl-say">
-        <img src="assets/img/owl_teacher.svg" alt="呼呼老師">
+        <img src="assets/img/owl_explain.png" alt="呼呼老師拿著指示棒解說">
         <div>
           <p id="explain-pre"></p>
           <p><strong>不換：</strong>你一開始選中的機率是 1/3。老師後來開洞，並不會改變你「當初那一下」選對的機會，所以不換只贏 1/3。</p>
@@ -144,7 +147,7 @@
         <button class="btn" id="post-btn" type="button">送出答案</button>
       </p>
       <div class="owl-say" aria-live="polite">
-        <img src="assets/img/owl_teacher.svg" alt="呼呼老師">
+        <img id="post-owl" src="assets/img/owl_teacher.png" alt="呼呼老師">
         <p id="post-msg">想想看：第一次選錯的機率是多少？選錯時，換過去會不會一定贏？</p>
       </div>
     </section>

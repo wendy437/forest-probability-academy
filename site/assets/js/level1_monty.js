@@ -93,6 +93,7 @@
       b.textContent = "樹洞 " + (i + 1);
     });
     $("play-msg").textContent = "選一個你覺得藏著橡果的樹洞。";
+    $("play-squirrel").src = "assets/img/squirrel.png";
     $("play-choice").hidden = true;
     $("again-btn").hidden = true;
   }
@@ -113,6 +114,7 @@
     });
     $("play-msg").textContent = (didSwitch ? "你換到了樹洞 " : "你留在樹洞 ") + (finalHole + 1) +
       (win ? "，找到橡果了！" : "，可惜是空的。");
+    $("play-squirrel").src = win ? "assets/img/squirrel_happy.png" : "assets/img/squirrel_sad.png";
     $("play-choice").hidden = true;
     $("again-btn").hidden = false;
     $("play-tally").textContent = "你的紀錄：換洞 " + tally.sw + " 次、贏 " + tally.swWin +
@@ -217,6 +219,7 @@
     $("post-msg").textContent = "呼呼老師：正確答案是 80%（4/5）。第一次選錯的機率是 4/5，選錯時老師把其他空洞都打開，剩下那個一定是橡果。" +
       (close ? "你的答案 " + guess + "% 很接近，直覺進步了！"
              : "你的答案是 " + guess + "%，誤差倍數 " + (isNaN(ratio) ? "—" : ratio.toFixed(2)) + " 倍，可以回頭用上面的模擬試試 n = 5、k = 3。");
+    $("post-owl").src = close ? "assets/img/owl_happy.png" : "assets/img/owl_teacher.png";
     $("next").hidden = false;
   }
 
