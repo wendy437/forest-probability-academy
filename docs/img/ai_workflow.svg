@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640" role="img" aria-labelledby="ai-flow-title ai-flow-desc" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="15">
+  <title id="ai-flow-title">AI 協作流程圖</title>
+  <desc id="ai-flow-desc">左欄是 AI agent 六個步驟：Define 由本人定義需求，Plan 由 Claude Code 提出計畫，Review 由本人與 AI 審查，Code 由 Claude Code 實作，Test 執行 pytest、R 檢查與 sim-validation skill，Reflect 記錄修正與限制。右欄是本人的決策點：決定題目範圍、批准計畫、安裝套件或刪除檔案前先確認、試玩與判斷統計結論、push 與交件。每一步完成後 commit。測試失敗時回到 Code。</desc>
+  <defs>
+    <marker id="af-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f4d3a"/>
+    </marker>
+  </defs>
+  <rect width="720" height="640" fill="#fbf7ee"/>
+  <text x="40" y="34" font-weight="bold" fill="#1f4d3a">AI agent 步驟（Claude Code）</text>
+  <text x="430" y="34" font-weight="bold" fill="#D55E00">★ 本人決策點</text>
+
+  <!-- 六個步驟 -->
+  <g>
+    <rect x="40" y="50" width="330" height="62" rx="12" fill="#ffffff" stroke="#1f4d3a" stroke-width="3"/>
+    <text x="58" y="77" font-weight="bold" fill="#1f4d3a">Define　定義</text>
+    <text x="58" y="100" fill="#1d1d1d">需求、限制、驗收條件</text>
+    <line x1="205" y1="112" x2="205" y2="140" stroke="#1f4d3a" stroke-width="3" marker-end="url(#af-arrow)"/>
+
+    <rect x="40" y="143" width="330" height="62" rx="12" fill="#ffffff" stroke="#1f4d3a" stroke-width="3"/>
+    <text x="58" y="170" font-weight="bold" fill="#1f4d3a">Plan　規劃</text>
+    <text x="58" y="193" fill="#1d1d1d">docs/PLAN.md、步驟與測試清單</text>
+    <line x1="205" y1="205" x2="205" y2="233" stroke="#1f4d3a" stroke-width="3" marker-end="url(#af-arrow)"/>
+
+    <rect x="40" y="236" width="330" height="62" rx="12" fill="#ffffff" stroke="#1f4d3a" stroke-width="3"/>
+    <text x="58" y="263" font-weight="bold" fill="#1f4d3a">Review　審查</text>
+    <text x="58" y="286" fill="#1d1d1d">Claude 對話審查、對照課程指引</text>
+    <line x1="205" y1="298" x2="205" y2="326" stroke="#1f4d3a" stroke-width="3" marker-end="url(#af-arrow)"/>
+
+    <rect x="40" y="329" width="330" height="62" rx="12" fill="#ffffff" stroke="#0072B2" stroke-width="3"/>
+    <text x="58" y="356" font-weight="bold" fill="#0072B2">Code　實作</text>
+    <text x="58" y="379" fill="#1d1d1d">R 模擬、Python 驗證、網站</text>
+    <line x1="205" y1="391" x2="205" y2="419" stroke="#1f4d3a" stroke-width="3" marker-end="url(#af-arrow)"/>
+
+    <rect x="40" y="422" width="330" height="80" rx="12" fill="#ffffff" stroke="#0072B2" stroke-width="3"/>
+    <text x="58" y="449" font-weight="bold" fill="#0072B2">Test　測試</text>
+    <text x="58" y="472" fill="#1d1d1d">pytest＋node、R stopifnot</text>
+    <text x="58" y="493" fill="#1d1d1d">sim-validation skill（失敗即停）</text>
+    <line x1="205" y1="502" x2="205" y2="530" stroke="#1f4d3a" stroke-width="3" marker-end="url(#af-arrow)"/>
+
+    <rect x="40" y="533" width="330" height="62" rx="12" fill="#ffffff" stroke="#1f4d3a" stroke-width="3"/>
+    <text x="58" y="560" font-weight="bold" fill="#1f4d3a">Reflect　反思</text>
+    <text x="58" y="583" fill="#1d1d1d">debug_log、test_report、限制</text>
+  </g>
+
+  <!-- 測試失敗回到 Code -->
+  <path d="M40,462 C10,462 10,360 38,360" fill="none" stroke="#9a3412" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#af-arrow)"/>
+  <text x="4" y="418" fill="#9a3412" font-size="13" transform="rotate(-90 14 418)">失敗→修正</text>
+
+  <!-- 決策點 -->
+  <g font-size="14">
+    <rect x="430" y="55" width="260" height="52" rx="10" fill="#fff1e6" stroke="#D55E00" stroke-width="2"/>
+    <text x="444" y="78" fill="#1d1d1d">題目、範圍、技術限制</text>
+    <text x="444" y="98" fill="#555555">（由本人訂定）</text>
+    <line x1="370" y1="81" x2="428" y2="81" stroke="#D55E00" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <rect x="430" y="148" width="260" height="52" rx="10" fill="#fff1e6" stroke="#D55E00" stroke-width="2"/>
+    <text x="444" y="171" fill="#1d1d1d">批准計畫、待決事項</text>
+    <text x="444" y="191" fill="#555555">（meeting_notes 決策日誌）</text>
+    <line x1="370" y1="174" x2="428" y2="174" stroke="#D55E00" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <rect x="430" y="241" width="260" height="52" rx="10" fill="#fff1e6" stroke="#D55E00" stroke-width="2"/>
+    <text x="444" y="264" fill="#1d1d1d">採納或拒絕審查意見</text>
+    <text x="444" y="284" fill="#555555">（AIReview）</text>
+    <line x1="370" y1="267" x2="428" y2="267" stroke="#D55E00" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <rect x="430" y="334" width="260" height="52" rx="10" fill="#fff1e6" stroke="#D55E00" stroke-width="2"/>
+    <text x="444" y="357" fill="#1d1d1d">安裝套件、刪除檔案、網路</text>
+    <text x="444" y="377" fill="#555555">（AI 執行前先問本人）</text>
+    <line x1="370" y1="360" x2="428" y2="360" stroke="#D55E00" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <rect x="430" y="436" width="260" height="52" rx="10" fill="#fff1e6" stroke="#D55E00" stroke-width="2"/>
+    <text x="444" y="459" fill="#1d1d1d">試玩回饋、統計結論判斷</text>
+    <text x="444" y="479" fill="#555555">（vibe coding、skill 結論）</text>
+    <line x1="370" y1="462" x2="428" y2="462" stroke="#D55E00" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <rect x="430" y="538" width="260" height="52" rx="10" fill="#fff1e6" stroke="#D55E00" stroke-width="2"/>
+    <text x="444" y="561" fill="#1d1d1d">push、交件、人類判斷欄</text>
+    <text x="444" y="581" fill="#555555">（由本人執行與填寫）</text>
+    <line x1="370" y1="564" x2="428" y2="564" stroke="#D55E00" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+  <text x="40" y="625" fill="#555555" font-size="13">每一步完成後 commit（前綴 feat:、test:、fix:、docs:、chore:、reflect:、vibe:、release:）</text>
+</svg>

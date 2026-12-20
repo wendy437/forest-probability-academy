@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末專題要求對照清單（requirements checklist）｜森林機率學院</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.htm">森林機率學院</a>
+    <nav><a href="../game.htm">關卡</a><a href="../docs/index.htm">文件</a><a href="../summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc-page">
+<p class="doc-source">原始檔：<code>docs/requirements_checklist.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
+<h1 id="期末專題要求對照清單-requirements-checklist">期末專題要求對照清單（requirements checklist）</h1>
+<blockquote>
+<p>115-1 程式設計與統計軟體　期末專題　第 05 組（一人一組；2026-12-18 由第 07 組改編）
+依據：《115 學年度第 1 學期 程式設計與統計軟體 分組期末報告指引》v1.1（2026-11-12）
+來源：https://infostat.nccu.edu.tw/StatSoft115/doc/115-1_StatSoft_FinalProject_Guidelines_v1.1.pdf
+讀取日期：2026-12-17（PDF 本身不放進 repo）
+本檔版本：v1.2（對照 PLAN.md v1.1；2026-12-20 更新：組別改為 G05、教師 12/19 本地檔案公告、第 4 關不做）</p>
+</blockquote>
+<p><strong>狀態說明</strong></p>
+<table>
+<thead>
+<tr>
+<th>符號</th>
+<th>意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✅</td>
+<td>已完成（文件類為初版，之後仍會隨階段更新）</td>
+</tr>
+<tr>
+<td>🟡</td>
+<td>PLAN v1.0 已規劃，尚未實作（G-xx 指第 C 節的修訂建議，已全部採納）</td>
+</tr>
+<tr>
+<td>👤</td>
+<td>由組員自行製作（報告、簡報、影片等），網站只預留連結</td>
+</tr>
+<tr>
+<td>🔒</td>
+<td>私密資料，只交教師私密收件區，不進 repo、網站或外部 AI</td>
+</tr>
+<tr>
+<td>❓</td>
+<td>仍需向教師確認</td>
+</tr>
+<tr>
+<td>⚪</td>
+<td>不適用本組，或屬教師端事項</td>
+</tr>
+</tbody>
+</table>
+<p><strong>組別代號</strong>：指引範例為 G03，本組為 <strong>G05</strong>（2026-12-18 教師重新編組，原為 G05）；下文路徑一律以 <code>G05/</code> 表示交件成果包根目錄。第 C 節為 12/17 的審查紀錄，保留當時寫的 G05。</p>
+<p><strong>教師補充公告（2026-12-19 課程 FB）</strong>：成果影片 MP4 必須上傳到課程伺服器，網頁要有本地端影片連結（雲端連結可保留，但不能只有雲端）；簡報、書面報告與其他附件也都要上傳並提供本地端連結；繳交前確認所有連結可開啟。下表與指引原文不同之處以此公告為準，標記「📢」。</p>
+<hr>
+<h2 id="A-逐條要求對照">A. 逐條要求對照</h2>
+<h3 id="封面頁-本次任務與課程安排-第-1-頁">封面頁：本次任務與課程安排（第 1 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00-1</td>
+<td>「完成可操作、可驗證、可重現的作品」</td>
+<td>三關互動網站＋R 模擬＋Python 獨立驗證＋pytest</td>
+<td><code>site/</code>、<code>R/</code>、<code>python/</code></td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>00-2</td>
+<td>「規劃 R、Python 與 AI 的工作分工，並保留討論、決策、測試及修正證據」</td>
+<td>PLAN 分工表、決策紀錄、ai_log、測試報告、除錯紀錄</td>
+<td><code>docs/PLAN.md</code>、<code>docs/ai_log.md</code></td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>00-3</td>
+<td>「以組別/index.htm 整合連結」</td>
+<td>成果包根目錄 <code>G05/index.htm</code></td>
+<td>打包流程（G-02）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>00-4</td>
+<td>「影片上傳教師指定 Google 雲端硬碟」；📢 12/19 公告：MP4 須上傳課程伺服器並有本地連結</td>
+<td>MP4 放 <code>G05/media/G05_Video.mp4</code>，影片頁直接播放；雲端連結當補充</td>
+<td><code>G05/media/</code>；交件模式測試</td>
+<td>👤（影片）／🟡（網頁與測試已完成）</td>
+</tr>
+<tr>
+<td>00-5</td>
+<td>「上傳位置、互評網址與必要帳密由教師另行提供；帳密不得放入公開作品」</td>
+<td>不在 repo 存任何帳密；<code>test_no_secrets.py</code> 掃描</td>
+<td><code>python/tests/test_no_secrets.py</code></td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<h3 id="01-專題範圍與最低要求-第-3-頁">01 專題範圍與最低要求（第 3 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01-1</td>
+<td>「主題必須以機率統計或程式設計為核心，並有可說明的數理推理」</td>
+<td>三個機率問題的推導</td>
+<td>PLAN 第 2 節；報告</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>01-2</td>
+<td>「即使成果是網頁或遊戲，也須用資料、模擬或測試回答一項明確問題」</td>
+<td>主軸問題需改寫成一句可檢驗問題</td>
+<td>提案（G-10、G-11）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>01-3</td>
+<td>遊戲與教育的合格核心：「機率或數理機制、演算法、測試情境、學習或策略成效評估」；避免「只有動畫、美術、題庫或聊天介面」</td>
+<td>機制、演算法、測試情境已規劃；學習成效以每關前後測＋試用紀錄評估（描述性）</td>
+<td>G-10</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>01-4</td>
+<td>R 與 Python「兩種語言各完成至少一項實質任務；說明輸入、輸出及銜接方式」</td>
+<td>R 模擬 → csv → Python 精確值交叉驗證；需畫出銜接流程圖</td>
+<td>PLAN 第 4 節；README</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>01-5</td>
+<td>AI agent workflow「至少一條規劃、審查、實作、測試、修正的完整流程；標出人工決策點與產出證據」</td>
+<td>commit 前綴對應；agent_workflow 標示人工決策點</td>
+<td><code>docs/agent_workflow.md</code>（G-12）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>01-6</td>
+<td>AI skill「至少一項可重用技能文件與兩次使用案例，含適用情境、輸入輸出、步驟、限制及測試；不能只把一段提示命名為 skill」</td>
+<td><code>sim-validation</code>，三個案例（一般、邊界、異常）；需補必要欄位與腳本</td>
+<td><code>.claude/skills/sim-validation/</code>（G-13）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>01-7</td>
+<td>Vibe Coding「至少一次以自然語言迭代原型，保留需求、生成版本、人工修改及測試前後差異」</td>
+<td>第 1 關網頁迭代；需補「人工修改」「測試前後」欄位</td>
+<td><code>docs/vibe_coding.md</code></td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>01-8</td>
+<td>GitHub repo「持續版本管理、README、資料來源、環境設定、測試與固定交件版本；所有人均有可查核貢獻」</td>
+<td>公開 repo、README、renv、requirements、pytest、<code>final-v1.0</code></td>
+<td>repo</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>01-9</td>
+<td>「提案須同時交代使用者與動機、統計問題、資料或模擬設計、最小可用成果、成功指標與完成範圍」；「1 人組可縮小功能與測試場景」</td>
+<td>依附錄 A 撰寫提案（階段 1）</td>
+<td><code>docs/proposal.md</code>（G-11）</td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02-從痛點形成可完成的提案-第-4-頁">02 從痛點形成可完成的提案（第 4 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02-1</td>
+<td>「先寫自己的理解和初步假設，再請 AI 協助」；「不要一開始就要求 AI 代寫整份專題」</td>
+<td>ai_log 新增「原先想法」欄；你的原始需求已在第 1 筆</td>
+<td><code>docs/ai_log.md</code>（G-07）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>02-2</td>
+<td>觀察：「誰在何時遇到什麼困難？」保存「不含身分資料的觀察摘要」</td>
+<td>以公開資訊說明機率直覺常見迷思（需引用可信來源）</td>
+<td>提案</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>02-3</td>
+<td>定義：「用一句可檢驗的問題描述目標」</td>
+<td>PLAN 第 0 節研究問題</td>
+<td>提案</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>02-4</td>
+<td>找方法：「至少比較兩種解法，其中一種為簡單基準；說明為何選這個方案」</td>
+<td>方案比較表（如：靜態公式說明 vs 互動模擬＋解釋；純模擬 vs 精確計算）</td>
+<td>提案（G-10）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>02-5</td>
+<td>找資料：「資料清單或模擬設計」</td>
+<td>模擬設計</td>
+<td><code>docs/data_notes.md</code></td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>02-6</td>
+<td>定義成功：「選定可衡量指標，寫清楚比較對象、條件、單位和合理門檻」</td>
+<td>計算正確性門檻 ±4·SE；學習成效指標：後測誤差倍數 ≤ 1.25</td>
+<td>提案（G-10）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>02-7</td>
+<td>控制範圍：「必做、可選、不做清單」</td>
+<td>必做第 1–3 關＋交件文件；第 4 關原為可選，2026-12-20 決定不做；不做清單見 PLAN 第 0 節</td>
+<td>提案（G-11）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>02-8</td>
+<td>提案核定：「一至兩頁提案，格式見第 21 頁」</td>
+<td>依附錄 A 撰寫</td>
+<td><code>docs/proposal.md</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>02-9</td>
+<td>提案前的五個自問</td>
+<td>寫進提案</td>
+<td><code>docs/proposal.md</code></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h3 id="03-04-主題發想-第-5-6-頁">03、04 主題發想（第 5–6 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04-1</td>
+<td>「用自製角色……不要挪用知名漫畫、遊戲角色或音樂」</td>
+<td>三個角色（呼呼老師、栗栗、蜜蜜）；開發中 SVG 暫代，之後換成本人以 ChatGPT 生成的 PNG；網站不使用音樂</td>
+<td><code>site/assets/img/</code>、授權清單</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>04-2</td>
+<td>「以大量重複模擬估計勝率……對照小型可枚舉情境的正確答案」</td>
+<td>Python 窮舉（蒙提霍爾 n = 3…7、生日 d = 4）</td>
+<td><code>python/forest_prob/</code></td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<p>（其餘為選題範例，無強制要求。）</p>
+<h3 id="05-資料蒐集-整合與統計品質-第-7-頁">05 資料蒐集、整合與統計品質（第 7 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>05-1</td>
+<td>「模擬、遊戲與教育工具依提案核定的參數來源、至少 2 種測試情境、模擬輸出及試用紀錄評量」</td>
+<td>情境 ≥ 2；參數來源寫入 data_notes；試用紀錄實際發生後填寫</td>
+<td>data_notes（G-08）、試用紀錄（G-10）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>05-2</td>
+<td>「合成資料需標示生成規則及用途」</td>
+<td>模擬資料標示生成規則</td>
+<td><code>docs/data_notes.md</code></td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>05-3</td>
+<td>來源與權利：「提供者、網址或取得方式、下載日期、版本、授權及可否重新散布」</td>
+<td>提供者＝本組程式；版本＝commit；授權＝repo 授權</td>
+<td>data_notes（G-08）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>05-4</td>
+<td>蒐集與樣本：「母體、分析單位、期間、抽樣或招募方式、納入排除條件、樣本數與偏差」</td>
+<td>母體＝模型假設；分析單位＝一次試驗；樣本數＝N；試用者招募方式另記</td>
+<td>data_notes（G-08）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>05-5</td>
+<td>資料字典：「欄位定義、型態、單位、編碼、缺失值規則及敏感性」</td>
+<td>欄位字典已規劃；需補編碼、缺失值規則、敏感性</td>
+<td>data_notes</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>05-6</td>
+<td>整合方式：「連接鍵……去重與未配對比例」</td>
+<td>R 與 Python 以 level＋scenario＋參數為連接鍵，報告未配對列數</td>
+<td>data_notes（G-08）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>05-7</td>
+<td>品質紀錄：「缺失、異常值、清理前後列數及原因；原始資料唯讀，清理用程式重跑」</td>
+<td>模擬輸出由程式重跑產生；記錄列數與檢查結果</td>
+<td>data_notes（G-08）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>05-8</td>
+<td>統計分析至少交代：問題與變數、方法與假設、「證據與不確定性：呈現樣本數、效果量、區間或模擬誤差」、模型驗證、結論與限制</td>
+<td>SE、95% CI、收斂圖、假設與限制</td>
+<td>about 頁、data_notes、報告</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>05-9</td>
+<td>「採用探索分析後形成的新假說，應標示為探索發現」</td>
+<td>試用結果若有新發現，標示為探索性</td>
+<td>報告</td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<h3 id="06-AI-協作流程與可重用技能-第-8-頁">06 AI 協作流程與可重用技能（第 8 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06-1</td>
+<td>階段：Define、Plan、Review、Code、Test、Reflect</td>
+<td>6 個階段，commit 前綴含 <code>define:</code>、<code>reflect:</code></td>
+<td><code>docs/agent_workflow.md</code>（G-12）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>06-2</td>
+<td>Define：「原始想法、需求文件」</td>
+<td>你的原始需求（第 1 筆）＋提案</td>
+<td>ai_log、proposal</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>06-3</td>
+<td>Plan：「流程圖、輸入輸出、依賴關係」</td>
+<td>流程圖 SVG</td>
+<td>網站 AI 協作區、docs（G-12）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>06-4</td>
+<td>Review：「學生審核 AI 計畫，檢查方法、資料權利、費用與可行性」；「接受或修改理由」</td>
+<td>ai_log 採納／拒絕欄；AIReview</td>
+<td>ai_log、AIReview</td>
+<td>✅（規劃階段已有）／🟡</td>
+</tr>
+<tr>
+<td>06-5</td>
+<td>Code：「prompt、版本、修改前後」</td>
+<td>ai_log＋commit 對照</td>
+<td>ai_log、agent_workflow</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>06-6</td>
+<td>Test：「預期值、實際值與測試結果」</td>
+<td>測試報告表</td>
+<td><code>docs/test_report.md</code>（G-14）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>06-7</td>
+<td>Reflect：「修正紀錄、通過條件、反思」</td>
+<td>每切片結束寫反思</td>
+<td>agent_workflow（G-12）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>06-8</td>
+<td>SKILL.md 須含：「名稱與用途、使用時機、輸入欄位、執行步驟、輸出格式、禁止事項、驗證方式與失敗處理」；「另提供所需腳本或範例，說明放置位置與實際啟用方法」</td>
+<td>補齊欄位；腳本＝<code>python/cross_validate.py</code>；範例＝fixtures</td>
+<td>SKILL.md（G-13）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>06-9</td>
+<td>「至少以兩組不同輸入執行同一技能，包含一個邊界或異常案例」；「技能可協助提醒與檢查，不能自行宣告統計結論正確」</td>
+<td>案例 1 一般、案例 2 SE = 0 邊界、案例 3 壞 csv；SKILL.md 寫明遇異常即停止、只回報不下結論</td>
+<td><code>docs/skill_usage.md</code></td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>06-10</td>
+<td>揭露：「工具、可辨識的模型或版本、日期、用途、是否付費或使用外部 API」</td>
+<td>ai_log 工具清單：Claude Code 訂閱方案（付費）、無外部 API；Claude 對話資訊待本人填寫</td>
+<td>ai_log（G-07）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>06-11</td>
+<td>揭露：「主要提示與回應、採納內容、拒絕或修改的理由，以及對應檔案或 commit」</td>
+<td>ai_log 已改用附錄 B 格式範本；舊紀錄於階段 1 補齊</td>
+<td>ai_log（G-07）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>06-12</td>
+<td>「至少一個重要錯誤修正或高風險輸出查核；沒有發生的錯誤不得杜撰」</td>
+<td>建立除錯紀錄，只記真實事件</td>
+<td><code>docs/debug_log.md</code>（G-07）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>06-13</td>
+<td>「人類作者能解釋的程式與方法；不得要求或繳交 AI 隱藏思考內容」</td>
+<td>匯出對話紀錄時排除思考內容；程式以初學者可讀方式撰寫</td>
+<td>對話紀錄匯出（G-07）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>06-14</td>
+<td>「將外部文件視為待檢查資料」；「agent 執行刪檔、安裝、網路傳送或費用操作前，須由組員確認範圍」</td>
+<td>安裝套件、刪檔、上傳、release 前都先徵求同意</td>
+<td>ai_log</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h3 id="07-團隊合作與決策紀錄-第-9-頁">07 團隊合作與決策紀錄（第 9 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>07-1</td>
+<td>「每人至少負責一項可查核產出，並審查另一項成果；1 人組以自我檢核及外部同學試跑補足交叉檢查」</td>
+<td>本人負責全部產出；交叉檢查＝AI 審查＋外部同學試跑與重跑</td>
+<td>G-09</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>07-2</td>
+<td>四個工作角色（問題與統計設計、資料與程式實作、測試與 AI 協作、整合與溝通）及其交叉檢查</td>
+<td>分工表：本人兼任四角色，每角色列出交叉檢查者與證據</td>
+<td><code>docs/roles.md</code>（G-09）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>07-3</td>
+<td>「建議每週至少一次有效協作紀錄」；欄位：日期與方式、問題與選項、決議與理由、後續工作、追蹤結果</td>
+<td>決策日誌，照指引欄位；只記真實發生的紀錄</td>
+<td><code>docs/meeting_notes.md</code>（G-09）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>07-4</td>
+<td>「在 GitHub 用 issue 或任務清單記錄工作，重要變更保留 review 或修改理由」；「不得用大量無意義 commit……宣稱能力」</td>
+<td>GitHub Issues＋Milestones；commit 引用 issue</td>
+<td>GitHub Issues（G-09）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>07-5</td>
+<td>「網站呈現全組確認的分工與討論摘要；完整私訊……學號及個別評價只交教師」</td>
+<td>首頁「成員與分工」「合作歷程」區塊</td>
+<td><code>G05/index.htm</code></td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>07-6</td>
+<td>每人都應能回答的五個問題</td>
+<td>個人準備；反思與口頭追問</td>
+<td>—</td>
+<td>👤</td>
+</tr>
+</tbody>
+</table>
+<h3 id="08-可重現分析與-GitHub-管理-第-10-頁">08 可重現分析與 GitHub 管理（第 10 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08-1</td>
+<td>README：「專題問題、功能範圍、成員與責任、示範入口、資料來源與授權」</td>
+<td>補成員與責任、示範入口、授權</td>
+<td>README（G-15）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>08-2</td>
+<td>README：「作業系統及 R/Python 版本、環境建立方式、安裝與執行順序」</td>
+<td>Windows 11、R 4.3.3、Python 3.10；renv、venv</td>
+<td>README</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>08-3</td>
+<td>README：「最小示例的輸入、預期輸出、圖表或數值容差，以及大致執行時間」</td>
+<td>例：<code>Rscript level1_monty.R</code> → 換洞 ≈ 0.667 ± 4·SE，約 N 秒</td>
+<td>README（G-15）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>08-4</td>
+<td>README：「完整重跑方式、需要網路或 API 的步驟、成本與使用限制、離線備援」</td>
+<td>不需網路或 API；網站可離線開啟</td>
+<td>README（G-15）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>08-5</td>
+<td>README：「已知問題、測試方法、資料不能公開時的取得程序與合成示例」</td>
+<td>已知問題、pytest 指令；無受限資料</td>
+<td>README（G-15）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>08-6</td>
+<td>R：「保存 renv.lock 及必要啟動檔，記錄 R 版本與 sessionInfo；說明 renv::restore()與執行入口」</td>
+<td><code>R/renv.lock</code>、<code>R/.Rprofile</code>、<code>R/session_info.txt</code>、<code>run_all.R</code></td>
+<td><code>R/</code></td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>08-7</td>
+<td>Python：「建立虛擬環境，保存版本明確的 requirements.txt……不要上傳整個.venv」</td>
+<td><code>python -m venv .venv</code>；<code>.venv/</code> 列入 .gitignore</td>
+<td>README、.gitignore（G-15）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>08-8</td>
+<td>路徑與亂數：「以專案相對路徑讀寫；記錄種子、模擬次數及亂數方法。跨語言相同種子不保證相同序列」</td>
+<td>種子與 N 已規劃；補記 R <code>RNGkind()</code>、Python MT19937、JS <code>Math.random</code> 無法設種子</td>
+<td>data_notes（G-08）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>08-9</td>
+<td>資料快照：「記錄版本、下載日及雜湊或檔案識別」</td>
+<td>模擬輸出 csv 記 SHA-256 與產生它的 commit</td>
+<td>data_notes（G-08）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>08-10</td>
+<td>交件版本：「建立 final-v1.0 標籤或 release，記下 commit SHA，交同版 ZIP；修正另開版本與變更紀錄」</td>
+<td>候選版 <code>rc1</code>（12/20）、交件版 <code>final-v1.0</code>；修正版 <code>final-v1.1</code> 並寫 CHANGELOG</td>
+<td>G-06</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>08-11</td>
+<td>「將.env、憑證、個資及暫存檔列入.gitignore，另提供不含密碼的.env.example。檢查 Git 歷史」；程式、報告、資料與素材分別確認授權</td>
+<td><code>.env.example</code>、LICENSE、<code>docs/licenses.md</code>、交件前 Git 歷史掃描</td>
+<td>G-15</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>08-12</td>
+<td>「大型影片放雲端，repo 保留穩定連結」；📢 12/19 公告：成果包內也要有 MP4</td>
+<td>MP4 不進 git（<code>.gitignore</code>）但放進成果包 <code>media/</code> 並列入 manifest（含 SHA-256）；雲端連結當補充</td>
+<td><code>.gitignore</code>、<code>G05/media/</code>、manifest</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>08-13</td>
+<td>獨立重跑驗收：「由非主要作者以全新資料夾下載固定版本……記錄測試者、日期、環境、版本、指令、結果與失敗修正」</td>
+<td>邀請外部同學重跑</td>
+<td><code>docs/rerun_log.md</code>（G-09）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>08-14</td>
+<td>「分別說明確定性步驟與無法完全一致的步驟」</td>
+<td>R、Python 為確定性；網站即時模擬不可重現</td>
+<td>data_notes（G-08）</td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<h3 id="09-測試-正確性與驗收-第-11-頁">09 測試、正確性與驗收（第 11 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09-1</td>
+<td>資料：「欄位、型態、缺失、重複鍵、範圍及合併列數」</td>
+<td>csv 欄位與範圍檢查；需補重複鍵檢查</td>
+<td>test_cross_validation</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>09-2</td>
+<td>計算：「用手算、已知答案或獨立方法驗證核心函數」</td>
+<td>精確分數、窮舉、容斥原理</td>
+<td>pytest</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>09-3</td>
+<td>邊界：「正常、空值、極端值、非法輸入及錯誤訊息」</td>
+<td>pytest 邊界與異常；網站防呆</td>
+<td>pytest、網站手動測試</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>09-4</td>
+<td>統計：「方法假設、偏差、資料洩漏、區間與模擬誤差」；例：「涵蓋率是否隨重複次數穩定」</td>
+<td>第 1–3 關涵蓋率實驗（M = 1,000）</td>
+<td>R 腳本（G-14）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>09-5</td>
+<td>系統：「核心操作、權限、連結、不同裝置及服務失效」</td>
+<td>連結檢查、手機與桌機測試</td>
+<td>test_site_files、手動測試</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>09-6</td>
+<td>使用者：「由他人按說明操作，記錄困惑與完成情況」</td>
+<td>3–5 位試用者（人選待定，實際發生後記錄）</td>
+<td><code>docs/user_testing.md</code>（G-10）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>09-7</td>
+<td>「至少一個核心計算有獨立答案或交叉檢核；至少包含正常、邊界及失敗情境」</td>
+<td>Python 交叉驗證 R</td>
+<td>cross_validation.csv</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>09-8</td>
+<td>「有基準方法或原流程，可比較時間、錯誤、準確度或學習目標達成情形」</td>
+<td>基準：常見直覺答案；方案比較見提案</td>
+<td>G-10</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>09-9</td>
+<td>「主要結果可由程式重建；模型或模擬報告設定、重複次數與合理容差」</td>
+<td>run_all.R、種子、N、±4·SE</td>
+<td>data_notes</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>09-10</td>
+<td>「重要 AI 輸出經人類審查；真實修正至少保存一筆，未發現錯誤可改交查核過程」</td>
+<td>除錯紀錄</td>
+<td><code>docs/debug_log.md</code>（G-07）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>09-11</td>
+<td>測試紀錄表格式：「測試編號、輸入與預期、實際結果與證據、判定與處理」（T01、T02…）</td>
+<td>依格式寫測試報告</td>
+<td><code>docs/test_report.md</code>（G-14）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>09-12</td>
+<td>「不要把 AI 自己說『已通過』當作測試結果」；預期值由定義、理論或獨立計算決定；不同亂數演算法「以分布特性、統計誤差與容差比較」</td>
+<td>測試報告附實際執行輸出；預期值來自理論</td>
+<td>test_report</td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-成果網站與-index-htm-第-12-頁">10 成果網站與 index.htm（第 12 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10-1</td>
+<td>「每組以教師提供的網頁樣版製作『組別/index.htm』」</td>
+<td>教師 12/17 課堂說明未規定設計；自行設計，含 8 個區塊</td>
+<td><code>G05/index.htm</code>（G-03）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>10-2</td>
+<td>「檔名須為 index.htm，使用 UTF-8 編碼及相對路徑」</td>
+<td>已規劃</td>
+<td>test_site_files</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>10-3</td>
+<td>專題摘要：「組別、題目、使用者、痛點、方法、主要成果與限制；摘要約 150 至 250 字」</td>
+<td>首頁卡片＋內頁</td>
+<td><code>G05/index.htm</code>（G-03）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>10-4</td>
+<td>成員與分工：「成員姓名或經核准的公開署名、負責項目、對應成果與審查人」</td>
+<td>首頁卡片；公開署名：許伃萱</td>
+<td>同上</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>10-5</td>
+<td>作品展示：「可操作原型或固定示例、操作說明、主要圖表與測試摘要」</td>
+<td>遊戲入口＋操作說明＋R 圖＋測試摘要</td>
+<td>同上</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>10-6</td>
+<td>報告與媒體：「Word/PDF 報告、PPTX/PDF 簡報、影片雲端連結、字幕或文字稿」；📢 全部要有本地連結</td>
+<td>首頁「報告與媒體」卡片全部連到成果包內的本地檔案；影片頁直接播放 MP4，雲端連結為補充；測試檢查首頁有每個交件檔的本地連結</td>
+<td><code>G05/index.htm</code>、<code>G05/media/G05_Video_Link.htm</code></td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>10-7</td>
+<td>程式與資料：「GitHub repo、交件版本與 commit、README、資料來源、字典與授權」</td>
+<td>首頁卡片以本地的重現步驟、資料說明為主，GitHub repo 為補充</td>
+<td>同上</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>10-8</td>
+<td>合作歷程：「會議日期、方式、討論內容、決議、版本變化及分工紀錄」</td>
+<td>首頁卡片；連到決策日誌、CHANGELOG</td>
+<td>同上（G-09）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>10-9</td>
+<td>AI 協作：「工具清單、流程圖、技能文件、公開對話紀錄、人為決策、驗證與修正」</td>
+<td>首頁卡片＋內頁</td>
+<td>同上（G-07、G-12）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>10-10</td>
+<td>公開與引用：「引用來源、素材授權、公開範圍、更新日期及已知問題」</td>
+<td>首頁卡片＋內頁</td>
+<td>同上（G-15）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>10-11</td>
+<td>「對話紀錄……去識別化，提供可閱讀的 HTML、PDF 或文字檔；不要只放需登入 AI 帳號的分享連結」；「公開版註明刪節範圍與原因」</td>
+<td>匯出 Claude Code 對話紀錄 → 去識別 → 轉 HTML</td>
+<td><code>G05/docs/</code>（G-07）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>10-12</td>
+<td>「解壓縮後直接開啟 index.htm，核對每個相對連結；上傳到教師主機後再測一次」</td>
+<td>自動測試＋上傳後人工複測</td>
+<td>test_site_files、test_report</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>10-13a</td>
+<td>📢 12/19 公告：「繳交前確認所有連結可開啟」</td>
+<td>本地連結：交件模式測試自動檢查；外部連結：<code>python/list_external_links.py</code> 列出後人工逐一點開，記在 <code>final_check.md</code></td>
+<td>測試、<code>final_check.md</code></td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>10-13</td>
+<td>「以另一個帳號測試雲端影片與文件權限，不使用編輯連結當觀看連結」</td>
+<td>交件前人工檢查</td>
+<td>test_report</td>
+<td>👤</td>
+</tr>
+<tr>
+<td>10-14</td>
+<td>「手機與一般桌面瀏覽器皆可閱讀；圖片有替代文字，連結文字能辨識目的」</td>
+<td>RWD 已規劃；需補 alt 文字與連結文字檢查</td>
+<td>test_site_files（G-16）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>10-15</td>
+<td>「學生須交完整靜態首頁與資源檔」</td>
+<td>純靜態網站</td>
+<td><code>G05/</code></td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-書面報告與-PPT-第-13-頁">11 書面報告與 PPT（第 13 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11-1</td>
+<td>報告「建議正文 8 至 12 頁……交可編輯 Word 與同版 PDF」；章節依序：摘要、動機與問題、資料蒐集、方法與假設、系統流程、結果、測試與 AI 驗證、限制與反思、分工、參考資料</td>
+<td>組員製作；我可提供數據、圖表與章節素材</td>
+<td><code>G05/report/G05_Report.docx</code>、<code>.pdf</code></td>
+<td>👤</td>
+</tr>
+<tr>
+<td>11-2</td>
+<td>「每張圖表標明編號、變數、單位、樣本數、資料期間與來源」</td>
+<td>R 收斂圖的標題或說明含 N、單位、來源</td>
+<td><code>R/figures/</code>（G-16）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>11-3</td>
+<td>「附錄連結資料字典、測試、prompt 及版本」</td>
+<td>報告附錄連到 <code>G05/docs/</code></td>
+<td>報告</td>
+<td>👤</td>
+</tr>
+<tr>
+<td>11-4</td>
+<td>簡報「建議 10 至 14 張主投影片」；交 PPTX 與 PDF</td>
+<td>組員製作</td>
+<td><code>G05/slides/G05_Slides.pptx</code>、<code>.pdf</code></td>
+<td>👤</td>
+</tr>
+<tr>
+<td>11-5</td>
+<td>「高對比、不只靠紅綠色區分……圖片與圖表註明來源，新增替代文字」</td>
+<td>網站與 R 圖採用色盲友善配色</td>
+<td>網站、R 圖（G-16）</td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-專題影片-第-14-頁">12 專題影片（第 14 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12-1</td>
+<td>「5 至 7 分鐘成果影片，以 MP4 上傳教師指定 Google 雲端硬碟」；📢 12/19 公告：MP4 也要上傳課程伺服器</td>
+<td>組員製作；MP4 放 <code>site/media/G05_Video.mp4</code> 隨成果包上傳，雲端連結可保留</td>
+<td>本地 MP4＋雲端（補充）</td>
+<td>👤</td>
+</tr>
+<tr>
+<td>12-2</td>
+<td>「提供校對過的中文字幕……另交文字稿或 SRT 字幕檔」</td>
+<td>組員製作；網站預留位置</td>
+<td><code>G05/media/</code>（G-17）</td>
+<td>👤</td>
+</tr>
+<tr>
+<td>12-3</td>
+<td>「AI 配音、生成影像或素材需揭露」；「片尾列參考、素材授權及 AI 使用摘要」</td>
+<td>網站提供可引用的 AI 使用摘要</td>
+<td>AI 協作區塊</td>
+<td>👤</td>
+</tr>
+<tr>
+<td>12-4</td>
+<td>「錄影前關閉通知，隱藏密碼、學號、個資及帳號選單」</td>
+<td>組員注意</td>
+<td>—</td>
+<td>👤</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-學術倫理-個資與公開同意-第-15-頁">13 學術倫理、個資與公開同意（第 15 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13-1</td>
+<td>「不得……捏造實驗或使用者回饋、隱藏重要反例」</td>
+<td>試用紀錄只記真實結果；失敗案例保留</td>
+<td>test_report、user_testing</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>13-2</td>
+<td>「問卷、試用或訪談前，以清楚文字告知……只收必要資料」</td>
+<td>試用前告知文字；不收姓名與學號；summary.htm 資料只存在本機</td>
+<td><code>docs/consent_notice.md</code>（G-19）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>13-3</td>
+<td>「原始受限資料、組內評價、同意書與個人反思只交教師指定私密位置；不得放進公開 repo、網站、錄影或外部 AI」</td>
+<td>不交給任何 AI 工具，不進 repo</td>
+<td>—</td>
+<td>🔒</td>
+</tr>
+<tr>
+<td>13-4</td>
+<td>「為程式、資料、圖片、字型、音樂及影片建立來源與授權清單」</td>
+<td>授權清單；網站只用系統字型與原創 SVG</td>
+<td><code>docs/licenses.md</code>（G-15）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>13-5</td>
+<td>「交件前每位成員應確認公開版作品，填寫第 24 頁同意表」</td>
+<td>組員自行填寫</td>
+<td>教師私密收件區</td>
+<td>👤🔒</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-提交結構與收件驗收-第-16-頁">14 提交結構與收件驗收（第 16 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>我們的對應做法</th>
+<th>證據位置</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14-1</td>
+<td><code>G03/index.htm</code>：「網站首頁，使用教師樣版」</td>
+<td><code>G05/index.htm</code></td>
+<td>G-02、G-03</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>14-2</td>
+<td><code>G03/assets/</code>：「網站樣式、圖片等本地資源」</td>
+<td>css、js、img 移到 <code>assets/</code> 下</td>
+<td>G-02</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>14-3</td>
+<td><code>G03/report/</code>：「G03_Report.docx、G03_Report.pdf」</td>
+<td><code>G05/report/G05_Report.docx</code>、<code>G05_Report.pdf</code></td>
+<td>G-17</td>
+<td>👤／🟡</td>
+</tr>
+<tr>
+<td>14-4</td>
+<td><code>G03/slides/</code>：「G03_Slides.pptx、G03_Slides.pdf」</td>
+<td><code>G05/slides/G05_Slides.pptx</code>、<code>G05_Slides.pdf</code></td>
+<td>G-17</td>
+<td>👤／🟡</td>
+</tr>
+<tr>
+<td>14-5</td>
+<td><code>G03/media/</code>：「影片連結、字幕與文字稿；MP4 依指定位置另傳」；📢 MP4 放課程伺服器</td>
+<td><code>G05/media/</code>：<code>G05_Video_Link.htm</code>（播放頁）、<code>G05_Video.mp4</code>、<code>G05_Subtitles.srt</code>／<code>.vtt</code>、<code>G05_Transcript.pdf</code></td>
+<td>G-17、12/19 公告</td>
+<td>👤／🟡</td>
+</tr>
+<tr>
+<td>14-6</td>
+<td><code>G03/docs/</code>：「提案、資料字典、會議摘要、分工、測試、AI 揭露、授權清單」</td>
+<td>repo 的 docs 轉成可閱讀 HTML 放進 <code>G05/docs/</code></td>
+<td>G-02、G-20</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>14-7</td>
+<td><code>G03/repro/</code>：「README、公開示例資料、重現說明、repo 連結與固定版本資訊」</td>
+<td>README 複本、示例 csv、重現說明、repo 連結、<code>final-v1.0</code> 的 SHA</td>
+<td>G-02</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>14-8</td>
+<td><code>G03_manifest.csv</code>：「檔名、用途、版本、公開或受限、相對路徑或穩定連結」</td>
+<td><code>G05_manifest.csv</code>：檔名,用途,版本,公開或受限,相對路徑或穩定連結,SHA-256,備註</td>
+<td>G-05</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>14-9</td>
+<td>「教師私密收件區：各人反思、組內互評、簽名同意書、必要受限資料與未公開稽核紀錄」</td>
+<td>不進 repo</td>
+<td>—</td>
+<td>🔒</td>
+</tr>
+<tr>
+<td>14-10</td>
+<td>「原始程式、環境檔與測試以 GitHub 管理，另交固定版本 ZIP 備份」；「檔名範例：115-1_StatSoft_G03_Final_v1.zip」</td>
+<td><code>115-1_StatSoft_G05_Final_v1.zip</code>；是否內含完整原始碼待問教師，確認前以 GitHub Release 原始碼 ZIP 提供</td>
+<td>G-06</td>
+<td>🟡❓</td>
+</tr>
+<tr>
+<td>14-11</td>
+<td>「檔名建議使用英文、數字與底線，避免特殊字元與過長路徑」</td>
+<td>規則允許大寫（如 <code>G05_Report.docx</code>）；<code>index.htm</code> 全小寫</td>
+<td>G-04</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>14-12</td>
+<td>「首頁須連到 repo 及主要報告。多人組由兩位成員交叉確認；1 人組邀外部同學協助」</td>
+<td>首頁連結；外部同學交叉確認</td>
+<td>G-09</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>14-13</td>
+<td>交件前交叉確認：一致性、每項要求有檔案或連結並重新下載測試、依 README 重跑、授權齊全、無帳密與私密資料、清單註明不能公開資料的理由</td>
+<td>交件檢查表</td>
+<td><code>docs/final_check.md</code>（G-06）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>14-14</td>
+<td>截止後修正「須列出版本差異，區分權限或安全修補、錯誤訂正與新增功能」</td>
+<td>CHANGELOG 分類</td>
+<td><code>CHANGELOG.md</code>（G-06）</td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<h3 id="15-里程碑與最後一週展示-第-17-頁-指引註明為建議排程-以教師公告為準">15 里程碑與最後一週展示（第 17 頁；指引註明為建議排程，以教師公告為準）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>時間</th>
+<th>檢核點</th>
+<th>本組狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15-1</td>
+<td>11/12（第 10 週）</td>
+<td>發想與範圍：3 個候選題、痛點、統計核心與資料可得性</td>
+<td>⚪ 專題於 12/17 開始</td>
+</tr>
+<tr>
+<td>15-2</td>
+<td>11/19（第 11 週）</td>
+<td>提案核定：一至兩頁提案、分工、成功指標與風險</td>
+<td>⚪ 專題於 12/17 開始</td>
+</tr>
+<tr>
+<td>15-3</td>
+<td>11/26（第 12 週）</td>
+<td>資料與原型：最小可用流程、資料字典、GitHub 與初步結果</td>
+<td>⚪ 專題於 12/17 開始</td>
+</tr>
+<tr>
+<td>15-4</td>
+<td>12/03（第 13 週）</td>
+<td>AI 流程與基準：workflow 圖、基準方法、第一個驗證案例</td>
+<td>⚪ 專題於 12/17 開始</td>
+</tr>
+<tr>
+<td>15-5</td>
+<td>12/11 23:59</td>
+<td>技能與測試回報：skill 兩次使用、prompt 與修正紀錄</td>
+<td>⚪ 專題於 12/17 開始</td>
+</tr>
+<tr>
+<td>15-6</td>
+<td>12/17（第 15 週）</td>
+<td>完整測試版：獨立重跑、網站、PPT 及影片草稿、權利檢查</td>
+<td>⚪ 教師 12/17 說明時程表僅供參考</td>
+</tr>
+<tr>
+<td>15-7</td>
+<td>12/18 23:59</td>
+<td>團體成果定稿：完整成果包、同版 repo release、同意書</td>
+<td>⚪ 同上</td>
+</tr>
+<tr>
+<td>15-7a</td>
+<td><strong>12/24 上課互評前</strong></td>
+<td><strong>實際期限</strong>（教師 12/17 課堂說明）；本組目標 12/20 完成、12/21–12/23 修正</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>15-8</td>
+<td>12/19–12/22 23:59</td>
+<td>全班互評</td>
+<td>👤（依教師說明，實際於 12/24 上課互評）</td>
+</tr>
+<tr>
+<td>15-9</td>
+<td>12/23、12/24</td>
+<td>前 5 名公告與試播、影片成果展示</td>
+<td>⚪</td>
+</tr>
+<tr>
+<td>15-10</td>
+<td>12/27 23:59</td>
+<td>個人反思定稿</td>
+<td>👤🔒</td>
+</tr>
+</tbody>
+</table>
+<p>（PDF 中「應交證據」欄排版與日期欄錯位，以上依檢核點名稱對應。教師 12/17 課堂說明：時程表僅供參考，實際期限為 12/24 上課互評前。）</p>
+<h3 id="16-教師評分規準-第-18-頁">16 教師評分規準（第 18 頁）</h3>
+<p>成績：F＝0.70×T＋0.10×P＋0.20×I。教師各構面評 0–5 級，以「權重×等級÷5」計分。</p>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>構面（權重）</th>
+<th>5 級 充分達成（原文）</th>
+<th>3 級 基本達成（原文）</th>
+<th>1 級 明顯不足（原文）</th>
+<th>本組主要證據</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16-1</td>
+<td>問題與設計（15）</td>
+<td>痛點、範圍、指標明確；比較方案且可行。</td>
+<td>問題清楚，指標或方案比較不足。</td>
+<td>題目泛泛，功能與需求無清楚關係。</td>
+<td>提案、專題摘要、方案比較、成功指標</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>16-2</td>
+<td>統計數理（20）</td>
+<td>方法適切，解釋假設、不確定性、診斷與限制。</td>
+<td>大致正確，假設檢查或限制不完整。</td>
+<td>套公式或用錯方法，影響主要結論。</td>
+<td>三關推導、SE／CI／收斂圖、涵蓋率實驗、限制</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>16-3</td>
+<td>資料品質（15）</td>
+<td>來源、蒐集、整合與清理可追溯，評估偏差。</td>
+<td>資料可用，有來源，品質紀錄有缺口。</td>
+<td>資料來源不明或整合錯誤，無法答題。</td>
+<td>data_notes、交叉驗證、試用紀錄</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>16-4</td>
+<td>程式與重現（15）</td>
+<td>R/Python 有實質工作，獨立重跑通過，測試完整。</td>
+<td>核心可執行，部分手動步驟或測試不足。</td>
+<td>僅畫面或零碎程式，核心無法重現。</td>
+<td>repo、README、renv、venv、pytest、重跑紀錄</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>16-5</td>
+<td>AI 協作驗證（15）</td>
+<td>有 workflow、skill 與人的決策，查核修正可追蹤。</td>
+<td>有紀錄，驗證或採納理由較弱。</td>
+<td>只貼對話，無法解釋或檢查 AI 產出。</td>
+<td>ai_log、流程圖、SKILL.md、除錯紀錄、提示評量、AIReview</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>16-6</td>
+<td>表達交付（10）</td>
+<td>網頁、報告、PPT、影片一致且清楚，連結有效。</td>
+<td>大致完整，局部表達或連結待改善。</td>
+<td>缺主要檔案，展示不足以支持主張。</td>
+<td>網站、報告、簡報、影片、連結測試</td>
+<td>👤／🟡</td>
+</tr>
+<tr>
+<td>16-7</td>
+<td>合作管理（10）</td>
+<td>分工、會議、審查、版本及問題處理皆有證據。</td>
+<td>有分工與紀錄，交叉檢查較少。</td>
+<td>只列姓名，貢獻與決策無法追溯。</td>
+<td>分工表、決策日誌、Issues、AIReview、外部重跑、CHANGELOG</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>16-8</td>
+<td>「遊戲、模擬與教育工具以核定的參數、情境及試用資料評量」；「重大統計錯誤不能由美觀補足」</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>參數來源、情境、試用紀錄</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>16-9</td>
+<td>「提示品質、輸出驗證、除錯與 GitHub 檢核表是上述構面的評分證據」</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>提示評量、除錯紀錄、附錄 B 檢核表</td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<h3 id="17-同儕評分規準-第-19-頁">17 同儕評分規準（第 19 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>構面（權重）</th>
+<th>評分依據（原文）</th>
+<th>本組主要證據</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17-1</td>
+<td>問題與價值（15）</td>
+<td>能否理解使用者、痛點、目的與作品價值。</td>
+<td>專題摘要、首頁主軸說明</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>17-2</td>
+<td>統計解釋與證據（25）</td>
+<td>方法、圖表、假設、比較與限制是否支持結論。</td>
+<td>各關對照理論值、about 頁、summary.htm、限制</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>17-3</td>
+<td>功能與測試（25）</td>
+<td>實際操作是否支持宣稱功能，是否展示驗證及失敗情境。</td>
+<td>三關、測試摘要（含失敗情境）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>17-4</td>
+<td>AI 協作過程（15）</td>
+<td>是否呈現人的決策、AI 用途、修正或查核。</td>
+<td>首頁 AI 協作區塊</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>17-5</td>
+<td>表達與可近用性（10）</td>
+<td>網頁、PPT 與影片是否清楚、可讀、有字幕與可用連結。</td>
+<td>網站無障礙、字幕連結</td>
+<td>🟡／👤</td>
+</tr>
+<tr>
+<td>17-6</td>
+<td>透明與完整性（10）</td>
+<td>資料來源、分工、引用、版本與限制是否可查核。</td>
+<td>data_notes、授權清單、分工、<code>final-v1.0</code></td>
+<td>🟡</td>
+</tr>
+</tbody>
+</table>
+<h3 id="18-個人反思與個別評分-第-20-頁">18 個人反思與個別評分（第 20 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>原文摘錄</th>
+<th>對應</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18-1</td>
+<td>「每位學生各自提交 800 至 1200 字反思，附 2 至 4 項可查核證據，交教師私密收件區」</td>
+<td>你自己撰寫；repo 中的 ai_log、debug_log、commit 可作為可查核證據</td>
+<td>👤🔒</td>
+</tr>
+<tr>
+<td>18-2</td>
+<td>「可使用 AI 協助文字整理，但須揭露，且內容由本人核對」</td>
+<td>注意 13-3：反思不得放進外部 AI 的規定，兩者衝突時請向教師確認</td>
+<td>❓</td>
+</tr>
+<tr>
+<td>18-3</td>
+<td>保密的組內貢獻回饋</td>
+<td>一人組，依教師指示</td>
+<td>🔒</td>
+</tr>
+</tbody>
+</table>
+<h3 id="附錄-A-專題提案與範圍確認表-第-21-頁">附錄 A 專題提案與範圍確認表（第 21 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>欄位</th>
+<th>對應</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A-1</td>
+<td>動機與使用者</td>
+<td>提案</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>A-2</td>
+<td>研究或設計問題（一句可檢驗問題、主要指標與比較基準）</td>
+<td>提案（G-10）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>A-3</td>
+<td>統計數理核心</td>
+<td>PLAN 第 2 節摘要</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>A-4</td>
+<td>資料與蒐集（或模擬與試用設計）</td>
+<td>data_notes＋試用設計</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>A-5</td>
+<td>核心成果（必做、可選與不做）</td>
+<td>提案（第 4 關 12/20 改為不做）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>A-6</td>
+<td>工具與 AI（R、Python、agent 流程、skill、人工審查點）</td>
+<td>PLAN 第 4、7 節</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>A-7</td>
+<td>分工與時程</td>
+<td>分工表＋時程</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>A-8</td>
+<td>驗收與風險（成功門檻、測試情境、成本、備案）</td>
+<td>提案</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>A-9</td>
+<td>公開與倫理</td>
+<td>提案</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h3 id="附錄-B-AI-揭露-提示評量與除錯表-第-22-頁">附錄 B AI 揭露、提示評量與除錯表（第 22 頁）</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>要求</th>
+<th>對應</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-1</td>
+<td>工具與任務：「日期、工具／模型、操作者、任務、費用或 API 依賴」</td>
+<td>ai_log 範本已改為附錄 B 格式（G-07）</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>B-2</td>
+<td>輸入與回應：「提示原文、提供的資料類型、主要回應、對話或檔案連結」</td>
+<td>ai_log 範本已改為附錄 B 格式＋對話紀錄 HTML</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>B-3</td>
+<td>人類判斷：「原先想法、接受／修改／拒絕內容及理由」</td>
+<td>ai_log 範本已改為附錄 B 格式</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>B-4</td>
+<td>驗證與修正：「使用何種獨立證據、預期與實際結果、修改前後及 commit」</td>
+<td>ai_log 範本已改為附錄 B 格式</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>B-5</td>
+<td>公開處理：「已刪除的個資或敏感欄位類型、公開摘要與私密紀錄位置」</td>
+<td>ai_log 範本已改為附錄 B 格式</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td>B-6</td>
+<td>Prompt 品質評量（問題與背景、輸入與假設、限制與倫理、輸出規格、驗證與追問；各 0–2 分，總分 0–10，用來比較提示修訂前後品質）</td>
+<td>挑 2–3 個提示做修訂前後評分</td>
+<td><code>docs/prompt_quality.md</code>（G-07）</td>
+</tr>
+<tr>
+<td>B-7</td>
+<td>除錯紀錄範本（錯誤編號／日期／發現人、重現輸入與預期、實際結果與根本原因、AI 建議與人工判斷、修正版本與重測）</td>
+<td>照範本記錄</td>
+<td><code>docs/debug_log.md</code>（G-07）</td>
+</tr>
+<tr>
+<td>B-8</td>
+<td>AI 輸出驗證與 GitHub 檢核（11 項勾選：引用存在、計算有獨立答案、測試含邊界與失敗、無資料洩漏與過度因果推論、重要修改經人審查、README 可操作、環境與資料版本固定、權利與秘密資訊檢查、交件版本已標記、非主要作者重跑通過、限制已揭露）</td>
+<td>交件檢查表</td>
+<td><code>docs/final_check.md</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="附錄-C-D-E">附錄 C、D、E</h3>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>內容</th>
+<th>對應</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-1</td>
+<td>同儕線上評量表</td>
+<td>評他組時使用</td>
+<td>⚪</td>
+</tr>
+<tr>
+<td>D-1</td>
+<td>作品公開確認與授權表（每位成員各填一份，僅交教師）</td>
+<td>你自己填寫</td>
+<td>👤🔒</td>
+</tr>
+<tr>
+<td>E-1</td>
+<td>教師成果彙整與公告事項</td>
+<td>教師端</td>
+<td>⚪</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="B-評分項目對照表草案-使用指引正式評分項目原文">B. 評分項目對照表草案（使用指引正式評分項目原文）</h2>
+<blockquote>
+<p>依決定放在 <code>docs/rubric.htm</code>，首頁頁尾連結，不放首頁。連結路徑以成果包 <code>G05/</code> 為根目錄。</p>
+</blockquote>
+<h3 id="教師評分規準-指引第-16-章">教師評分規準（指引第 16 章）</h3>
+<table>
+<thead>
+<tr>
+<th>構面（權重）</th>
+<th>5 級「充分達成」原文</th>
+<th>本組證據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>問題與設計（15）</td>
+<td>痛點、範圍、指標明確；比較方案且可行。</td>
+<td><code>docs/proposal.htm</code>、首頁專題摘要</td>
+</tr>
+<tr>
+<td>統計數理（20）</td>
+<td>方法適切，解釋假設、不確定性、診斷與限制。</td>
+<td><code>about.htm</code>（推導、SE、95% CI、收斂圖、涵蓋率）、三個關卡頁</td>
+</tr>
+<tr>
+<td>資料品質（15）</td>
+<td>來源、蒐集、整合與清理可追溯，評估偏差。</td>
+<td><code>docs/data_notes.htm</code>、<code>docs/cross_validation.htm</code></td>
+</tr>
+<tr>
+<td>程式與重現（15）</td>
+<td>R/Python 有實質工作，獨立重跑通過，測試完整。</td>
+<td><code>repro/</code>、GitHub repo（<code>final-v1.0</code>）、<code>docs/test_report.htm</code>、<code>docs/rerun_log.htm</code></td>
+</tr>
+<tr>
+<td>AI 協作驗證（15）</td>
+<td>有 workflow、skill 與人的決策，查核修正可追蹤。</td>
+<td><code>docs/ai_log.htm</code>、<code>docs/agent_workflow.htm</code>、<code>docs/skill_usage.htm</code>、<code>docs/debug_log.htm</code>、<code>docs/prompt_quality.htm</code>、<code>docs/aireview_summary.htm</code></td>
+</tr>
+<tr>
+<td>表達交付（10）</td>
+<td>網頁、報告、PPT、影片一致且清楚，連結有效。</td>
+<td><code>report/</code>、<code>slides/</code>、<code>media/</code></td>
+</tr>
+<tr>
+<td>合作管理（10）</td>
+<td>分工、會議、審查、版本及問題處理皆有證據。</td>
+<td><code>docs/roles.htm</code>、<code>docs/meeting_notes.htm</code>、GitHub Issues、<code>docs/changelog.htm</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="同儕評分規準-指引第-17-章">同儕評分規準（指引第 17 章）</h3>
+<table>
+<thead>
+<tr>
+<th>構面（權重）</th>
+<th>評分依據原文</th>
+<th>本組證據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>問題與價值（15）</td>
+<td>能否理解使用者、痛點、目的與作品價值。</td>
+<td>首頁專題摘要</td>
+</tr>
+<tr>
+<td>統計解釋與證據（25）</td>
+<td>方法、圖表、假設、比較與限制是否支持結論。</td>
+<td>三個關卡頁、<code>about.htm</code>、<code>summary.htm</code></td>
+</tr>
+<tr>
+<td>功能與測試（25）</td>
+<td>實際操作是否支持宣稱功能，是否展示驗證及失敗情境。</td>
+<td><code>game.htm</code>、<code>docs/test_report.htm</code></td>
+</tr>
+<tr>
+<td>AI 協作過程（15）</td>
+<td>是否呈現人的決策、AI 用途、修正或查核。</td>
+<td>首頁 AI 協作區塊</td>
+</tr>
+<tr>
+<td>表達與可近用性（10）</td>
+<td>網頁、PPT 與影片是否清楚、可讀、有字幕與可用連結。</td>
+<td>網站、<code>slides/</code>、<code>media/</code></td>
+</tr>
+<tr>
+<td>透明與完整性（10）</td>
+<td>資料來源、分工、引用、版本與限制是否可查核。</td>
+<td><code>docs/data_notes.htm</code>、<code>docs/licenses.htm</code>、<code>repro/version.htm</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="C-PLAN-v0-3-與指引的落差及修訂建議-2026-12-17-全部採納">C. PLAN v0.3 與指引的落差及修訂建議（2026-12-17 全部採納）</h2>
+<p>以下保留當時的落差與建議原文，作為審查紀錄；採納結果與調整（首頁版面、前後測、提案日期、決策日誌起始日、紀錄原則、第 4 關改為可選、截止時間為 12/24）見 PLAN v1.0 第 11.3 節。</p>
+<table>
+<thead>
+<tr>
+<th>編號</th>
+<th>落差</th>
+<th>修訂建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>G-01</strong></td>
+<td><strong>時程</strong>：指引建議 12/17（今天）交完整測試版、<strong>12/18 23:59 團體成果定稿</strong>。PLAN 的 8 個階段在剩下的時間內做不完。</td>
+<td>先向教師確認實際截止時間。若真的是 12/18，就要大幅縮小範圍（見對話中的建議）。</td>
+</tr>
+<tr>
+<td><strong>G-02</strong></td>
+<td><strong>交件結構</strong>：指引要求 <code>G07/</code> 成果包，內含 <code>index.htm</code>、<code>assets/</code>、<code>report/</code>、<code>slides/</code>、<code>media/</code>、<code>docs/</code>、<code>repro/</code>，旁邊放 <code>G07_manifest.csv</code>。PLAN 只有 <code>site/</code> 加 css、js、img。</td>
+<td>repo 的 <code>site/</code> 改成和 G07 相同的結構：<code>site/index.htm</code>、<code>site/assets/{css,js,img}/</code>、<code>site/report/</code>、<code>site/slides/</code>、<code>site/media/</code>、<code>site/docs/</code>、<code>site/repro/</code>。打包時把 <code>site/</code> 複製成 <code>G07/</code>。repo 根目錄的 <code>R/</code>、<code>python/</code>、<code>docs/</code>、<code>AIReview/</code> 不變。</td>
+</tr>
+<tr>
+<td><strong>G-03</strong></td>
+<td><strong>首頁</strong>：指引要求用教師樣版，並有 8 個必備區塊。PLAN 的首頁只是遊戲首頁加評分表。</td>
+<td><code>index.htm</code> 改成課程成果首頁：8 個區塊加評分對照表，再放一個「開始遊戲」按鈕連到新增的 <code>game.htm</code>（關卡選單）。需要先拿到教師樣版。</td>
+</tr>
+<tr>
+<td><strong>G-04</strong></td>
+<td><strong>檔名規則</strong>：PLAN 規定 site/ 內只能用小寫，但指引的檔名有大寫（<code>G07_Report.docx</code>）。</td>
+<td>regex 改為 <code>^[A-Za-z0-9_]+\.[A-Za-z0-9]+$</code>；<code>index.htm</code> 仍須全小寫。</td>
+</tr>
+<tr>
+<td><strong>G-05</strong></td>
+<td><strong>manifest 格式</strong>：PLAN 的 <code>MANIFEST.csv</code> 欄位是路徑、位元組數、SHA-256；指引規定的是「檔名、用途、版本、公開或受限、相對路徑或穩定連結」。</td>
+<td>改名為 <code>G07_manifest.csv</code>，欄位依指引原文，另加 <code>SHA-256</code>、<code>備註</code> 兩欄。受限項目（反思、同意書）也要列出，並註明理由與存放位置；MP4 影片列雲端連結。</td>
+</tr>
+<tr>
+<td><strong>G-06</strong></td>
+<td><strong>release 與 ZIP</strong>：PLAN 用 <code>v1.0.0</code> 標籤和自訂 ZIP 名稱；指引規定 <code>final-v1.0</code>、記下 commit SHA、<code>115-1_StatSoft_G07_Final_v1.zip</code>，修正時另開版本並寫變更紀錄。</td>
+<td>標籤用 <code>final-v1.0</code>（修正版用 <code>final-v1.1</code>），新增 <code>CHANGELOG.md</code> 和交件檢查表 <code>docs/final_check.md</code>。ZIP 根目錄放 <code>G07/</code> 和 <code>G07_manifest.csv</code>。❓「另交固定版本 ZIP 備份」要不要包含完整原始碼，指引沒寫清楚，建議問教師；在得到答案前，原始碼備份用 GitHub release 自動附的 <code>final-v1.0</code> 原始碼 ZIP。</td>
+</tr>
+<tr>
+<td><strong>G-07</strong></td>
+<td><strong>AI 揭露</strong>：ai_log 缺少附錄 B 規定的欄位（操作者、費用／API、提示原文、資料類型、主要回應、對話連結、原先想法、預期與實際、commit、公開處理）。也沒有公開的對話紀錄、提示品質評量和除錯紀錄。</td>
+<td>① ai_log 範本改成附錄 B 的五組欄位，並補齊前幾筆紀錄。② 每階段匯出 Claude Code 對話紀錄，刪除個資（如 email），<strong>排除 AI 思考內容</strong>，轉成 HTML 放進 <code>G07/docs/</code>，並註明刪節範圍。③ 新增 <code>docs/prompt_quality.md</code>，挑 2–3 個提示做修訂前後的 0–10 分評量。④ 新增 <code>docs/debug_log.md</code>，只記真實事件（目前可記的真實查核：<code>.gitignore</code> 的 <code>docs/</code> 問題、SE = 0 時比較規則失效的設計查核）。</td>
+</tr>
+<tr>
+<td><strong>G-08</strong></td>
+<td><strong>資料說明</strong>：data_notes 缺少指引規定的「來源與權利、蒐集與樣本、整合方式、品質紀錄、資料快照」，也缺參數來源、亂數方法，以及確定性與非確定性步驟的區分。</td>
+<td>data_notes 章節改為：參數來源（365 天、1% 盜賊比例等是假設情境）→ 每個資料檔的五欄必填內容 → 亂數方法（R <code>RNGkind()</code>、Python MT19937、JS <code>Math.random</code> 無法設種子）→ csv 的 SHA-256 與產生它的 commit → R 與 Python 比對表 → 試用紀錄摘要 → 限制。</td>
+</tr>
+<tr>
+<td><strong>G-09</strong></td>
+<td><strong>一人組的合作管理證據</strong>：PLAN 完全沒有規劃。</td>
+<td>① <code>docs/roles.md</code>：本人兼任四個角色，每個角色列出交叉檢查者（AI 審查者或外部同學）和證據。② <code>docs/meeting_notes.md</code>：依指引欄位寫決策日誌（每週一次，可非同步；參與者如實寫「本人＋AI 工具」，有外部同學參與時另記）。只記真實發生的內容，過去的週次不補寫，可從 git 紀錄如實整理。③ 用 GitHub Issues 和 Milestones 當任務清單，commit 引用 issue 編號。④ AIReview 安排多位審查者。⑤ 邀外部同學做獨立重跑（<code>docs/rerun_log.md</code>）、試用和交件前交叉確認。⑥ <code>CHANGELOG.md</code> 記錄版本變化。⑦ 首頁「成員與分工」「合作歷程」區塊彙整以上內容。</td>
+</tr>
+<tr>
+<td><strong>G-10</strong></td>
+<td><strong>學習成效評估與基準方法</strong>：遊戲路線的合格核心包含「學習或策略成效評估」，測試也要求「基準方法」。PLAN 沒有這兩項，主軸問題也還不是一句可檢驗的問題。</td>
+<td>① 可檢驗問題草案：「四類機率問題中，哪一類的直覺猜測與正確答案的誤差倍數最大？看完模擬與解釋後，同類型變化題的答對率是否提高？」② 每關在解釋之後加一題變化題（換參數），summary.htm 顯示前測和後測對照。③ 基準：常見直覺答案，例如 50%、d/2 隻（約 183 隻）、n 罐、95%。④ 邀 3–5 位同意參與的試用者，用匿名紙本或口頭方式記錄彙整結果，存進 <code>docs/user_testing.md</code>。結果只做描述，不宣稱因果。</td>
+</tr>
+<tr>
+<td><strong>G-11</strong></td>
+<td><strong>提案文件</strong>：沒有附錄 A 的提案。</td>
+<td>新增 <code>docs/proposal.md</code>，依附錄 A 的 9 個欄位撰寫，包含方案比較、成功指標、必做／可選／不做清單、五個自問、風險備案。</td>
+</tr>
+<tr>
+<td><strong>G-12</strong></td>
+<td><strong>AI workflow</strong>：指引是 6 個階段（Define、Plan、Review、Code、Test、Reflect），要求流程圖和人工決策點。</td>
+<td>commit 前綴加上 <code>define:</code>、<code>reflect:</code>；在 agent_workflow 中標示人工決策點；畫一張流程圖（SVG），放在網站 AI 協作區塊。</td>
+</tr>
+<tr>
+<td><strong>G-13</strong></td>
+<td><strong>SKILL.md 必要欄位</strong>：PLAN 的大綱缺少輸入欄位、輸出格式、禁止事項、失敗處理和啟用方法。</td>
+<td>依指引補齊；寫明「只做檢查與提醒，不宣告統計結論正確；遇到異常立即停止並回報」；附上腳本與範例的位置，以及在 Claude Code 中如何呼叫。</td>
+</tr>
+<tr>
+<td><strong>G-14</strong></td>
+<td><strong>測試</strong>：沒有指引格式（T01…）的測試報告，沒有 CI 涵蓋率實驗、使用者測試，也沒有上傳後與另一帳號的權限測試。</td>
+<td>新增 <code>docs/test_report.md</code>，依指引欄位撰寫。R 加涵蓋率實驗：重複 M 次，看 95% CI 包含理論值的比例是否接近 95%。上傳後重測與另一帳號權限檢查列入交件檢查表。</td>
+</tr>
+<tr>
+<td><strong>G-15</strong></td>
+<td><strong>README 與公開前檢查</strong>：缺成員與責任、最小示例的預期輸出與容差和執行時間、離線備援、已知問題。缺 Python 虛擬環境、<code>.env.example</code>、LICENSE、素材授權清單和 Git 歷史掃描。</td>
+<td>補上這些項目。<code>.env.example</code> 內容只寫一行說明「本專題不需要任何金鑰」；程式採 MIT、文件與圖片另訂授權（需你決定）；新增 <code>docs/licenses.md</code>；<code>.gitignore</code> 加入 <code>.venv/</code>。</td>
+</tr>
+<tr>
+<td><strong>G-16</strong></td>
+<td><strong>圖表與無障礙</strong>：R 圖需標明編號、變數、單位、樣本數與來源，不能只靠紅綠色區分；網站圖片需要替代文字。</td>
+<td>R 圖的標題或說明寫出 N、單位、來源，配色改用色盲友善色；<code>test_site_files.py</code> 檢查每個 <code>&lt;img&gt;</code> 都有 alt。</td>
+</tr>
+<tr>
+<td><strong>G-17</strong></td>
+<td><strong>報告與媒體連結</strong>（需求 D）：PLAN 沒有預留位置。</td>
+<td>依指引路徑預留（見對話中的路徑清單）；開發期間顯示「尚未上傳」，交件時由測試檢查檔案是否齊全。</td>
+</tr>
+<tr>
+<td><strong>G-18</strong></td>
+<td><strong>評分對照表</strong>（需求 E）：PLAN 第 5.3 節不是正式項目。</td>
+<td>改用第 B 節的教師 7 項和同儕 6 項原文。</td>
+</tr>
+<tr>
+<td><strong>G-19</strong></td>
+<td><strong>倫理與署名</strong>：沒有試用告知文字，首頁的公開署名也還沒決定。</td>
+<td>新增 <code>docs/consent_notice.md</code>（公開的告知文字範本；簽名同意書只交教師）；由你決定首頁的公開署名。</td>
+</tr>
+<tr>
+<td><strong>G-20</strong></td>
+<td><strong>docs 進成果包的格式</strong>：<code>G07/docs/</code> 要放可閱讀的檔案，但 repo 的文件是 Markdown，伺服器可能把 <code>.md</code> 當成下載檔，或把中文顯示成亂碼。</td>
+<td><code>python/build_site.py</code> 把 <code>docs/*.md</code>、<code>AIReview/*.md</code> 轉成 UTF-8 的 <code>.htm</code> 放進 <code>site/docs/</code>。建議使用固定版本的 <code>markdown</code> 套件（會比原規劃多一個 Python 依賴）。</td>
+</tr>
+<tr>
+<td><strong>G-21</strong></td>
+<td><strong>外部連結策略</strong>：PLAN 原本把 site/ 以外的證據都連到 GitHub。</td>
+<td>必要文件改放進成果包（G-20），評分表以站內連結為主，GitHub 連結作為補充，並固定指向 <code>final-v1.0</code>。repo 已確認公開。</td>
+</tr>
+</tbody>
+</table>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../docs/index.htm">文件總覽</a>｜<a href="../index.htm">回成果首頁</a>｜<a href="../docs/rubric.htm">評分項目對照表</a></p></div>
+</footer>
+</body>
+</html>

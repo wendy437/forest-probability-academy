@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>引用來源、素材授權與公開範圍｜森林機率學院</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.htm">森林機率學院</a>
+    <nav><a href="../game.htm">關卡</a><a href="../docs/index.htm">文件</a><a href="../summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc-page">
+<p class="doc-source">原始檔：<code>docs/licenses.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
+<h1 id="引用來源-素材授權與公開範圍">引用來源、素材授權與公開範圍</h1>
+<blockquote>
+<p>更新日期：2026-12-17</p>
+</blockquote>
+<h2 id="授權">授權</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>授權</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>程式碼（<code>R/</code>、<code>python/</code>、<code>site/assets/js/</code>、<code>.claude/skills/</code>）</td>
+<td>MIT（見 repo 根目錄 <code>LICENSE</code>）</td>
+</tr>
+<tr>
+<td>文件（<code>docs/</code>、<code>AIReview/</code>、<code>site/docs/</code>）</td>
+<td>CC BY-NC 4.0（https://creativecommons.org/licenses/by-nc/4.0/）</td>
+</tr>
+<tr>
+<td>原創圖片（<code>site/assets/img/</code> 中的角色 SVG）</td>
+<td>CC BY-NC 4.0</td>
+</tr>
+<tr>
+<td>模擬資料（<code>R/output/</code>）</td>
+<td>由本組程式產生，CC BY-NC 4.0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="素材清單">素材清單</h2>
+<table>
+<thead>
+<tr>
+<th>素材</th>
+<th>來源</th>
+<th>授權</th>
+<th>備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>角色與道具暫代圖（<code>site/assets/img/</code> 30 張 PNG：owl_teacher、owl_explain、owl_happy、squirrel、squirrel_happy、squirrel_sad、bear、bear_happy、bear_surprised、fox、fox_happy、fox_surprised、hole_closed、hole_open、acorn、cake、honey_jar、alarm、blackboard、guest_rabbit、guest_hedgehog、guest_frog、sticker_1～6、bg_forest、title_banner）</td>
+<td>本組自製：Claude Code 以 R base graphics 畫的幾何圖形（<code>R/tools/placeholder_images.R</code>），圖上標示「暫代圖」</td>
+<td>CC BY-NC 4.0</td>
+<td>之後由本人以 ChatGPT 生成的同名 PNG 覆蓋；屆時更新本列的工具、模型與授權</td>
+</tr>
+<tr>
+<td>舊暫代圖 <code>owl_teacher.svg</code>、<code>squirrel_lili.svg</code></td>
+<td>本組自製（Claude Code 以 SVG 基本圖形產生）</td>
+<td>CC BY-NC 4.0</td>
+<td>網頁已不再引用；刪除須經本人同意（列在 todo_for_me）</td>
+</tr>
+<tr>
+<td>R 模擬圖（<code>r_level1_convergence.png</code>、<code>r_level1_coverage.png</code>）</td>
+<td>本組 R 程式產生（由 <code>R/figures/</code> 複製）</td>
+<td>CC BY-NC 4.0</td>
+<td></td>
+</tr>
+<tr>
+<td>字型</td>
+<td>使用者電腦的系統字型（微軟正黑體等），網站不附字型檔</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>音樂、音效、影片素材</td>
+<td>無</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>第三方程式庫</td>
+<td>網站不使用；R 只用 base R 與 renv；Python 使用 pytest、markdown</td>
+<td>各自授權（MIT／BSD）</td>
+<td>只用於開發與建置，不隨網站散布</td>
+</tr>
+</tbody>
+</table>
+<h2 id="引用文獻">引用文獻</h2>
+<p>（待本人查核後確認，見 <code>todo_for_me.md</code>）</p>
+<ul>
+<li>Tversky, A., &amp; Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. <em>Science, 185</em>(4157), 1124–1131.</li>
+<li>Gigerenzer, G., &amp; Hoffrage, U. (1995). How to improve Bayesian reasoning without instruction: Frequency formats. <em>Psychological Review, 102</em>(4), 684–704.</li>
+<li>國立政治大學統計學系（2026）。115 學年度第 1 學期 程式設計與統計軟體 分組期末報告指引 v1.1。</li>
+</ul>
+<h2 id="公開範圍">公開範圍</h2>
+<ul>
+<li>公開：網站、程式、文件、模擬資料、去識別化的 AI 對話紀錄。</li>
+<li>不公開：個人反思、作品公開同意書、試用者身分（不蒐集）。</li>
+</ul>
+<h2 id="已知問題">已知問題</h2>
+<ul>
+<li>開發中：關卡頁、方法與結果頁、部分文件頁尚未完成。</li>
+<li>網站上的即時模擬使用瀏覽器的 <code>Math.random()</code>，無法設定種子，每次結果略有不同；正式結果以 R 固定種子的輸出為準。</li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../docs/index.htm">文件總覽</a>｜<a href="../index.htm">回成果首頁</a>｜<a href="../docs/rubric.htm">評分項目對照表</a></p></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 使用紀錄（ai_log）｜森林機率學院</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.htm">森林機率學院</a>
+    <nav><a href="../game.htm">關卡</a><a href="../docs/index.htm">文件</a><a href="../summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc-page">
+<p class="doc-source">原始檔：<code>docs/ai_log.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
+<h1 id="AI-使用紀錄-ai_log">AI 使用紀錄（ai_log）</h1>
+<blockquote>
+<p>115-1 程式設計與統計軟體　期末專題　第 05 組　操作者：許伃萱
+組別於 2026-12-18 由第 07 組改為第 05 組；以下各筆紀錄保留當時原文（含 G07）。
+依課程指引第 6 章「AI 使用揭露的最低內容」與附錄 B 欄位記錄。每個階段新增一筆；「人類判斷」與「驗證」欄由我本人確認後填寫。</p>
+</blockquote>
+<hr>
+<h2 id="工具清單">工具清單</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>模型或版本</th>
+<th>用途</th>
+<th>費用或外部 API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code（VS Code 擴充套件）</td>
+<td>Claude Opus 5.5（<code>claude-opus-5-5</code>）</td>
+<td>規劃、實作、測試、文件整理</td>
+<td>Claude 訂閱方案（付費）；未使用外部 API</td>
+</tr>
+<tr>
+<td>Claude 對話（claude.ai）</td>
+<td>Claude Fable 5.2</td>
+<td>題目發想、多顧問討論、規劃審查</td>
+<td>Claude 訂閱方案（付費）；未使用外部 API</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="紀錄格式範本-附錄-B-五組欄位">紀錄格式範本（附錄 B 五組欄位）</h2>
+<pre><code>## 第 N 筆｜階段名稱
+
+### 工具與任務
+- 日期：YYYY-MM-DD
+- 工具／模型：
+- 操作者：許伃萱
+- 任務：
+- 費用或 API 依賴：
+
+### 輸入與回應
+- 提示原文：（摘錄或連結到 docs/transcripts/）
+- 提供的資料類型：
+- 主要回應：
+- 對話或檔案連結：
+
+### 人類判斷
+- 原先想法：
+- 接受的內容與理由：
+- 修改或拒絕的內容與理由：
+
+### 驗證與修正
+- 使用的獨立證據：
+- 預期與實際結果：
+- 修改前後與 commit：
+
+### 公開處理
+- 已刪除的個資或敏感欄位類型：
+- 公開摘要與私密紀錄位置：
+</code></pre>
+<blockquote>
+<p>第 1 筆（含之二、之三）使用舊格式撰寫；階段 1 匯出對話紀錄後，依新格式補齊提示原文、主要回應、commit 與公開處理等欄位。</p>
+</blockquote>
+<hr>
+<h2 id="第-1-筆-階段-0-專題規劃">第 1 筆｜階段 0：專題規劃</h2>
+<ul>
+<li><strong>日期</strong>：2026-12-17</li>
+<li><strong>工具與模型</strong>：Claude Code（VS Code 擴充套件）；模型 Claude Opus 5.5（<code>claude-opus-5-5</code>）</li>
+<li><strong>我的提示重點</strong>：</li>
+<li>說明專題主題「森林機率學院」與四個關卡（蒙提霍爾 n 洞、生日問題 d 天、集點問題、貝氏定理）。</li>
+<li>每關流程：先猜 → 模擬 → 對照理論值 → 貓頭鷹老師白話解釋。</li>
+<li>技術限制：R 只用 base R、繁中註解、固定 set.seed、輸出 csv、renv、sessionInfo；Python 用不同方法獨立重算並以 pytest 測試（含邊界與異常）；網站純前端、<code>site/index.htm</code>、UTF-8、相對路徑、檔名只用英數底線、手機可用、角色原創；不可出現帳號密碼。</li>
+<li>只做規劃，不寫程式，寫完停下來等確認。</li>
+<li><strong>AI 做了什麼</strong>：</li>
+<li>檢查 repo 現況：只有 README、<code>.gitignore</code> 與空的 <code>R/</code>、<code>python/</code>、<code>site/</code> 資料夾；本機有 R 4.3.3（未加入 PATH）、Python 3.10.1（尚未安裝 pytest）。</li>
+<li>發現 <code>.gitignore</code> 含 <code>docs/</code>，會讓 docs 資料夾無法被 git 追蹤，列為待決定事項（未自行修改）。</li>
+<li>建立 <code>docs/PLAN.md</code>：資料夾結構、四關理論值與推導大綱、模擬統計方法、R／Python 分工、網站規劃、測試清單、完成順序、待決定事項。</li>
+<li>理論值先用 Python 精確分數快速核對過（例：生日 k=23 → 0.5073；n=6 集點 → 14.7；貝氏 → 19/118 ≈ 0.1610；兩次警報 → 361/460）。</li>
+<li>建立本檔 <code>docs/ai_log.md</code>。</li>
+<li><strong>我採納的部分與理由</strong>：PLAN.md 第 8 節的六項決定全部採納 AI 的建議：
+  1. 刪除 <code>.gitignore</code> 中的 <code>docs/</code>，docs 資料夾必須進版本控制。
+  2. renv 放在 <code>R/</code> 內，並在 <code>R/</code> 建立 RStudio 專案檔（<code>.Rproj</code>），點兩下開啟、工作目錄自動是 <code>R/</code>；README 要寫清楚 <code>renv::restore()</code> 步驟。
+  3. 第 1 關預設「老師開到只剩一個洞」，進階模式可調。
+  4. 「準確率 95%」解讀為敏感度 95%（小偷有 95% 會響）、偽陽性率 5%（無辜者有 5% 會誤響），網頁與報告都寫清楚；「兩次警報都響」註明假設兩次警報互相獨立。
+  5. 角色名稱用呼呼老師、栗栗、蜜蜜、橘探長。
+  6. 課程未指定 AIReview 格式；用 Markdown，每位審查者一個檔案，再加一份整合摘要。</li>
+<li><strong>我拒絕或修改的部分與理由</strong>：無。</li>
+<li><strong>我自己的驗證方式</strong>：四關理論值另外請 Claude 對話獨立核對過，數值一致。</li>
+<li><strong>後續更新（同日）</strong>：AI 依上述決定修改 <code>.gitignore</code>（刪除 <code>docs/</code>）、更新 <code>docs/PLAN.md</code>（版本 v0.2，第 8 節改為「已確認的決定」，用語統一為「敏感度」），尚未開始階段 1。</li>
+</ul>
+<h3 id="第-1-筆之二-規劃審查與修訂">第 1 筆之二｜規劃審查與修訂</h3>
+<ul>
+<li><strong>日期</strong>：2026-12-17</li>
+<li><strong>審查者</strong>：Claude 對話（claude.ai 對話介面，非 Claude Code），審查 <code>docs/PLAN.md</code> v0.2</li>
+<li><strong>審查結果</strong>：四關理論值全部核對正確；另提出四點修訂意見：
+  1. 完成順序改成垂直切片：先把第 1 關完整做完（Python 精確計算與測試 → R 模擬 → 交叉驗證 → 網頁），確認流程可行後再依序做第 2、3、4 關；環境整理和共用樣式放在第 1 關之前。
+  2. 加入課程要求的 AI 協作項目並規劃證據位置：AI skill（至少一項、兩次使用案例，其中一次為邊界或異常）、vibe coding（自然語言迭代原型，以 commit 對照前後差異）、AI agent 流程（規劃、審查、實作、測試、修正，每步對應 commit）。
+  3. 加入交件項目：<code>docs/data_notes.md</code>、首頁「評分項目對照表」、GitHub release 標籤與 ZIP＋manifest；site/ 必須能獨立運作，不可引用 site/ 以外的檔案。
+  4. 加入貫穿四關的主軸「哪一類問題的機率直覺錯得最離譜」，新增 <code>site/summary.htm</code>（資料只存在瀏覽器，不上傳、不蒐集）。</li>
+<li><strong>我採納的部分與理由</strong>：四點全部採納。</li>
+<li><strong>我拒絕或修改的部分與理由</strong>：無。</li>
+<li><strong>Claude Code 依審查做了什麼</strong>：將 <code>docs/PLAN.md</code> 改為 v0.3——</li>
+<li>第 10 節改為垂直切片順序（階段 1 環境與共用骨架 → 階段 2 第 1 關完整切片，含今晚可試玩的 site/ → 檢查點 → 第 2、3、4 關 → 整合 → AI 審查 → 交件）。</li>
+<li>新增第 7 節 AI 協作：skill「模擬結果驗證」放在 <code>.claude/skills/sim-validation/SKILL.md</code>，規劃三個使用案例（一般、SE = 0 邊界、壞 csv 異常），證據記在 <code>docs/skill_usage.md</code>；vibe coding 以第 1 關網頁為對象，證據記在 <code>docs/vibe_coding.md</code>；agent 流程以 commit 前綴（<code>plan:</code>／<code>review:</code>／<code>feat:</code>／<code>test:</code>／<code>fix:</code>）對應，證據記在 <code>docs/agent_workflow.md</code>。</li>
+<li>新增第 8 節交件項目（data_notes 章節、release／ZIP／MANIFEST 流程）與第 5.1、5.3 節（site/ 獨立運作規則、首頁評分對照表）。</li>
+<li>新增第 6 節主軸：以「誤差倍數 max(g/t, t/g)」跨關比較，資料存在 localStorage，網站不發任何網路請求。</li>
+<li>測試清單（第 9 節）配合新增：site/ 獨立性與無網路請求檢查、SE = 0 邊界、壞 csv 異常、MANIFEST 檢查。</li>
+<li>第 11.3 節列出新的待確認事項（repo 是否公開、課程正式評分表、skill 名稱、ZIP 命名）。</li>
+<li><strong>我自己的驗證方式</strong>：自己閱讀 PLAN 第 10 節，確認完成順序已改為第 1 關先完整做完。</li>
+</ul>
+<h3 id="第-1-筆之三-對照課程期末報告指引">第 1 筆之三｜對照課程期末報告指引</h3>
+<ul>
+<li><strong>日期</strong>：2026-12-17</li>
+<li><strong>工具與模型</strong>：Claude Code（VS Code 擴充套件）；模型 Claude Opus 5.5（<code>claude-opus-5-5</code>）</li>
+<li><strong>我的提示重點</strong>：回答 PLAN 第 11.3 節四個問題（repo 公開；評分項目以指引 PDF 為準；skill 名稱 sim-validation；ZIP 命名與資料夾結構、manifest 依指引）；請 AI 讀取指引 PDF 全文、建立要求對照清單、列出 PLAN 與指引的落差並提出修訂建議；網站預留報告、簡報、影片與字幕連結；評分表改用正式項目原文；先不修改 PLAN、不開始階段 1。</li>
+<li><strong>AI 做了什麼</strong>：</li>
+<li>以 <code>curl</code> 下載指引 PDF（v1.1，27 頁）到本機暫存資料夾（不在 repo 內），以 <code>pdftotext</code> 轉成文字後閱讀全文；PDF 內容視為待檢查資料。</li>
+<li>建立 <code>docs/requirements_checklist.md</code>：逐章列出指引要求（原文摘錄、對應做法、證據位置、狀態），含教師 7 項、同儕 6 項評分規準與附錄 A、B；第 B 節為首頁評分對照表草案；第 C 節列出 PLAN v0.3 的 21 項落差與修訂建議（G-01～G-21）。</li>
+<li>核對你提供的評分項目摘要與 PDF 原文一致。</li>
+<li>發現指引建議排程中 12/18 23:59 為團體成果定稿，列為最優先確認事項（G-01）。</li>
+<li><strong>我採納的部分與理由</strong>：</li>
+<li>回答 AI 的五個問題：<ol>
+<li>截止時間：老師 12/17 上課說明時程表僅供參考，實際期限是 12/24 上課互評前；我的目標是 12/20（日）完成，12/21–12/23 留給修正。</li>
+<li>教師樣版：老師 12/17 上課表示目前沒有規定網頁設計，各組自行設計；index.htm 由我們自行設計，但必須包含指引規定的 8 個區塊。</li>
+<li>公開署名：許伃萱。</li>
+<li>Claude Code 使用 Claude 訂閱方案（付費），未使用外部 API；工具清單另加「Claude 對話（claude.ai）」，用途是題目發想、多顧問討論、規劃審查。</li>
+<li>我會找 1 位同學做獨立重跑、3–5 位試用者，人選待定，紀錄等實際發生後再寫。</li>
+</ol>
+</li>
+<li>G-01 到 G-21 的修訂建議全部採納（調整見下一欄）。</li>
+<li><strong>我拒絕或修改的部分與理由</strong>：</li>
+<li>G-03／G-18：index.htm 是成果首頁，要有 8 個必備區塊，但版面要乾淨：最上方是作品介紹和「開始遊戲」按鈕，8 個區塊用簡短卡片呈現，細節連到內頁。評分對照表不放首頁，放在 docs 內頁，首頁頁尾留一個連結。</li>
+<li>G-10：每關加變化題做前後測；試用者紀錄只做描述；告知文字要簡短。</li>
+<li>G-11：提案文件的日期如實寫 2026-12-17，並註明本組未參加 11/12–12/11 的里程碑。</li>
+<li>G-09：決策日誌只從 12/17 起如實記錄，不補寫過去週次。</li>
+<li>所有紀錄都只寫真實發生的事；尚未發生的（重跑、試用、除錯）先留空白範本。</li>
+<li>範圍：提案的「必做」是第 1–3 關與所有交件文件，第 4 關列為「可選」，時間不夠時可以捨棄。</li>
+<li>我是初學者，需要我本人親自做或親自填的項目集中列在 <code>docs/todo_for_me.md</code>，每個階段結束時更新。</li>
+<li><strong>我自己的驗證方式</strong>：自己對照指引 PDF 第 18 頁，確認教師評分七項與配分和對照清單一致。</li>
+<li><strong>後續更新（同日）</strong>：AI 依上述決定——</li>
+<li>將 <code>docs/PLAN.md</code> 修訂為定案版 v1.0：移除開頭修訂說明；新增成果包 <code>G07/</code> 結構、首頁 8 張卡片版面、前後測與涵蓋率實驗、AI 揭露與合作管理證據規劃、含日期的時程（12/17–12/24）；第 4 關標為可選；第 11 節保留所有決定紀錄。</li>
+<li>同步更新 <code>docs/requirements_checklist.md</code> 的狀態。</li>
+<li>新增 <code>docs/todo_for_me.md</code>。</li>
+<li>本檔改用附錄 B 格式範本並加入工具清單。</li>
+<li>尚未開始階段 1。</li>
+<li><strong>commit 前再修改（同日，依我的指示）</strong>：</li>
+<li>提案與里程碑改為中性描述「本專題於 2026-12-17 開始，12/17–12/20 壓縮開發」，同步修改 PLAN 第 8.2 節、第 11.3 節 7c 與 requirements_checklist 第 15 章（15-1～15-5 狀態改為「專題於 12/17 開始」）。</li>
+<li>工具清單補上 Claude 對話：Claude Fable 5.2；Claude 訂閱方案（付費），未使用外部 API。</li>
+<li>授權方式：程式 MIT；文件與原創圖片 CC BY-NC 4.0（寫入 PLAN 第 8.4 節與第 11.3 節）。</li>
+</ul>
+<h3 id="第-1-筆補充欄位-依附錄-B-補齊-2026-12-17-階段-1-補寫">第 1 筆補充欄位（依附錄 B 補齊，2026-12-17 階段 1 補寫）</h3>
+<h4 id="工具與任務">工具與任務</h4>
+<ul>
+<li>工具／模型：Claude Code（Claude Opus 5.5）；之二另有 Claude 對話（Claude Fable 5.2）</li>
+<li>操作者：許伃萱</li>
+<li>任務：專題規劃（PLAN v0.1 → v1.0）、課程指引對照</li>
+<li>費用或 API 依賴：Claude 訂閱方案（付費）；未使用外部 API</li>
+</ul>
+<h4 id="輸入與回應">輸入與回應</h4>
+<ul>
+<li>提示原文：見 <code>docs/transcripts/stage0_planning.md</code>（Claude Code 部分，全文未改寫）；Claude 對話的審查原文由本人另行整理。</li>
+<li>提供的資料類型：專題構想與規格（文字）、課程指引 PDF（公開文件，由 AI 下載閱讀）；未提供任何個資。</li>
+<li>主要回應：PLAN 各版本、<code>requirements_checklist.md</code>、決定事項與落差清單（G-01～G-21）。</li>
+<li>對話或檔案連結：<code>docs/transcripts/stage0_planning.md</code>、<code>docs/PLAN.md</code>、<code>docs/requirements_checklist.md</code></li>
+</ul>
+<h4 id="人類判斷">人類判斷</h4>
+<ul>
+<li>原先想法：題目、四關、技術限制與資料夾規定由本人先寫好（見逐字紀錄第一則訊息），再請 AI 規劃。</li>
+<li>接受、修改或拒絕：見上方第 1 筆之一～之三各欄。</li>
+</ul>
+<h4 id="驗證與修正">驗證與修正</h4>
+<ul>
+<li>獨立證據：理論值由 Claude 對話獨立核對；AI 以 Python 精確分數核算（同一份紀錄中可見）；指引要求以 PDF 原文逐條對照。</li>
+<li>修正紀錄：<code>docs/debug_log.md</code> D01（<code>.gitignore</code> 排除 docs/）、D02（替換腳本編碼錯誤）。</li>
+<li>其他如實揭露：AI 在一次更新 PLAN 時誤呼叫了一個與任務無關的文件工具的說明功能（唯讀，未建立、修改或傳送任何內容），已在對話中說明。</li>
+<li>commit：<code>0d73401</code>（plan: 專題規劃 v1.0；v0.1～v0.3 未分別 commit）</li>
+</ul>
+<h4 id="公開處理">公開處理</h4>
+<ul>
+<li>已刪除的個資或敏感欄位類型：email、本機使用者名稱與路徑、系統自動附加內容；不輸出 AI 隱藏思考內容。</li>
+<li>公開摘要與私密紀錄位置：公開版為 <code>docs/transcripts/stage0_planning.md</code>；原始對話檔留在本機 Claude Code 資料夾，不放入 repo。</li>
+</ul>
+<hr>
+<h2 id="第-2-筆-階段-1-環境與共用骨架">第 2 筆｜階段 1：環境與共用骨架</h2>
+<h3 id="工具與任務_1">工具與任務</h3>
+<ul>
+<li>日期：2026-12-17</li>
+<li>工具／模型：Claude Code（VS Code 擴充套件）；Claude Opus 5.5（<code>claude-opus-5-5</code>）</li>
+<li>操作者：許伃萱</li>
+<li>任務：依 PLAN 第 10 節完成階段 1；commit 與 push 授權</li>
+<li>費用或 API 依賴：Claude 訂閱方案（付費）；未使用外部 API。安裝套件時從 PyPI 與 CRAN 下載（經本人同意）。</li>
+</ul>
+<h3 id="輸入與回應_1">輸入與回應</h3>
+<ul>
+<li>提示原文：見 <code>docs/transcripts/</code>（階段 1 結束後匯出）。重點：</li>
+<li>授權 Claude Code 代為 commit 與 push：先 commit「plan: 專題規劃 v1.0」並 push；之後每個階段結束時先給變更摘要與建議的 commit 訊息，本人回覆「可以」後才 commit 並 push，沒有本人同意不得自行 commit；此授權記在 ai_log 與 meeting_notes。</li>
+<li>階段 1 一次做完再停；安裝套件、刪除檔案、建立 GitHub Issues、push 以外的任何網路傳送須先問本人。</li>
+<li>完成後跑所有測試並附實際輸出、更新 ai_log 與 todo_for_me、列出本人要做的事與建議的 commit 訊息。</li>
+<li>提供的資料類型：無新資料。</li>
+<li>主要回應（AI 實際做的事）：</li>
+<li>commit <code>0d73401</code>；push 失敗（本機 GitHub 驗證失敗，訊息：Invalid username or token），未嘗試其他驗證方式，列入本人待辦。</li>
+<li>經本人同意：建立 <code>.venv</code> 並安裝 pytest 8.3.4、markdown 3.7；安裝 renv 1.3.1 並在 <code>R/</code> 執行 <code>renv::init()</code>。</li>
+<li>新增：<code>.gitignore</code> 補項、<code>.env.example</code>、<code>LICENSE</code>（MIT）、<code>CHANGELOG.md</code>、<code>pytest.ini</code>、<code>python/requirements.txt</code>。</li>
+<li>R：<code>forest_probability.Rproj</code>、<code>utils.R</code>（mc_summary、make_result_row、check_results、plot_convergence、coverage_check、plot_coverage）、<code>renv.lock</code>、<code>.Rprofile</code>、<code>renv/</code>。</li>
+<li>網站：<code>site/index.htm</code>（作品介紹＋開始遊戲＋8 張卡片＋頁尾評分表連結）、<code>game.htm</code>、<code>summary.htm</code>、<code>media/G07_Video_Link.htm</code>、<code>assets/css/style.css</code>、<code>assets/js/common.js</code>、<code>progress.js</code>、<code>summary.js</code>、<code>assets/img/owl_teacher.svg</code>。</li>
+<li>測試：<code>test_site_files.py</code>、<code>test_no_secrets.py</code>、<code>pending_links.txt</code>。</li>
+<li>skill：<code>.claude/skills/sim-validation/SKILL.md</code>（指引要求的所有欄位）。</li>
+<li>文件：<code>proposal.md</code>、<code>meeting_notes.md</code>（12/17 起 5 則）、<code>roles.md</code>、<code>consent_notice.md</code>、<code>rubric.md</code>、<code>licenses.md</code>、<code>data_notes.md</code>、<code>test_report.md</code>、<code>debug_log.md</code>、<code>prompt_quality.md</code>（草稿）、<code>skill_usage.md</code>、<code>vibe_coding.md</code>、<code>agent_workflow.md</code>、<code>user_testing.md</code>、<code>rerun_log.md</code>、<code>final_check.md</code>；<code>AIReview/review_claude_chat.md</code>、<code>AIReview/summary.md</code>；README 骨架。</li>
+<li><code>python/export_transcript.py</code> 並匯出 <code>docs/transcripts/stage0_planning.md</code>。</li>
+<li>對話或檔案連結：<code>docs/transcripts/</code>、本階段 commit（待本人同意）</li>
+</ul>
+<h3 id="人類判斷_1">人類判斷</h3>
+<ul>
+<li>原先想法：本人要求階段 1 一次做完，並訂出必須先詢問的操作類型。</li>
+<li>接受的內容與理由：同意安裝 pytest、markdown、renv；接受階段 1 的全部產出。</li>
+<li>修改或拒絕的內容與理由：角色圖之後改用我自己以 ChatGPT 生成的 PNG，取代 SVG 版本（圖檔稍後提供）。</li>
+<li>我自己的驗證方式：自己開啟 site/index.htm 確認首頁有作品介紹、開始遊戲按鈕與 8 張卡片；自己對照兩篇引用文獻的期刊、卷期與頁碼；自己閱讀 meeting_notes、debug_log、prompt_quality，確認內容符合今天實際發生的事。</li>
+<li>其他決定：Claude 對話規劃審查只保留摘要，不放原文；push 改由我用 GitHub Desktop 執行，Claude Code 只 commit。</li>
+</ul>
+<h3 id="驗證與修正_1">驗證與修正</h3>
+<ul>
+<li>使用的獨立證據：pytest 實際執行輸出、R 自我測試輸出（<code>docs/test_report.md</code> T01–T03）；匯出的對話紀錄以 <code>grep</code> 檢查不含使用者名稱、email 與 AI 思考內容。</li>
+<li>預期與實際結果：pytest 14 項全部通過；R 自我測試三種錯誤輸入都被攔下。</li>
+<li>修改前後與 commit：本人回覆「可以」後 commit（<code>chore: 階段 1 環境與共用骨架</code>）</li>
+</ul>
+<h3 id="公開處理_1">公開處理</h3>
+<ul>
+<li>已刪除的個資或敏感欄位類型：對話紀錄同第 1 筆；測試報告中的本機路徑以 ~ 代替。</li>
+<li>公開摘要與私密紀錄位置：同第 1 筆。</li>
+</ul>
+<hr>
+<h2>第 3 筆｜階段 2：第 1 關切片（步驟 ①～④）</h2>
+<h3 id="工具與任務_2">工具與任務</h3>
+<ul>
+<li>日期：2026-12-17</li>
+<li>工具／模型：Claude Code（VS Code 擴充套件）；Claude Opus 5.5（<code>claude-opus-5-5</code>）</li>
+<li>操作者：許伃萱</li>
+<li>任務：第 1 關的 Python 精確值與測試、R 模擬與涵蓋率、交叉驗證與 skill 案例 1、關卡頁與 summary 接上；做到 ④ 就停，vibe coding 等本人試玩</li>
+<li>費用或 API 依賴：Claude 訂閱方案（付費）；未使用外部 API；本階段沒有安裝任何套件，也沒有網路傳送</li>
+</ul>
+<h3 id="輸入與回應_2">輸入與回應</h3>
+<ul>
+<li>提示原文：「commit 後請開始階段 2「第 1 關切片」的步驟 ① 到 ④（Python 與測試、R 模擬與涵蓋率、交叉驗證與 skill 案例 1、關卡頁與 summary 接上）。做到 ④ 完成就停，先不要做 vibe coding，那一步要等我試玩。完成後一樣附上測試實際輸出、需要我親自做的事、建議的 commit 訊息。」</li>
+<li>提供的資料類型：無新資料（全部是模擬資料）</li>
+<li>主要回應（AI 實際做的事）：</li>
+<li>① <code>python/forest_prob/monty.py</code>：Fraction 精確公式、窮舉所有情況、Python 模擬；<code>python/tests/test_monty.py</code> 61 項。</li>
+<li>② <code>R/level1_monty.R</code>（for 迴圈＋<code>sample</code>，處理 <code>sample(x, 1)</code> 在 x 只有一個值時的陷阱）、<code>R/run_all.R</code>（含 sessionInfo）；輸出 <code>R/output/level1_monty.csv</code>、<code>level1_coverage.csv</code>、<code>session_info.txt</code>，圖 1-1 收斂圖、圖 1-2 涵蓋率圖。</li>
+<li>③ <code>python/forest_prob/validate.py</code>、<code>python/cross_validate.py</code>、<code>python/tests/fixtures/</code>（1 個正常、7 個故意做壞的 csv）、<code>test_cross_validation.py</code> 21 項；以 Skill 工具呼叫 <code>sim-validation</code> 執行案例 1，報告貼在 <code>skill_usage.md</code>。</li>
+<li>④ <code>python/build_site.py</code>（先驗證、失敗就停；複製 R 圖；產生 <code>results_data.js</code>）、<code>site/level1_monty.htm</code>、<code>assets/js/level1_monty.js</code>、<code>assets/img/squirrel_lili.svg</code>（暫用）、CSS；<code>test_build_site.py</code> 4 項、<code>test_site_js.py</code>＋<code>python/tests/js/</code>（用電腦上已有的 node 執行頁面 JS 的煙霧測試）。</li>
+<li>自己發現並修正 2 個錯誤（<code>debug_log.md</code> D03、D04）。</li>
+<li>更新 <code>test_report.md</code>（T04–T09）、<code>data_notes.md</code>（SHA-256、比對表）、<code>agent_workflow.md</code>、<code>licenses.md</code>、<code>meeting_notes.md</code> ⑥ 追蹤欄、<code>todo_for_me.md</code>、<code>pending_links.txt</code>。</li>
+<li>docs 轉 HTML 依 PLAN 排在階段 5，本階段沒有做。</li>
+<li>對話或檔案連結：<code>docs/transcripts/</code>（之後匯出）、本階段 commit（待本人同意）</li>
+</ul>
+<h3 id="人類判斷_2">人類判斷</h3>
+<ul>
+<li>原先想法：（待本人填寫）</li>
+<li>接受的內容與理由：（待本人填寫）</li>
+<li>修改或拒絕的內容與理由：（待本人填寫）</li>
+<li>我自己的驗證方式：（待本人填寫）</li>
+</ul>
+<h3 id="驗證與修正_2">驗證與修正</h3>
+<ul>
+<li>使用的獨立證據：Python 窮舉（與 R 不同的方法）對 R 估計值做交叉驗證；pytest 102 項實際輸出；R <code>stopifnot</code> 與涵蓋率 0.940；無頭 Edge 截圖檢查版面。</li>
+<li>預期與實際結果：8/8 列在 4·SE 內（差距 0.48–1.44 SE）；涵蓋率在 93.5%–96.5% 內；pytest 102 passed。手機 375 px 版面尚未實測（T09）。</li>
+<li>修改前後與 commit：D03、D04 修正前後記在 <code>debug_log.md</code>；commit 待本人回覆「可以」</li>
+</ul>
+<h3 id="公開處理_2">公開處理</h3>
+<ul>
+<li>已刪除的個資或敏感欄位類型：測試輸出中的本機使用者路徑以 ~ 代替；<code>session_info.txt</code> 檢查過不含使用者名稱或路徑。</li>
+<li>公開摘要與私密紀錄位置：同第 1 筆。</li>
+</ul>
+<hr>
+<h2 id="第-4-筆-2026-12-20-組別改為-G05-本地影片與附件連結-第-4-關不做-統一換行">第 4 筆｜2026-12-20：組別改為 G05、本地影片與附件連結、第 4 關不做、統一換行</h2>
+<h3 id="工具與任務_3">工具與任務</h3>
+<ul>
+<li>日期：2026-12-20</li>
+<li>工具／模型：Claude Code（VS Code 擴充套件）；Claude Opus 5.5（<code>claude-opus-5-5</code>）</li>
+<li>操作者：許伃萱</li>
+<li>任務：依本人指示一次處理四件事，改完跑全部測試，給結果與建議 commit 訊息，本人同意後才 commit</li>
+<li>費用或 API 依賴：Claude 訂閱方案（付費）；未使用外部 API；沒有安裝套件，也沒有網路傳送</li>
+</ul>
+<h3 id="輸入與回應_3">輸入與回應</h3>
+<ul>
+<li>提示原文（摘要，完整原文見對話紀錄）：
+  1. 同意加 <code>.gitattributes</code> 統一換行，現在就做。
+  2. 老師重新編組，改為第 05 組（課程網頁 2026-12-18 更新）；所有第 07 組、G07 改成第 05 組、G05（成果包、manifest、ZIP <code>115-1_StatSoft_G05_Final_v1.zip</code>、報告簡報影片檔名、網站、README、PLAN、requirements_checklist、proposal、其他 docs 與測試）；種子 115007 不改並在 data_notes 註明；ai_log、meeting_notes、對話紀錄的歷史紀錄保留原文；meeting_notes 新增一則說明 12/18 組別變更。
+  3. 老師 2026-12-19 課程 FB 公告：MP4 須上傳課程伺服器並有本地端影片連結（雲端可保留但不能只有雲端）；簡報、報告與其他附件都要上傳並提供本地端連結；繳交前確認所有連結可開啟。MP4 放 <code>site/media/</code>、網頁可直接播放、不進 git 但列入 manifest、交件模式測試檢查存在；證據連結以本地檔案為主，GitHub 只當補充；同步更新 PLAN、requirements_checklist、測試、todo_for_me 與 meeting_notes。
+  4. 第 4 關確定不做，更新 PLAN 與提案的範圍說明。</li>
+<li>提供的資料類型：教師公告內容（本人轉述，Claude Code 沒有讀取課程網頁或 FB）</li>
+<li>主要回應（AI 實際做的事）：</li>
+<li>換行：新增 <code>.gitattributes</code>；<code>R/utils.R</code> 新增 <code>write_lf_csv()</code>、<code>write_lf_lines()</code>；重跑 <code>run_all.R</code>，數字與 12/17 相同；更正 data_notes 的 SHA-256（12/17 記錄的是 CRLF 副本）。</li>
+<li>組別：PLAN（v1.1，第 11 節舊紀錄保留原文並新增 11.5）、requirements_checklist（v1.2，第 C 節保留原文）、README、proposal、consent_notice、rubric、final_check、todo_for_me、網站、測試改用 G05；<code>site/media/G07_Video_Link.htm</code> 改名為 <code>G05_Video_Link.htm</code>；ai_log、test_report 執行輸出、AIReview 只在檔頭加註。</li>
+<li>本地連結：影片頁改為 <code>&lt;video&gt;</code> 播放 <code>G05_Video.mp4</code>（附 vtt 字幕軌與下載連結，雲端為補充）；首頁「報告與媒體」直接連到每個本地檔案、「程式與資料」把 GitHub 移到最後當補充；<code>.gitignore</code> 排除 <code>site/media/*.mp4</code>；<code>build_site.py</code> 新增 srt → vtt；新增 <code>python/list_external_links.py</code>；<code>test_site_files.py</code> 新增 7 項、<code>test_build_site.py</code> 新增 4 項。</li>
+<li>第 4 關：PLAN、proposal、README、data_notes、requirements_checklist 改為不做；網站移除第 4 關入口與總結列；<code>run_all.R</code> 移除第 4 關那行。</li>
+<li>meeting_notes 新增 ⑦（補記 12/17 階段 2 驗收）、⑧、⑨、⑩；CHANGELOG、test_report（T10–T13）、agent_workflow 更新。</li>
+<li>對話或檔案連結：<code>docs/transcripts/</code>（之後匯出）、本次 commit（待本人同意）</li>
+</ul>
+<h3 id="人類判斷_3">人類判斷</h3>
+<ul>
+<li>原先想法：（待本人填寫）</li>
+<li>接受的內容與理由：（待本人填寫）</li>
+<li>修改或拒絕的內容與理由：（待本人填寫）</li>
+<li>我自己的驗證方式：（待本人填寫）</li>
+</ul>
+<h3 id="驗證與修正_3">驗證與修正</h3>
+<ul>
+<li>使用的獨立證據：重跑 R 後與 12/17 的 csv 逐字比對（去掉 CR 後相同）；<code>git ls-files --eol</code>；pytest 115 項（114 passed、1 skipped）；交件模式 5 項如預期失敗；<code>grep</code> 確認網站與現行文件不再出現 G07（歷史紀錄除外）。</li>
+<li>預期與實際結果：符合預期；MP4、報告、簡報尚未製作，交件模式仍會失敗，屬預期。</li>
+<li>修改前後與 commit：本人回覆「可以」後 commit</li>
+</ul>
+<h3 id="公開處理_3">公開處理</h3>
+<ul>
+<li>已刪除的個資或敏感欄位類型：測試輸出的本機使用者路徑以 ~ 代替。</li>
+<li>公開摘要與私密紀錄位置：同第 1 筆。</li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../docs/index.htm">文件總覽</a>｜<a href="../index.htm">回成果首頁</a>｜<a href="../docs/rubric.htm">評分項目對照表</a></p></div>
+</footer>
+</body>
+</html>

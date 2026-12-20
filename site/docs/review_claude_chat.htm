@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 審查紀錄：Claude 對話（claude.ai）｜森林機率學院</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.htm">森林機率學院</a>
+    <nav><a href="../game.htm">關卡</a><a href="../docs/index.htm">文件</a><a href="../summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc-page">
+<p class="doc-source">原始檔：<code>AIReview/review_claude_chat.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
+<h1 id="AI-審查紀錄-Claude-對話-claude-ai">AI 審查紀錄：Claude 對話（claude.ai）</h1>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>審查者</td>
+<td>Claude 對話（claude.ai），模型 Claude Fable 5.2；非 Claude Code</td>
+</tr>
+<tr>
+<td>日期</td>
+<td>2026-12-17</td>
+</tr>
+<tr>
+<td>審查對象</td>
+<td><code>docs/PLAN.md</code> v0.2（規劃稿）</td>
+</tr>
+<tr>
+<td>操作者</td>
+<td>許伃萱</td>
+</tr>
+<tr>
+<td>對話原文</td>
+<td>不公開原文；以下為<strong>摘要</strong>（本人於 2026-12-17 決定只保留摘要）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="審查結果-摘要">審查結果（摘要）</h2>
+<ol>
+<li>四關理論值全部核對正確。</li>
+<li>完成順序改成垂直切片：先把第 1 關完整做完（Python 精確計算與測試 → R 模擬 → 交叉驗證 → 網頁），確認流程可行後再依序做第 2、3、4 關；環境整理和共用樣式放在第 1 關之前。</li>
+<li>加入課程要求的 AI 協作項目並規劃證據位置：AI skill（至少兩次使用案例，其中一次為邊界或異常）、vibe coding（以 commit 對照前後差異）、AI agent 流程（每步對應 commit）。</li>
+<li>加入交件項目：資料說明、首頁評分項目對照表、release 標籤與 ZIP＋manifest；site/ 必須能獨立運作。</li>
+<li>加入貫穿四關的主軸「哪一類問題的機率直覺錯得最離譜」，新增總結頁（資料只存在瀏覽器）。</li>
+</ol>
+<h2 id="處理結果">處理結果</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>處理</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>確認，無需修改</td>
+<td>PLAN 第 2 節</td>
+</tr>
+<tr>
+<td>2</td>
+<td>採納</td>
+<td>PLAN 第 10 節</td>
+</tr>
+<tr>
+<td>3</td>
+<td>採納</td>
+<td>PLAN 第 7 節</td>
+</tr>
+<tr>
+<td>4</td>
+<td>採納（後續依課程指引改為 G07 成果包結構）</td>
+<td>PLAN 第 1、5、8 節</td>
+</tr>
+<tr>
+<td>5</td>
+<td>採納（後續加入前後測）</td>
+<td>PLAN 第 6 節</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>註（2026-12-20）：組別於 2026-12-18 由 G07 改為 G05，成果包改名為 <code>G05/</code>；本檔保留審查當時的原文。</p>
+</blockquote>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../docs/index.htm">文件總覽</a>｜<a href="../index.htm">回成果首頁</a>｜<a href="../docs/rubric.htm">評分項目對照表</a></p></div>
+</footer>
+</body>
+</html>

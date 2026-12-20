@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成員與分工｜森林機率學院</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.htm">森林機率學院</a>
+    <nav><a href="../game.htm">關卡</a><a href="../docs/index.htm">文件</a><a href="../summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc-page">
+<p class="doc-source">原始檔：<code>docs/roles.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
+<h1 id="成員與分工">成員與分工</h1>
+<p>本組為一人一組，成員：<strong>許伃萱</strong>。依課程指引第 7 章，「1 人組以自我檢核及外部同學試跑補足交叉檢查」。</p>
+<table>
+<thead>
+<tr>
+<th>工作角色</th>
+<th>負責人</th>
+<th>主要產出</th>
+<th>交叉檢查方式</th>
+<th>證據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>問題與統計設計</td>
+<td>許伃萱</td>
+<td>研究問題、指標、三關推導</td>
+<td>Claude 對話規劃審查；理論值由 Python 獨立重算</td>
+<td><code>proposal.md</code>、<code>PLAN.md</code>、<code>AIReview/</code></td>
+</tr>
+<tr>
+<td>資料與程式實作</td>
+<td>許伃萱（Claude Code 協助產生程式，本人閱讀與決定）</td>
+<td>R 模擬、Python 驗證、網站</td>
+<td>pytest、R 與 Python 交叉驗證、skill <code>sim-validation</code></td>
+<td><code>test_report.md</code>、<code>skill_usage.md</code></td>
+</tr>
+<tr>
+<td>測試與 AI 協作</td>
+<td>許伃萱</td>
+<td>測試計畫、skill 文件、prompt 與除錯紀錄</td>
+<td>AI 審查（階段 7）、外部同學獨立重跑</td>
+<td><code>ai_log.md</code>、<code>debug_log.md</code>、<code>rerun_log.md</code></td>
+</tr>
+<tr>
+<td>整合與溝通</td>
+<td>許伃萱</td>
+<td>網站、報告、簡報、影片、授權清單</td>
+<td>外部同學試用與交件前交叉確認</td>
+<td><code>user_testing.md</code>、<code>final_check.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>外部協助者（人選待定）確定後補上：協助內容、日期與紀錄連結（不公開學號與聯絡方式）。</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../docs/index.htm">文件總覽</a>｜<a href="../index.htm">回成果首頁</a>｜<a href="../docs/rubric.htm">評分項目對照表</a></p></div>
+</footer>
+</body>
+</html>

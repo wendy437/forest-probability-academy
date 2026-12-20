@@ -266,12 +266,23 @@ def test_mp4_is_not_tracked_by_git():
     assert result.returncode == 0, "site/media/*.mp4 沒有被 .gitignore 排除"
 
 
+# site/docs/ 與 site/repro/ 是 docs、程式的轉檔或複本：歷史紀錄保留當時原文（PLAN 11.5），
+# 所以只檢查檔名，不檢查內容。
+HISTORY_DIRS = ("docs", "repro")
+
+
+def _is_history_copy(p):
+    return p.relative_to(SITE_ROOT).parts[0] in HISTORY_DIRS
+
+
 def test_no_old_group_id_in_site():
-    """2026-12-18 組別改為 G05：網站檔名與內容不可再出現 G07。"""
+    """2026-12-18 組別改為 G05：網站檔名與內容不可再出現 G07（歷史紀錄的轉檔除外）。"""
     bad = []
     for p in SITE_ROOT.rglob("*"):
         if OLD_GROUP in p.name:
             bad.append(p.relative_to(SITE_ROOT).as_posix())
+        elif _is_history_copy(p):
+            continue
         elif p.suffix in (".htm", ".js", ".css", ".txt") and OLD_GROUP in p.read_text(encoding="utf-8"):
             bad.append(p.relative_to(SITE_ROOT).as_posix() + "（內容）")
     assert not bad, f"仍有舊組別代號：{bad}"
@@ -283,7 +294,8 @@ def test_no_old_group_id_in_site():
 def test_level4_removed():
     """第 4 關 2026-12-20 決定不做：網站不可再連到第 4 關。"""
     found = [p.relative_to(SITE_ROOT).as_posix() for p in SITE_ROOT.rglob("*")
-             if p.suffix in (".htm", ".js") and "level4" in p.read_text(encoding="utf-8")]
+             if p.suffix in (".htm", ".js") and not _is_history_copy(p)
+             and "level4" in p.read_text(encoding="utf-8")]
     assert not found, f"仍有第 4 關的連結或資料：{found}"
 
 

@@ -77,10 +77,17 @@ def text_of(content):
     return ""
 
 
-def export(session_file, until=None):
+COMPACT_MARKER = "This session is being continued from a previous conversation"
+COMPACT_NOTE = ("〔系統訊息：對話太長，Claude Code 自動把前面的內容摘要後繼續。"
+                "摘要由系統產生、不是使用者撰寫，內容不列出。〕")
+
+
+def export(session_file, until=None, since=None):
+    """since：從含此文字的使用者訊息開始輸出（含該則）；until：遇到含此文字的使用者訊息就停止（不含該則）。"""
     lines = []
     ask_ids = set()
     stopped = False
+    started = since is None
     for raw in session_file.read_text(encoding="utf-8").splitlines():
         entry = json.loads(raw)
         if entry.get("isSidechain") or entry.get("type") not in ("user", "assistant"):
@@ -94,12 +101,19 @@ def export(session_file, until=None):
             text = redact(text_of(content))
             if not text:
                 continue
+            if not started and since in text:
+                started = True
+            if not started:
+                continue
             if until and until in text:
                 stopped = True
                 break
+            if entry.get("isCompactSummary") or text.startswith(COMPACT_MARKER):
+                lines.append("---\n\n" + COMPACT_NOTE)
+                continue
             lines.append("---\n\n### 使用者\n\n" + text)
         else:
-            if not isinstance(content, list):
+            if not started or not isinstance(content, list):
                 continue
             for b in content:
                 kind = b.get("type")
@@ -132,11 +146,14 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--title", default="Claude Code 對話紀錄")
     ap.add_argument("--until", default=None, help="遇到含此文字的使用者訊息就停止（不含該則）")
+    ap.add_argument("--since", default=None, help="從含此文字的使用者訊息開始（含該則）")
     args = ap.parse_args()
     session = args.session or default_session_file()
-    lines, stopped = export(session, args.until)
+    lines, stopped = export(session, args.until, args.since)
     if args.until and not stopped:
         raise SystemExit(f"找不到停止點：{args.until!r}")
+    if args.since and not lines:
+        raise SystemExit(f"找不到開始點：{args.since!r}")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     body = HEADER.format(title=args.title) + "\n" + "\n\n".join(lines) + "\n"
     args.out.write_text(body, encoding="utf-8", newline="\n")

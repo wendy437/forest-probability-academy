@@ -18,7 +18,8 @@ SECRET_PATTERNS = {
 }
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 # 允許出現 email 的檔案：renv.lock 內是第三方套件作者資訊（公開的套件中繼資料）
-EMAIL_ALLOWED_PREFIXES = ("R/renv.lock", "R/renv/")
+# site/repro/code/R/renv.lock 是同一份檔案複製進成果包（重現用）
+EMAIL_ALLOWED_PREFIXES = ("R/renv.lock", "R/renv/", "site/repro/code/R/renv.lock")
 FORBIDDEN_FILES = {".env", ".Renviron", ".httr-oauth", ".claude/settings.local.json"}
 TEXT_SUFFIXES = {".md", ".txt", ".py", ".r", ".htm", ".html", ".css", ".js", ".csv",
                  ".json", ".lock", ".ini", ".yml", ".yaml", ".rproj", ".svg", ".srt", ""}

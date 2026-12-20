@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 協作總覽｜森林機率學院</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.htm">森林機率學院</a>
+    <nav><a href="../game.htm">關卡</a><a href="../docs/index.htm">文件</a><a href="../summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc-page">
+<p class="doc-source">原始檔：<code>docs/ai.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
+<h1 id="AI-協作總覽">AI 協作總覽</h1>
+<blockquote>
+<p>115-1 程式設計與統計軟體　期末專題　第 05 組　操作者：許伃萱
+本頁整理本專題使用 AI 的方式與證據位置（課程指引第 6 章、附錄 B）。各項細節以連結的原始紀錄為準；「人類判斷」欄由本人填寫。</p>
+</blockquote>
+<h2 id="1-使用的-AI-工具">1. 使用的 AI 工具</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>模型或版本</th>
+<th>用途</th>
+<th>費用或外部 API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code（VS Code 擴充套件）</td>
+<td>Claude Opus 5.5（<code>claude-opus-5-5</code>）</td>
+<td>規劃、實作 R／Python／網站、測試、文件整理、執行 sim-validation skill</td>
+<td>Claude 訂閱方案（付費）；未使用外部 API</td>
+</tr>
+<tr>
+<td>Claude 對話（claude.ai）</td>
+<td>Claude Fable 5.2</td>
+<td>題目發想、多顧問討論、規劃審查</td>
+<td>Claude 訂閱方案（付費）；未使用外部 API</td>
+</tr>
+</tbody>
+</table>
+<p>網站與程式執行時<strong>不呼叫任何 AI 或外部服務</strong>；AI 只用在開發過程。</p>
+<h2 id="2-協作流程">2. 協作流程</h2>
+<figure class="flowchart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" class="flow-svg" role="img" aria-labelledby="ai-flow-title ai-flow-desc" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="15">
+  <title id="ai-flow-title">AI 協作流程圖</title>
+  <desc id="ai-flow-desc">左欄是 AI agent 六個步驟：Define 由本人定義需求，Plan 由 Claude Code 提出計畫，Review 由本人與 AI 審查，Code 由 Claude Code 實作，Test 執行 pytest、R 檢查與 sim-validation skill，Reflect 記錄修正與限制。右欄是本人的決策點：決定題目範圍、批准計畫、安裝套件或刪除檔案前先確認、試玩與判斷統計結論、push 與交件。每一步完成後 commit。測試失敗時回到 Code。</desc>
+  <defs>
+    <marker id="af-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f4d3a"/>
+    </marker>
+  </defs>
+  <rect width="720" height="640" fill="#fbf7ee"/>
+  <text x="40" y="34" font-weight="bold" fill="#1f4d3a">AI agent 步驟（Claude Code）</text>
+  <text x="430" y="34" font-weight="bold" fill="#D55E00">★ 本人決策點</text>
+
+  <!-- 六個步驟 -->
+  <g>
+    <rect x="40" y="50" width="330" height="62" rx="12" fill="#ffffff" stroke="#1f4d3a" stroke-width="3"/>
+    <text x="58" y="77" font-weight="bold" fill="#1f4d3a">Define　定義</text>
+    <text x="58" y="100" fill="#1d1d1d">需求、限制、驗收條件</text>
+    <line x1="205" y1="112" x2="205" y2="140" stroke="#1f4d3a" stroke-width="3" marker-end="url(#af-arrow)"/>
+
+    <rect x="40" y="143" width="330" height="62" rx="12" fill="#ffffff" stroke="#1f4d3a" stroke-width="3"/>
+    <text x="58" y="170" font-weight="bold" fill="#1f4d3a">Plan　規劃</text>
+    <text x="58" y="193" fill="#1d1d1d">docs/PLAN.md、步驟與測試清單</text>
+    <line x1="205" y1="205" x2="205" y2="233" stroke="#1f4d3a" stroke-width="3" marker-end="url(#af-arrow)"/>
+
+    <rect x="40" y="236" width="330" height="62" rx="12" fill="#ffffff" stroke="#1f4d3a" stroke-width="3"/>
+    <text x="58" y="263" font-weight="bold" fill="#1f4d3a">Review　審查</text>
+    <text x="58" y="286" fill="#1d1d1d">Claude 對話審查、對照課程指引</text>
+    <line x1="205" y1="298" x2="205" y2="326" stroke="#1f4d3a" stroke-width="3" marker-end="url(#af-arrow)"/>
+
+    <rect x="40" y="329" width="330" height="62" rx="12" fill="#ffffff" stroke="#0072B2" stroke-width="3"/>
+    <text x="58" y="356" font-weight="bold" fill="#0072B2">Code　實作</text>
+    <text x="58" y="379" fill="#1d1d1d">R 模擬、Python 驗證、網站</text>
+    <line x1="205" y1="391" x2="205" y2="419" stroke="#1f4d3a" stroke-width="3" marker-end="url(#af-arrow)"/>
+
+    <rect x="40" y="422" width="330" height="80" rx="12" fill="#ffffff" stroke="#0072B2" stroke-width="3"/>
+    <text x="58" y="449" font-weight="bold" fill="#0072B2">Test　測試</text>
+    <text x="58" y="472" fill="#1d1d1d">pytest＋node、R stopifnot</text>
+    <text x="58" y="493" fill="#1d1d1d">sim-validation skill（失敗即停）</text>
+    <line x1="205" y1="502" x2="205" y2="530" stroke="#1f4d3a" stroke-width="3" marker-end="url(#af-arrow)"/>
+
+    <rect x="40" y="533" width="330" height="62" rx="12" fill="#ffffff" stroke="#1f4d3a" stroke-width="3"/>
+    <text x="58" y="560" font-weight="bold" fill="#1f4d3a">Reflect　反思</text>
+    <text x="58" y="583" fill="#1d1d1d">debug_log、test_report、限制</text>
+  </g>
+
+  <!-- 測試失敗回到 Code -->
+  <path d="M40,462 C10,462 10,360 38,360" fill="none" stroke="#9a3412" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#af-arrow)"/>
+  <text x="4" y="418" fill="#9a3412" font-size="13" transform="rotate(-90 14 418)">失敗→修正</text>
+
+  <!-- 決策點 -->
+  <g font-size="14">
+    <rect x="430" y="55" width="260" height="52" rx="10" fill="#fff1e6" stroke="#D55E00" stroke-width="2"/>
+    <text x="444" y="78" fill="#1d1d1d">題目、範圍、技術限制</text>
+    <text x="444" y="98" fill="#555555">（由本人訂定）</text>
+    <line x1="370" y1="81" x2="428" y2="81" stroke="#D55E00" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <rect x="430" y="148" width="260" height="52" rx="10" fill="#fff1e6" stroke="#D55E00" stroke-width="2"/>
+    <text x="444" y="171" fill="#1d1d1d">批准計畫、待決事項</text>
+    <text x="444" y="191" fill="#555555">（meeting_notes 決策日誌）</text>
+    <line x1="370" y1="174" x2="428" y2="174" stroke="#D55E00" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <rect x="430" y="241" width="260" height="52" rx="10" fill="#fff1e6" stroke="#D55E00" stroke-width="2"/>
+    <text x="444" y="264" fill="#1d1d1d">採納或拒絕審查意見</text>
+    <text x="444" y="284" fill="#555555">（AIReview）</text>
+    <line x1="370" y1="267" x2="428" y2="267" stroke="#D55E00" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <rect x="430" y="334" width="260" height="52" rx="10" fill="#fff1e6" stroke="#D55E00" stroke-width="2"/>
+    <text x="444" y="357" fill="#1d1d1d">安裝套件、刪除檔案、網路</text>
+    <text x="444" y="377" fill="#555555">（AI 執行前先問本人）</text>
+    <line x1="370" y1="360" x2="428" y2="360" stroke="#D55E00" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <rect x="430" y="436" width="260" height="52" rx="10" fill="#fff1e6" stroke="#D55E00" stroke-width="2"/>
+    <text x="444" y="459" fill="#1d1d1d">試玩回饋、統計結論判斷</text>
+    <text x="444" y="479" fill="#555555">（vibe coding、skill 結論）</text>
+    <line x1="370" y1="462" x2="428" y2="462" stroke="#D55E00" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <rect x="430" y="538" width="260" height="52" rx="10" fill="#fff1e6" stroke="#D55E00" stroke-width="2"/>
+    <text x="444" y="561" fill="#1d1d1d">push、交件、人類判斷欄</text>
+    <text x="444" y="581" fill="#555555">（由本人執行與填寫）</text>
+    <line x1="370" y1="564" x2="428" y2="564" stroke="#D55E00" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+  <text x="40" y="625" fill="#555555" font-size="13">每一步完成後 commit（前綴 feat:、test:、fix:、docs:、chore:、reflect:、vibe:、release:）</text>
+</svg></figure>
+<ul>
+<li>流程依指引第 6 章：Define → Plan → Review → Code → Test → Reflect，每一步對應 commit，對照表見 <a href="agent_workflow.htm">AI agent 流程與 commit 對照</a>。</li>
+<li>橘色框是本人的決策點：題目與範圍、批准計畫、採納審查意見、安裝套件／刪除檔案／網路傳送前的確認、試玩回饋與統計結論、push 與交件。</li>
+<li>2026-12-20 起本人授權 Claude Code「連續作業模式」：每完成一個步驟自行 commit；安裝套件、刪除檔案或無法解決的錯誤仍須停下來問本人（見 <a href="meeting_notes.htm">決策日誌</a>）。</li>
+</ul>
+<h2 id="3-AI-skill-sim-validation-模擬結果驗證">3. AI skill：sim-validation（模擬結果驗證）</h2>
+<ul>
+<li>定義檔：<a href="skill_sim_validation.htm">SKILL.md</a>；腳本 <code>python/cross_validate.py</code>、<code>python/forest_prob/validate.py</code>。</li>
+<li>用途：R 模擬完成後檢查欄位、範圍，並與 Python 以不同方法算出的精確值交叉驗證；<strong>只檢查、不宣告統計結論正確，失敗立即停止</strong>。</li>
+<li>使用案例（一般、邊界、異常）與每次的輸出報告：<a href="skill_usage.htm">skill 使用紀錄</a>。</li>
+</ul>
+<h2 id="4-證據清單">4. 證據清單</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 使用紀錄</td>
+<td>每階段一筆：工具與任務、輸入與回應、人類判斷、驗證與修正、公開處理</td>
+<td><a href="ai_log.htm">ai_log</a></td>
+</tr>
+<tr>
+<td>agent 流程</td>
+<td>各階段做了什麼、人工決策點、commit</td>
+<td><a href="agent_workflow.htm">agent_workflow</a></td>
+</tr>
+<tr>
+<td>skill 使用</td>
+<td>sim-validation 三個案例的報告</td>
+<td><a href="skill_usage.htm">skill_usage</a></td>
+</tr>
+<tr>
+<td>vibe coding</td>
+<td>第 1 關原型以自然語言迭代的紀錄</td>
+<td><a href="vibe_coding.htm">vibe_coding</a></td>
+</tr>
+<tr>
+<td>提示品質</td>
+<td>修訂前後的提示評分</td>
+<td><a href="prompt_quality.htm">prompt_quality</a></td>
+</tr>
+<tr>
+<td>除錯紀錄</td>
+<td>AI 產出的錯誤與修正（真實發生的才記錄）</td>
+<td><a href="debug_log.htm">debug_log</a></td>
+</tr>
+<tr>
+<td>測試報告</td>
+<td>pytest、R 檢查、交叉驗證的實際輸出</td>
+<td><a href="test_report.htm">test_report</a></td>
+</tr>
+<tr>
+<td>AI 審查</td>
+<td>審查發現、處理結果與未處理理由</td>
+<td><a href="aireview_summary.htm">AI 審查摘要</a>、<a href="review_claude_chat.htm">規劃審查（Claude 對話）</a></td>
+</tr>
+<tr>
+<td>對話紀錄</td>
+<td>Claude Code 對話的去識別化公開版</td>
+<td><a href="transcripts/stage0_planning.htm">階段 0：專題規劃</a>、<a href="transcripts/stage1_development.htm">階段 1 起：開發過程</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-驗證-AI-產出的方式">5. 驗證 AI 產出的方式</h2>
+<ul>
+<li><strong>兩種語言、兩種方法</strong>：R 用模擬，Python 用精確分數、窮舉或排容原理；兩邊差距必須在 4 個標準誤內（SE = 0 時完全相等），不調整容差。</li>
+<li><strong>自動測試</strong>：pytest 檢查 Python 計算、交叉驗證、網站連結與檔名、沒有帳密；node 實際執行每一關的網頁程式。</li>
+<li><strong>可重現</strong>：R 固定種子 115007，重跑後 csv 的 SHA-256 必須相同（<a href="rerun_log.htm">重跑紀錄</a>）。</li>
+<li><strong>人工判斷</strong>：試玩、統計結論與各筆紀錄的人類判斷欄由本人確認後填寫。</li>
+</ul>
+<h2 id="6-公開處理">6. 公開處理</h2>
+<ul>
+<li>對話紀錄由 <code>python/export_transcript.py</code> 匯出：刪除 email、本機使用者名稱與路徑、系統自動附加內容；<strong>不輸出 AI 的隱藏思考內容</strong>；工具執行只留一行摘要。</li>
+<li>不公開的項目：個人反思、試用者同意書（受限，交給教師私密收件區，列在 manifest）。</li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../docs/index.htm">文件總覽</a>｜<a href="../index.htm">回成果首頁</a>｜<a href="../docs/rubric.htm">評分項目對照表</a></p></div>
+</footer>
+</body>
+</html>

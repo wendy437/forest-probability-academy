@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重現說明｜森林機率學院</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.htm">森林機率學院</a>
+    <nav><a href="../game.htm">關卡</a><a href="../docs/index.htm">文件</a><a href="../summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc-page">
+<p class="doc-source">原始檔：<code>docs/reproduce.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
+<h1 id="重現說明">重現說明</h1>
+<blockquote>
+<p>第 05 組「森林機率學院」：如何從程式重新產生網站上的所有數字與圖。成果包內已附上程式與資料（本頁連結都是本地檔案），GitHub repo 只是補充。</p>
+</blockquote>
+<p id="build-version" class="pending">開發版：交件版本標籤與 commit SHA 由 python/make_package.py 打包時寫入。</p>
+<h2 id="1-需要什麼">1. 需要什麼</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>版本</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作業系統</td>
+<td>Windows 11（開發環境）</td>
+<td>macOS／Linux 也可以，指令中的路徑改成 <code>/</code></td>
+</tr>
+<tr>
+<td>R</td>
+<td>4.3.3</td>
+<td>只用 base R；套件管理 renv 1.3.1（<a href="code/R/renv.lock">renv.lock</a>）</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.10.1</td>
+<td>pytest 8.3.4、markdown 3.7（<a href="code/python/requirements.txt">requirements.txt</a>）</td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td>任意近期版本（開發用 v22）</td>
+<td>只有網頁冒煙測試需要；沒有 Node 時那幾項測試會略過</td>
+</tr>
+<tr>
+<td>網路、帳號、API</td>
+<td>不需要</td>
+<td>網站與程式都可離線執行，沒有任何費用</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-重跑步驟">2. 重跑步驟</h2>
+<ol>
+<li><strong>R 模擬</strong>：用 RStudio 開啟 <code>R/forest_probability.Rproj</code>，在 Console 執行 <code>renv::restore()</code>，再執行 <code>source("run_all.R")</code>。
+   命令列也可以：在 <code>R/</code> 資料夾執行 <code>Rscript run_all.R</code>。</li>
+<li><strong>Python 環境</strong>（repo 根目錄）：</li>
+</ol>
+<p><code>python -m venv .venv
+   .venv\Scripts\activate
+   python -m pip install -r python/requirements.txt</code></p>
+<ol start="3">
+<li><strong>交叉驗證</strong>：<code>python python/cross_validate.py --level 1</code>（第 2、3 關改成 <code>--level 2</code>、<code>--level 3</code>）。</li>
+<li><strong>產生網站資料與文件頁</strong>：<code>python python/build_site.py</code>（任何一關交叉驗證失敗就停止）。</li>
+<li><strong>測試</strong>：<code>python -m pytest</code>。</li>
+<li><strong>打包</strong>：<code>python python/make_package.py</code>，產生 <code>dist/G05/</code>、<code>dist/G05_manifest.csv</code> 與 ZIP。</li>
+</ol>
+<h2 id="3-預期結果與容差">3. 預期結果與容差</h2>
+<table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>預期</th>
+<th>大約時間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_all.R</code></td>
+<td>每一關的 <code>stopifnot()</code> 全部通過；涵蓋率第 1 關 0.940、第 2 關 0.946、第 3 關 0.958</td>
+<td>約 6 分鐘</td>
+</tr>
+<tr>
+<td>重跑一致性</td>
+<td>同一種子（115007）重跑，<code>R/output/*.csv</code> 的 SHA-256 和<a href="../docs/data_notes.htm">資料說明</a>記錄的一樣</td>
+<td>—</td>
+</tr>
+<tr>
+<td>交叉驗證</td>
+<td>每一列 |R 估計值 − Python 精確值| ≤ 4·SE；SE = 0 的列完全相等</td>
+<td>1 秒內</td>
+</tr>
+<tr>
+<td>pytest</td>
+<td>全部通過（開發期間「影片尚未放入」那一項會略過）</td>
+<td>約 10 秒</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最小示例</strong>：第 1 關三洞、老師開 1 洞，R 模擬 N = 10,000 次，換洞贏的估計值應在 2/3 ± 4·SE（約 0.648–0.686）之內；本組結果是 0.6601。</p>
+<p><strong>確定性與不確定的步驟</strong>：R 與 Python 的結果固定（種子 115007、Python <code>random.Random(20261217)</code>）；網頁上的即時模擬用瀏覽器亂數，每次略有不同，不作為正式結果。</p>
+<h2 id="4-成果包內附的程式與資料">4. 成果包內附的程式與資料</h2>
+<ul>
+<li>資料：<a href="data/index.htm">repro/data/</a>：R 各關結果 csv、涵蓋率、<code>session_info.txt</code>、交叉驗證結果 <code>cross_validation.csv</code>。欄位定義見<a href="../docs/data_notes.htm">資料說明</a>。</li>
+<li>程式：<a href="code/index.htm">repro/code/</a>：R（<code>R/</code>）、Python（<code>python/</code>）與測試，資料夾結構和 repo 相同。</li>
+<li>授權：程式 MIT（<a href="code/LICENSE.txt">LICENSE</a>）；文件與原創圖片 CC BY-NC 4.0（<a href="../docs/licenses.htm">授權與引用</a>）。</li>
+</ul>
+<h2 id="5-已知問題">5. 已知問題</h2>
+<ul>
+<li>網站的角色與道具圖目前是暫代圖，本人提供正式 PNG 後同名替換即可生效，不影響任何數字。</li>
+<li>課程伺服器若限制上傳檔案大小，MP4 可能需要壓縮（交件前確認）。</li>
+</ul>
+<h2 id="6-補充-GitHub-repo">6. 補充：GitHub repo</h2>
+<p>完整版本歷史在 <a href="https://github.com/wendy437/forest-probability-academy">GitHub repo</a>（補充，本地檔案已足以重現）。</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../docs/index.htm">文件總覽</a>｜<a href="../index.htm">回成果首頁</a>｜<a href="../docs/rubric.htm">評分項目對照表</a></p></div>
+</footer>
+</body>
+</html>

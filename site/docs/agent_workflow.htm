@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agent 流程與 commit 對照｜森林機率學院</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.htm">森林機率學院</a>
+    <nav><a href="../game.htm">關卡</a><a href="../docs/index.htm">文件</a><a href="../summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc-page">
+<p class="doc-source">原始檔：<code>docs/agent_workflow.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
+<h1 id="AI-agent-流程與-commit-對照">AI agent 流程與 commit 對照</h1>
+<blockquote>
+<p>依課程指引第 6 章：Define → Plan → Review → Code → Test → Reflect。
+每步對應 commit 前綴：<code>define:</code>、<code>plan:</code>、<code>review:</code>、<code>feat:</code>、<code>test:</code>、<code>fix:</code>、<code>reflect:</code>（另有 <code>vibe:</code>、<code>docs:</code>、<code>chore:</code>、<code>release:</code>）。
+★ 表示人工決策點。</p>
+</blockquote>
+<h2 id="階段-0-規劃-2026-12-17">階段 0：規劃（2026-12-17）</h2>
+<table>
+<thead>
+<tr>
+<th>階段</th>
+<th>做了什麼</th>
+<th>人工決策點</th>
+<th>commit</th>
+<th>證據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Define</td>
+<td>本人寫下題目、四關、技術限制與資料夾規定，要求先只做規劃</td>
+<td>★ 題目、範圍與技術限制由本人訂定</td>
+<td>—</td>
+<td><code>ai_log.md</code> 第 1 筆</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Claude Code 產生 PLAN v0.1（結構、理論值、分工、測試、順序）</td>
+<td>—</td>
+<td>—</td>
+<td><code>ai_log.md</code> 第 1 筆</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>本人決定六項待決事項；Claude 對話審查 v0.2 提出四點；Claude Code 對照課程指引提出 21 項落差</td>
+<td>★ 六項決定；★ 審查意見全部採納；★ 21 項採納並調整（首頁版面、前後測、第 4 關改可選等）</td>
+<td>—</td>
+<td><code>AIReview/review_claude_chat.md</code>、<code>requirements_checklist.md</code>、<code>meeting_notes.md</code></td>
+</tr>
+<tr>
+<td>Reflect</td>
+<td>定案 PLAN v1.0</td>
+<td>★ 本人確認後 commit</td>
+<td><code>0d73401</code></td>
+<td><code>PLAN.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>說明：v0.1～v0.3 的中間版本沒有分別 commit，全部包含在 <code>0d73401</code> 中；各版本的修改內容記在 <code>ai_log.md</code> 第 1 筆之一～之三。之後的階段改為每步各自 commit。</p>
+<h2 id="階段-1-環境與共用骨架-2026-12-17">階段 1：環境與共用骨架（2026-12-17）</h2>
+<table>
+<thead>
+<tr>
+<th>階段</th>
+<th>做了什麼</th>
+<th>人工決策點</th>
+<th>commit</th>
+<th>證據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan</td>
+<td>依 PLAN 第 10 節列出階段 1 工作</td>
+<td>★ 本人授權「一次做完再停」，並規定哪些操作要先問</td>
+<td>—</td>
+<td><code>meeting_notes.md</code> ④</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>建立 site 骨架、測試、R 共用函式、renv、skill 文件、文件範本、對話匯出程式</td>
+<td>★ 本人同意安裝 pytest、markdown、renv</td>
+<td><code>aa666ea</code></td>
+<td><code>ai_log.md</code> 第 2 筆</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>執行 pytest（見 <code>test_report.md</code> T01–T03）</td>
+<td>—</td>
+<td><code>aa666ea</code></td>
+<td><code>test_report.md</code></td>
+</tr>
+<tr>
+<td>Review</td>
+<td>本人驗收階段 1</td>
+<td>★ 接受全部產出；角色圖改用本人提供的 PNG；push 改由本人執行</td>
+<td><code>aa666ea</code></td>
+<td><code>meeting_notes.md</code> ⑥</td>
+</tr>
+</tbody>
+</table>
+<h2>階段 2：第 1 關切片（2026-12-17，步驟 ①～④；⑤ vibe coding 等本人試玩）</h2>
+<table>
+<thead>
+<tr>
+<th>階段</th>
+<th>做了什麼</th>
+<th>人工決策點</th>
+<th>commit</th>
+<th>證據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan</td>
+<td>依 PLAN 第 10 節做步驟 ①～④</td>
+<td>★ 本人指定做到 ④ 就停，vibe coding 等試玩</td>
+<td>—</td>
+<td><code>meeting_notes.md</code> ⑥</td>
+</tr>
+<tr>
+<td>Code／Test ①</td>
+<td><code>monty.py</code>（公式＋窮舉＋Python 模擬）、<code>test_monty.py</code> 61 項</td>
+<td>—</td>
+<td>（待 commit）</td>
+<td><code>test_report.md</code> T04</td>
+</tr>
+<tr>
+<td>Code／Test ②</td>
+<td><code>level1_monty.R</code>、<code>run_all.R</code>：8 個情境、收斂圖、涵蓋率實驗</td>
+<td>—</td>
+<td>（待 commit）</td>
+<td>T05</td>
+</tr>
+<tr>
+<td>Code／Test ③</td>
+<td><code>validate.py</code>、<code>cross_validate.py</code>、fixtures、<code>test_cross_validation.py</code>；以 Skill 工具執行 sim-validation 案例 1</td>
+<td>★ 案例 1 結論待本人判斷</td>
+<td>（待 commit）</td>
+<td><code>skill_usage.md</code> 案例 1、T06、D03</td>
+</tr>
+<tr>
+<td>Code／Test ④</td>
+<td><code>build_site.py</code>、<code>level1_monty.htm</code>／<code>.js</code>、松鼠 SVG（暫用）、CSS；summary 接上</td>
+<td>—</td>
+<td>（待 commit）</td>
+<td>T07、T08、D04</td>
+</tr>
+<tr>
+<td>Reflect</td>
+<td>（本人試玩、vibe coding 後，於步驟 ⑥ 填寫）</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2026-12-20-組別-教師公告與範圍調整-非切片的維護工作">2026-12-20：組別、教師公告與範圍調整（非切片的維護工作）</h2>
+<table>
+<thead>
+<tr>
+<th>階段</th>
+<th>做了什麼</th>
+<th>人工決策點</th>
+<th>commit</th>
+<th>證據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Define</td>
+<td>本人提出四項調整：統一換行、組別 G07→G05、教師 12/19 本地檔案公告、第 4 關不做</td>
+<td>★ 四項都由本人決定；種子不改、歷史紀錄保留原文也由本人指定</td>
+<td>—</td>
+<td><code>meeting_notes.md</code> ⑧～⑩</td>
+</tr>
+<tr>
+<td>Code</td>
+<td><code>.gitattributes</code>、R <code>write_lf_csv()</code>、改名與文件更新、影片頁、首頁本地連結、<code>build_site.py</code> 字幕轉檔、<code>list_external_links.py</code></td>
+<td>—</td>
+<td>（待 commit）</td>
+<td><code>ai_log.md</code> 第 4 筆</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>新增 11 項測試；重跑 R 確認結果相同；交件模式負向檢查</td>
+<td>—</td>
+<td>（待 commit）</td>
+<td><code>test_report.md</code> T10–T13</td>
+</tr>
+</tbody>
+</table>
+<h2 id="反思範本-每個切片結束時填寫">反思範本（每個切片結束時填寫）</h2>
+<pre><code>- 修正紀錄：
+- 通過條件與結果：
+- 剩餘限制：
+- 下次工作：
+</code></pre>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../docs/index.htm">文件總覽</a>｜<a href="../index.htm">回成果首頁</a>｜<a href="../docs/rubric.htm">評分項目對照表</a></p></div>
+</footer>
+</body>
+</html>

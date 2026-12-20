@@ -9,13 +9,3 @@ media/G05_Subtitles.srt
 media/G05_Subtitles.vtt
 media/G05_Video.mp4
 media/G05_Transcript.pdf
-repro/reproduce.htm
-docs/proposal.htm
-docs/roles.htm
-docs/test_report.htm
-docs/data_notes.htm
-docs/meeting_notes.htm
-docs/changelog.htm
-docs/ai.htm
-docs/licenses.htm
-docs/rubric.htm

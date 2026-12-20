@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>提示品質評量（修訂前後）｜森林機率學院</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.htm">森林機率學院</a>
+    <nav><a href="../game.htm">關卡</a><a href="../docs/index.htm">文件</a><a href="../summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc-page">
+<p class="doc-source">原始檔：<code>docs/prompt_quality.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
+<h1 id="提示品質評量-修訂前後">提示品質評量（修訂前後）</h1>
+<blockquote>
+<p>依課程指引附錄 B：五個面向各 0–2 分，總分 0–10，用來比較提示修訂前後品質。好的提示仍不能保證正確，必須實際測試。
+狀態：<strong>AI 草稿，待本人確認分數</strong>。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>面向</th>
+<th>2 分</th>
+<th>1 分</th>
+<th>0 分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>問題與背景</td>
+<td>目標、使用者與情境明確</td>
+<td>只有大致任務</td>
+<td>缺任務或目標</td>
+</tr>
+<tr>
+<td>輸入與假設</td>
+<td>欄位、資料性質與假設清楚</td>
+<td>部分資訊缺漏</td>
+<td>無法判斷輸入</td>
+</tr>
+<tr>
+<td>限制與倫理</td>
+<td>範圍、資料限制、禁止事項明確</td>
+<td>只有一般提醒</td>
+<td>未處理重要風險</td>
+</tr>
+<tr>
+<td>輸出規格</td>
+<td>可檢查的格式與完成條件</td>
+<td>只有概略格式</td>
+<td>輸出不可驗收</td>
+</tr>
+<tr>
+<td>驗證與追問</td>
+<td>要求測試、例外及不確定處澄清</td>
+<td>提到檢查但不具體</td>
+<td>直接接受生成結果</td>
+</tr>
+</tbody>
+</table>
+<h2 id="評量-1-規劃階段第一個提示-對照指引的提示">評量 1：規劃階段第一個提示 → 對照指引的提示</h2>
+<ul>
+<li><strong>修訂前</strong>：第 1 筆的規劃提示（全文見 <code>transcripts/</code>）</li>
+<li><strong>修訂後</strong>：第 1 筆之三，要求讀指引 PDF、逐條對照、列出落差並停下（全文見 <code>transcripts/</code>）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>面向</th>
+<th>修訂前（草稿）</th>
+<th>修訂後（草稿）</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>問題與背景</td>
+<td>2</td>
+<td>2</td>
+<td>兩者都說明課程、組別、主題與目的</td>
+</tr>
+<tr>
+<td>輸入與假設</td>
+<td>1</td>
+<td>2</td>
+<td>修訂後提供指引 PDF 作為依據，並說明讀不到時的處理</td>
+</tr>
+<tr>
+<td>限制與倫理</td>
+<td>2</td>
+<td>2</td>
+<td>都有「不寫程式／不改 PLAN」與帳密限制</td>
+</tr>
+<tr>
+<td>輸出規格</td>
+<td>2</td>
+<td>2</td>
+<td>都指定檔名與內容欄位</td>
+</tr>
+<tr>
+<td>驗證與追問</td>
+<td>1</td>
+<td>2</td>
+<td>修訂後要求以 PDF 原文為準、列出不一致之處</td>
+</tr>
+<tr>
+<td><strong>總分</strong></td>
+<td><strong>8</strong></td>
+<td><strong>10</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="評量-2-待選">評量 2：（待選）</h2>
+<p>（之後挑一個實作階段的提示做修訂前後比較）</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../docs/index.htm">文件總覽</a>｜<a href="../index.htm">回成果首頁</a>｜<a href="../docs/rubric.htm">評分項目對照表</a></p></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>專題提案與範圍確認表（附錄 A 格式）｜森林機率學院</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.htm">森林機率學院</a>
+    <nav><a href="../game.htm">關卡</a><a href="../docs/index.htm">文件</a><a href="../summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc-page">
+<p class="doc-source">原始檔：<code>docs/proposal.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
+<h1 id="專題提案與範圍確認表-附錄-A-格式">專題提案與範圍確認表（附錄 A 格式）</h1>
+<ul>
+<li><strong>組別</strong>：G05（一人一組；2026-12-18 教師重新編組，原為 G07）</li>
+<li><strong>題目</strong>：森林機率學院——用動物闖關測試你的機率直覺</li>
+<li><strong>成員及分工</strong>：許伃萱（全部角色，見 <code>roles.md</code>）</li>
+<li><strong>提案日期</strong>：2026-12-17（2026-12-20 修訂：組別改為 G05；第 4 關改為不做；影片與附件改為本地端連結為主）</li>
+<li><strong>GitHub</strong>：https://github.com/wendy437/forest-probability-academy</li>
+<li><strong>時程說明</strong>：本專題於 2026-12-17 開始，12/17–12/20 壓縮開發，12/21–12/23 修正，12/24 上課互評前完成。</li>
+</ul>
+<hr>
+<h2 id="1-動機與使用者">1 動機與使用者</h2>
+<ul>
+<li><strong>使用者</strong>：修習機率統計的同學（例如本課程同學），以及想檢查自己機率直覺的高中生與大學生。</li>
+<li><strong>遇到的困難</strong>：面對看似簡單的機率問題時，直覺答案常和正確答案差很多，例如以為蒙提霍爾換不換都是 50%、以為生日相同要上百人、低估集滿貼紙要買的數量、把偵測器準確率誤當成「真的是小偷」的機率。</li>
+<li><strong>公開資訊支持</strong>（待本人查核引用是否正確，見 <code>todo_for_me.md</code>）：</li>
+<li>Tversky, A., &amp; Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. <em>Science, 185</em>(4157), 1124–1131.</li>
+<li>Gigerenzer, G., &amp; Hoffrage, U. (1995). How to improve Bayesian reasoning without instruction: Frequency formats. <em>Psychological Review, 102</em>(4), 684–704.</li>
+</ul>
+<h2 id="2-研究或設計問題">2 研究或設計問題</h2>
+<ul>
+<li><strong>一句可檢驗的問題</strong>：三類機率問題中，哪一類的直覺猜測與正確答案的誤差倍數最大？看完模擬與解釋後，同類型變化題的誤差是否變小？</li>
+<li><strong>主要指標</strong>：誤差倍數 = max(猜測 ÷ 正確, 正確 ÷ 猜測)；後測誤差倍數 ≤ 1.25 視為「接近正確」。</li>
+<li><strong>比較基準</strong>：常見直覺答案（第 1 關 50%、第 2 關約 183 隻、第 3 關 n 罐）。</li>
+</ul>
+<h2 id="3-統計數理核心">3 統計數理核心</h2>
+<table>
+<thead>
+<tr>
+<th>關卡</th>
+<th>機率機制</th>
+<th>理論值（預設參數）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 蒙提霍爾（n 洞、開 k 洞）</td>
+<td>P(換贏) = (n−1) / [n(n−1−k)]</td>
+<td>n = 3：2/3</td>
+</tr>
+<tr>
+<td>2 生日問題（一年 d 天）</td>
+<td>P = 1 − ∏(d−i)/d</td>
+<td>d = 365：23 隻過半（0.5073）</td>
+</tr>
+<tr>
+<td>3 集點問題（n 種）</td>
+<td>E[T] = n·H_n</td>
+<td>n = 6：14.7 罐</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>驗證方式</strong>：R 蒙地卡羅模擬（SE、95% CI、收斂圖、涵蓋率實驗）；Python 以窮舉與精確分數獨立重算並交叉驗證（容差 ±4·SE）。</li>
+<li><strong>重要假設</strong>：均勻、獨立；生日忽略閏年。</li>
+</ul>
+<h2 id="4-資料與蒐集-模擬與試用設計">4 資料與蒐集（模擬與試用設計）</h2>
+<ul>
+<li><strong>模擬資料</strong>：全部由本組程式產生，參數為教學用假設情境；種子、次數與生成規則記在 <code>data_notes.md</code>。</li>
+<li><strong>試用設計</strong>：3–5 位同意參與的試用者，先閱讀 <code>consent_notice.md</code>，再試玩必做關卡；只匿名彙整各關前後測誤差倍數與困惑點，不記姓名與學號。結果只做描述，不推論因果。</li>
+<li><strong>獨立重跑</strong>：1 位同學用全新資料夾下載候選版，依 README 重跑。</li>
+</ul>
+<h2 id="5-核心成果與範圍">5 核心成果與範圍</h2>
+<table>
+<thead>
+<tr>
+<th>必做</th>
+<th>可選</th>
+<th>不做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1–3 關（Python、R、交叉驗證、網頁）；總結頁；指引要求的所有交件文件（影片 MP4、報告、簡報與附件都上傳課程伺服器並提供本地端連結）</td>
+<td>第 1 關以外的 vibe coding 迭代</td>
+<td>第 4 關「狐狸偵探抓小偷」（貝氏定理；原為可選，2026-12-20 決定不做，集中時間完成第 1–3 關與交件文件）；帳號登入、伺服器後端、收集或上傳使用者資料、音樂音效</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>最小可用流程</strong>：打開 <code>index.htm</code> → 開始遊戲 → 第 1 關猜答案 → 看模擬與理論值 → 聽解釋 → 變化題 → 總結頁看誤差。</li>
+</ul>
+<h2 id="6-工具與-AI">6 工具與 AI</h2>
+<ul>
+<li><strong>R</strong>：蒙地卡羅模擬、SE、CI、收斂圖、涵蓋率實驗（base R、renv）。</li>
+<li><strong>Python</strong>：精確計算、窮舉、交叉驗證、網站資料與成果包產生、pytest。</li>
+<li><strong>AI agent 流程</strong>：Define → Plan → Review → Code → Test → Reflect，每步對應 commit（<code>agent_workflow.md</code>）。</li>
+<li><strong>AI skill</strong>：<code>sim-validation</code>（模擬結果驗證），至少兩次使用，含邊界與異常案例。</li>
+<li><strong>人工審查點</strong>：每階段結束由本人閱讀變更並回覆同意後才 commit；安裝、刪檔、建立 Issues、push 以外的網路傳送須先經本人同意。</li>
+</ul>
+<h2 id="7-分工與時程">7 分工與時程</h2>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12/17</td>
+<td>規劃、環境與共用骨架</td>
+</tr>
+<tr>
+<td>12/17–18</td>
+<td>第 1 關完整切片（含 vibe coding）</td>
+</tr>
+<tr>
+<td>12/18–19</td>
+<td>第 2、3 關</td>
+</tr>
+<tr>
+<td>12/19</td>
+<td>整合與文件</td>
+</tr>
+<tr>
+<td>12/20</td>
+<td>確定不做第 4 關</td>
+</tr>
+<tr>
+<td>12/20</td>
+<td>AI 審查、候選版 <code>rc1</code></td>
+</tr>
+<tr>
+<td>12/21–23</td>
+<td>外部重跑、試用、修正；報告、簡報、影片（MP4 放進成果包）</td>
+</tr>
+<tr>
+<td>12/23</td>
+<td><code>final-v1.0</code> 交件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-驗收與風險">8 驗收與風險</h2>
+<ul>
+<li><strong>成功門檻</strong>：pytest 全部通過；R 與 Python 差距 ≤ 4·SE（SE = 0 時完全相等）；涵蓋率 93.5%–96.5%；必做關卡在手機與桌機都能完成；網站沒有任何網路請求；外部同學依 README 重跑成功。</li>
+<li><strong>成本</strong>：無（不使用付費 API；Claude 訂閱方案為既有）。</li>
+<li><strong>風險與備案</strong>：時間不足 → 已於 12/20 捨棄第 4 關；找不到試用者 → 改由本人以固定示例展示，並在報告中如實說明樣本不足；R 執行過慢 → 降低涵蓋率實驗的重複次數並記錄。</li>
+</ul>
+<h2 id="9-公開與倫理">9 公開與倫理</h2>
+<ul>
+<li>公開：網站、程式、文件、模擬資料（MIT／CC BY-NC 4.0）。</li>
+<li>不公開：個人反思、同意書、試用者身分（交教師私密收件區或不蒐集）。</li>
+<li>素材：角色為自製（本人以 ChatGPT 生成 PNG，開發中以 SVG 暫代；來源寫在 <code>licenses.md</code>），不使用音樂與第三方圖片。</li>
+</ul>
+<h2 id="提案前的五個自問">提案前的五個自問</h2>
+<ol>
+<li><strong>拿掉統計核心作品還一樣嗎？</strong> 不一樣：每關的核心就是模擬、理論值與誤差比較。</li>
+<li><strong>能否在期限內完成核心？</strong> 必做範圍限定第 1–3 關；第 4 關已於 12/20 決定不做。</li>
+<li><strong>資料拿不到怎麼辦？</strong> 主要資料為模擬產生，不依賴外部資料。</li>
+<li><strong>指標能否由他人驗證？</strong> 理論值可手算與程式重算；指標在開發前定義（本文件）。</li>
+<li><strong>是否涉及個資或著作權？</strong> 試用只收匿名答題結果；角色原創。</li>
+</ol>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../docs/index.htm">文件總覽</a>｜<a href="../index.htm">回成果首頁</a>｜<a href="../docs/rubric.htm">評分項目對照表</a></p></div>
+</footer>
+</body>
+</html>

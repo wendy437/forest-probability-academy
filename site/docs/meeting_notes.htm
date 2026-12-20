@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>決策日誌（合作歷程）｜森林機率學院</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.htm">森林機率學院</a>
+    <nav><a href="../game.htm">關卡</a><a href="../docs/index.htm">文件</a><a href="../summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc-page">
+<p class="doc-source">原始檔：<code>docs/meeting_notes.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
+<h1 id="決策日誌-合作歷程">決策日誌（合作歷程）</h1>
+<blockquote>
+<p>依課程指引第 7 章欄位記錄。本專題於 2026-12-17 開始，自當日起如實記錄，不補寫之前的週次。
+一人一組：參與者如實寫「許伃萱」與實際使用的 AI 工具；有外部同學參與時另外註明。</p>
+</blockquote>
+<hr>
+<h2>2026-12-17（四）①　規劃方向與技術規格</h2>
+<ul>
+<li><strong>日期與方式</strong>：2026-12-17，非同步文字（VS Code 中的 Claude Code 對話）；參與者：許伃萱、Claude Code（AI）</li>
+<li><strong>問題與選項</strong>：</li>
+<li>renv 放在 repo 根目錄或 <code>R/</code> 內？</li>
+<li>第 1 關預設：老師只開 1 個洞，或開到只剩 1 個洞？</li>
+<li>「準確率 95%」如何定義？</li>
+<li><strong>決議與理由</strong>：renv 放 <code>R/</code> 並建 <code>.Rproj</code>（根目錄乾淨、RStudio 點兩下即可）；第 1 關預設開到只剩一個洞（直覺落差最明顯，進階可調）；準確率解讀為敏感度 95%、偽陽性率 5%，兩次警報假設互相獨立；刪除 <code>.gitignore</code> 中的 <code>docs/</code>；角色名稱與 AIReview 格式定案。詳見 <code>PLAN.md</code> 第 11.1 節。</li>
+<li><strong>後續工作</strong>：Claude Code 更新 PLAN；檢查人：許伃萱</li>
+<li><strong>追蹤結果</strong>：已完成（PLAN v0.2）</li>
+</ul>
+<h2>2026-12-17（四）②　外部 AI 規劃審查</h2>
+<ul>
+<li><strong>日期與方式</strong>：2026-12-17，非同步文字；參與者：許伃萱、Claude 對話（claude.ai）</li>
+<li><strong>問題與選項</strong>：PLAN v0.2 是否有缺漏？</li>
+<li><strong>決議與理由</strong>：審查認為理論值正確，並提出四點：垂直切片、AI 協作證據、交件項目、四關主軸；本人全部採納。紀錄見 <code>AIReview/review_claude_chat.md</code>。</li>
+<li><strong>後續工作</strong>：Claude Code 修訂為 v0.3；檢查人：許伃萱</li>
+<li><strong>追蹤結果</strong>：已完成</li>
+</ul>
+<h2>2026-12-17（四）③　對照課程指引</h2>
+<ul>
+<li><strong>日期與方式</strong>：2026-12-17，課堂說明＋非同步文字；參與者：許伃萱、Claude Code（AI）</li>
+<li><strong>問題與選項</strong>：PLAN v0.3 與指引 v1.1 的 21 項落差（G-01～G-21）如何處理？截止時間為何？</li>
+<li><strong>決議與理由</strong>：</li>
+<li>教師 12/17 課堂說明：時程表僅供參考，實際期限為 12/24 上課互評前；網頁設計不規定樣版。本組目標 12/20 完成，12/21–12/23 修正。</li>
+<li>G-01～G-21 全部採納，調整：首頁 8 張卡片＋評分表放內頁；每關前後測；提案日期寫 2026-12-17；決策日誌自 12/17 起；只記真實發生的事；第 4 關改為可選。</li>
+<li>公開署名許伃萱；授權程式 MIT、文件與原創圖片 CC BY-NC 4.0。</li>
+<li><strong>後續工作</strong>：Claude Code 修訂 PLAN v1.0、更新對照清單；檢查人：許伃萱</li>
+<li><strong>追蹤結果</strong>：已完成，commit <code>0d73401</code>（plan: 專題規劃 v1.0）</li>
+</ul>
+<h2>2026-12-17（四）④　commit 與 push 授權</h2>
+<ul>
+<li><strong>日期與方式</strong>：2026-12-17，非同步文字；參與者：許伃萱、Claude Code（AI）</li>
+<li><strong>問題與選項</strong>：commit 與 push 由本人手動執行，或授權 AI 代為執行？</li>
+<li><strong>決議與理由</strong>：授權 Claude Code 代為 commit 與 push。規則：</li>
+<li>每個階段結束時，Claude Code 先提供變更摘要與建議的 commit 訊息，本人回覆「可以」後才 commit 並 push；沒有本人同意不得自行 commit。</li>
+<li>安裝套件、刪除檔案、建立 GitHub Issues、push 以外的任何網路傳送，執行前都要先問本人。</li>
+<li>理由：符合指引第 6 章「agent 執行刪檔、安裝、網路傳送前須由組員確認範圍」。</li>
+<li><strong>後續工作</strong>：Claude Code 依規則執行；檢查人：許伃萱</li>
+<li><strong>追蹤結果</strong>：commit <code>0d73401</code> 已完成；push 因本機 GitHub 驗證失敗尚未完成（需本人重新登入，見 <code>todo_for_me.md</code>）</li>
+</ul>
+<h2>2026-12-17（四）⑤　階段 1 套件安裝</h2>
+<ul>
+<li><strong>日期與方式</strong>：2026-12-17，非同步文字；參與者：許伃萱、Claude Code（AI）</li>
+<li><strong>問題與選項</strong>：是否安裝 Python 套件（pytest、markdown）與 R 套件 renv？</li>
+<li><strong>決議與理由</strong>：本人同意兩者都安裝（只裝在本機，不上傳任何東西）。</li>
+<li><strong>後續工作</strong>：Claude Code 建立 <code>.venv</code>、安裝 pytest 8.3.4 與 markdown 3.7；安裝 renv 1.3.1 並在 <code>R/</code> 初始化</li>
+<li><strong>追蹤結果</strong>：已完成</li>
+</ul>
+<h2>2026-12-17（四）⑥　push 方式調整與階段 1 驗收</h2>
+<ul>
+<li><strong>日期與方式</strong>：2026-12-17，非同步文字；參與者：許伃萱、Claude Code（AI）</li>
+<li><strong>問題與選項</strong>：push 由 Claude Code 執行（本機 GitHub 登入已失效），或由本人執行？</li>
+<li><strong>決議與理由</strong>：</li>
+<li>push 改由本人用 GitHub Desktop 執行；Claude Code 之後只 commit，不 push。commit 仍須本人回覆「可以」後才執行。</li>
+<li>本人驗收階段 1 並同意 commit；角色圖之後改用本人以 ChatGPT 生成的 PNG 取代 SVG（圖檔稍後提供）。</li>
+<li>Claude 對話規劃審查只保留摘要，不放原文。</li>
+<li>同意開始階段 2 步驟 ①～④；vibe coding 等本人試玩後再做。</li>
+<li><strong>後續工作</strong>：Claude Code commit 階段 1、進行階段 2 ①～④；本人用 GitHub Desktop push、提供角色 PNG</li>
+<li><strong>追蹤結果</strong>：2026-12-17 Claude Code 已 commit 階段 1（<code>aa666ea</code>，未 push）；階段 2 步驟 ①～④ 完成，本人同意後 commit 為 <code>6ad7791</code>（見 ⑦）。push 與角色 PNG 由本人處理中。</li>
+</ul>
+<h2>2026-12-17（四）⑦　階段 2 步驟 ①～④ 驗收</h2>
+<ul>
+<li><strong>日期與方式</strong>：2026-12-17，非同步文字；參與者：許伃萱、Claude Code（AI）</li>
+<li><strong>問題與選項</strong>：階段 2 第 1 關切片 ①～④ 是否 commit？<code>.vscode/</code> 要不要進 git？</li>
+<li><strong>決議與理由</strong>：</li>
+<li>同意用建議訊息 commit（<code>6ad7791 feat(level1): 第 1 關 Python、R、交叉驗證與關卡頁</code>），不包含 <code>.vscode/</code>，並把 <code>.vscode/</code> 加進 <code>.gitignore</code>（VS Code 個人設定，與作品無關）。</li>
+<li>Claude Code 之後一律用繁體中文回覆。</li>
+<li>commit 後先停，等本人試玩後再做 vibe coding。</li>
+<li><strong>後續工作</strong>：本人試玩第 1 關、提供角色 PNG、用 GitHub Desktop push</li>
+<li><strong>追蹤結果</strong>：（待追蹤）</li>
+</ul>
+<h2>2026-12-18（五）⑧　組別由第 07 組改為第 05 組</h2>
+<ul>
+<li><strong>日期與方式</strong>：教師於課程網頁公告（2026-12-18 更新）；本人 2026-12-20 告知 Claude Code，本則於 2026-12-20 記錄</li>
+<li><strong>問題與選項</strong>：教師重新編組，本組改為第 05 組（仍為一人組）。已寫進檔名與文件的 G07 要不要全部改？歷史紀錄怎麼處理？亂數種子 115007（含 07）要不要改？</li>
+<li><strong>決議與理由</strong>：</li>
+<li>專案中所有現行的「第 07 組／G07」改為「第 05 組／G05」：成果包資料夾、manifest、ZIP 檔名（<code>115-1_StatSoft_G05_Final_v1.zip</code>）、報告／簡報／影片等檔名、網站各頁、README、PLAN、requirements_checklist、proposal、其他文件與測試。</li>
+<li>R 亂數種子 115007 <strong>不改</strong>：改了會讓已產生並驗證過的結果無法原樣重現；在 data_notes 與 <code>utils.R</code> 註明是組別變更前訂的。</li>
+<li>ai_log、meeting_notes、對話紀錄、測試報告中的實際輸出、AIReview 審查摘要等歷史紀錄保留原文，只在檔頭加註。</li>
+<li><strong>後續工作</strong>：Claude Code 修改檔案並加測試（網站不得再出現 G07）；本人製作報告、簡報、影片時使用 G05 檔名</li>
+<li><strong>追蹤結果</strong>：（待追蹤）</li>
+</ul>
+<h2>2026-12-19（六）⑨　教師公告：影片與附件必須上傳課程伺服器</h2>
+<ul>
+<li><strong>日期與方式</strong>：教師 2026-12-19 於課程 FB 公告；本人 2026-12-20 告知 Claude Code，本則於 2026-12-20 記錄</li>
+<li><strong>問題與選項</strong>：原規劃 MP4 只放雲端、網頁放雲端連結；公告要求 MP4 上傳課程伺服器、網頁要有本地端影片連結（雲端可保留但不能只有雲端），簡報、報告與其他附件也都要有本地端連結，繳交前確認所有連結可開啟。</li>
+<li><strong>決議與理由</strong>：</li>
+<li>MP4 放 <code>site/media/G05_Video.mp4</code>，影片頁用 <code>&lt;video&gt;</code> 直接播放並附字幕軌；雲端連結只當補充。</li>
+<li>MP4 太大，<strong>不進 git</strong>（<code>.gitignore</code> 排除），但列入 manifest（含 SHA-256）；交件模式測試檢查 MP4 與所有附件存在。</li>
+<li>首頁與評分對照表的證據連結以成果包內的本地檔案為主，GitHub 連結只當補充。</li>
+<li>外部連結無法自動測試（網站與測試都不連網），改用 <code>python/list_external_links.py</code> 列出後人工逐一點開。</li>
+<li>同步更新 PLAN、requirements_checklist、測試與 todo_for_me。</li>
+<li><strong>後續工作</strong>：Claude Code 修改網站、測試與文件；本人影片完成後把 MP4 放進 <code>site/media/</code>，交件前執行交件模式測試並人工點開外部連結</li>
+<li><strong>追蹤結果</strong>：（待追蹤）</li>
+</ul>
+<h2>2026-12-20（日）⑩　第 4 關確定不做；統一換行</h2>
+<ul>
+<li><strong>日期與方式</strong>：2026-12-20，非同步文字；參與者：許伃萱、Claude Code（AI）</li>
+<li><strong>問題與選項</strong>：
+  1. 第 4 關（可選）要不要做？（原訂 12/19 檢查點決定）
+  2. Claude Code 在階段 2 結束時指出：R 在 Windows 寫出的 csv 是 CRLF 換行，在 Mac／Linux 下載後 SHA-256 會不同，網站資料一致性測試會失敗。要現在修，還是等 vibe coding 時再修？</li>
+<li><strong>決議與理由</strong>：
+  1. 第 4 關<strong>確定不做</strong>，更新 PLAN 與提案的範圍說明，網站移除第 4 關入口與總結列。
+  2. 現在就修：新增 <code>.gitattributes</code>（文字檔一律 LF），R 改用 <code>write_lf_csv()</code> 寫 LF。</li>
+<li><strong>後續工作</strong>：Claude Code 修改並重跑 R、更新 data_notes 的 SHA-256；本人確認後同意 commit</li>
+<li><strong>追蹤結果</strong>：（待追蹤）</li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../docs/index.htm">文件總覽</a>｜<a href="../index.htm">回成果首頁</a>｜<a href="../docs/rubric.htm">評分項目對照表</a></p></div>
+</footer>
+</body>
+</html>

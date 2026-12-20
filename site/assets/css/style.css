@@ -164,3 +164,12 @@ video { display: block; width: 100%; height: auto; background: #000; border-radi
 .toc ol { columns: 2 12rem; padding-left: 1.4rem; }
 .flowchart { background: #fff; padding: 0.5rem; border-radius: var(--radius); }
 .flow-svg { width: 100%; height: auto; max-width: 720px; display: block; margin: 0 auto; }
+
+/* 文件頁（由 build_site.py 從 Markdown 轉出） */
+.doc-page { padding-bottom: 2rem; }
+.doc-page .doc-source { font-size: 0.85rem; color: var(--muted); }
+.doc-page table { display: block; overflow-x: auto; max-width: 100%; }
+.doc-page pre { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 0.8rem; overflow-x: auto; white-space: pre; }
+.doc-page blockquote { margin: 1rem 0; padding: 0.5rem 1rem; border-left: 5px solid var(--leaf); background: #fff; }
+.doc-page h2 { margin-top: 2rem; }
+.doc-page img { max-width: 100%; height: auto; }

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模擬資料說明（data notes）｜森林機率學院</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.htm">森林機率學院</a>
+    <nav><a href="../game.htm">關卡</a><a href="../docs/index.htm">文件</a><a href="../summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc-page">
+<p class="doc-source">原始檔：<code>docs/data_notes.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
+<h1 id="模擬資料說明-data-notes">模擬資料說明（data notes）</h1>
+<blockquote>
+<p>依課程指引第 5、8 章撰寫。狀態：骨架（各關完成後補上內容）。</p>
+</blockquote>
+<h2 id="1-參數來源">1. 參數來源</h2>
+<p>所有參數皆為<strong>教學用假設情境</strong>，不是真實觀測資料：</p>
+<table>
+<thead>
+<tr>
+<th>關卡</th>
+<th>參數</th>
+<th>來源與理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>n = 3（經典版）、n = 5（後測）；老師開到只剩一洞</td>
+<td>蒙提霍爾經典設定與其推廣</td>
+</tr>
+<tr>
+<td>2</td>
+<td>d = 365（一般一年天數，忽略閏年）、d = 100（後測）</td>
+<td>生日問題經典設定與其推廣</td>
+</tr>
+<tr>
+<td>3</td>
+<td>n = 6（網站預設）、n = 10（後測）</td>
+<td>教學上容易理解的貼紙種類數</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-資料檔清單">2. 資料檔清單</h2>
+<p>（每個資料檔填寫：來源與權利、蒐集與樣本、資料字典、整合方式、品質紀錄）</p>
+<table>
+<thead>
+<tr>
+<th>檔案</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R/output/level1_monty.csv</code></td>
+<td>尚未產生</td>
+</tr>
+<tr>
+<td><code>R/output/level2_birthday.csv</code></td>
+<td>尚未產生</td>
+</tr>
+<tr>
+<td><code>R/output/level3_coupon.csv</code></td>
+<td>尚未產生</td>
+</tr>
+<tr>
+<td><code>python/output/cross_validation.csv</code></td>
+<td>尚未產生</td>
+</tr>
+</tbody>
+</table>
+<h3 id="共同欄位字典-R-輸出-csv">共同欄位字典（R 輸出 csv）</h3>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>型態</th>
+<th>單位</th>
+<th>意義</th>
+<th>缺失值規則</th>
+<th>敏感性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>level</td>
+<td>整數</td>
+<td>—</td>
+<td>關卡編號 1–4</td>
+<td>不可缺</td>
+<td>無</td>
+</tr>
+<tr>
+<td>scenario</td>
+<td>文字</td>
+<td>—</td>
+<td>情境名稱（如 <code>switch</code>、<code>stay</code>）</td>
+<td>不可缺</td>
+<td>無</td>
+</tr>
+<tr>
+<td>n</td>
+<td>整數</td>
+<td>個</td>
+<td>樹洞數或貼紙種類數</td>
+<td>不適用時為 NA</td>
+<td>無</td>
+</tr>
+<tr>
+<td>k</td>
+<td>整數</td>
+<td>個／隻</td>
+<td>老師開的洞數或動物隻數</td>
+<td>不適用時為 NA</td>
+<td>無</td>
+</tr>
+<tr>
+<td>d</td>
+<td>整數</td>
+<td>天</td>
+<td>一年天數</td>
+<td>不適用時為 NA</td>
+<td>無</td>
+</tr>
+<tr>
+<td>n_sim</td>
+<td>整數</td>
+<td>次</td>
+<td>模擬次數</td>
+<td>不可缺</td>
+<td>無</td>
+</tr>
+<tr>
+<td>estimate</td>
+<td>實數</td>
+<td>比例或罐</td>
+<td>模擬估計值</td>
+<td>不可缺</td>
+<td>無</td>
+</tr>
+<tr>
+<td>se</td>
+<td>實數</td>
+<td>同上</td>
+<td>標準誤</td>
+<td>不可缺</td>
+<td>無</td>
+</tr>
+<tr>
+<td>ci_low、ci_high</td>
+<td>實數</td>
+<td>同上</td>
+<td>95% 信賴區間</td>
+<td>不可缺</td>
+<td>無</td>
+</tr>
+<tr>
+<td>theory</td>
+<td>實數</td>
+<td>同上</td>
+<td>理論值</td>
+<td>不可缺</td>
+<td>無</td>
+</tr>
+<tr>
+<td>seed</td>
+<td>整數</td>
+<td>—</td>
+<td>亂數種子（115007）</td>
+<td>不可缺</td>
+<td>無</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-亂數與可重現性">3. 亂數與可重現性</h2>
+<table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>種子</th>
+<th>亂數方法</th>
+<th>可重現？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R 模擬</td>
+<td><code>set.seed(115007)</code>，每支關卡腳本開頭設定（115007 是 2026-12-17 依「課程 115、原第 07 組」訂的；2026-12-18 改為第 05 組後刻意不改，讓已產生的結果可以原樣重現）</td>
+<td><code>RNGkind()</code>：Mersenne-Twister、Inversion、Rejection（R 4.3.3 預設，2026-12-17 實際查詢）</td>
+<td>是</td>
+</tr>
+<tr>
+<td>Python 模擬</td>
+<td><code>random.Random(20261217)</code></td>
+<td>MT19937</td>
+<td>是</td>
+</tr>
+<tr>
+<td>網站即時模擬</td>
+<td>無法設定</td>
+<td>瀏覽器 <code>Math.random()</code></td>
+<td>否（每次略有不同）</td>
+</tr>
+</tbody>
+</table>
+<p>跨語言相同種子也不保證相同序列，所以 R 與 Python 以統計容差比較，不要求逐筆相同。</p>
+<h2 id="4-資料快照">4. 資料快照</h2>
+<table>
+<thead>
+<tr>
+<th>檔案</th>
+<th>產生方式</th>
+<th>列數</th>
+<th>SHA-256</th>
+<th>commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R/output/level1_monty.csv</code></td>
+<td><code>R/run_all.R</code> → <code>level1_monty.R</code>，2026-12-17 首次產生，2026-12-20 重跑數字完全相同</td>
+<td>8</td>
+<td><code>57804c327aba7039abfcb412343deaecb6eac6548ee58e82c4c843b5e37c651d</code></td>
+<td><code>6ad7791</code>（內容）；LF 換行版 SHA-256 自 12/20 起</td>
+</tr>
+<tr>
+<td><code>R/output/level1_coverage.csv</code></td>
+<td>同上（涵蓋率實驗 M = 1,000、N = 1,000）</td>
+<td>1</td>
+<td><code>2b6b76126ecc23deb37f9c41972f5d04c7d4f3eb54710c6791807e35bd272eed</code></td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>python/output/cross_validation.csv</code></td>
+<td><code>python/cross_validate.py --level 1</code></td>
+<td>8</td>
+<td><code>b7035b4aefe33eff548e50ea4c5f1e29721db32f371a198d0bd52d2381b0b246</code></td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<p><strong>SHA-256 更正（2026-12-20）</strong>：12/17 記錄的 <code>f6adee73…</code>、<code>95591fad…</code> 是 Windows 工作目錄裡 CRLF 換行副本的值，和 git 裡（LF）的檔案不一致，其他電腦下載後會對不起來。12/20 加入 <code>.gitattributes</code>（文字檔一律 LF），R 改用 <code>write_lf_csv()</code> 寫 LF，上表為 LF 版本的值；csv 的數字內容沒有改變。</p>
+<p><code>R/output/session_info.txt</code> 記錄執行環境（R 4.3.3、Windows 11、RNGkind、套件版本）。網站的 <code>site/assets/js/results_data.js</code> 由 <code>python/build_site.py</code> 產生，裡面記錄 csv 的 SHA-256；<code>test_build_site.py</code> 會檢查兩者一致。</p>
+<p><strong>涵蓋率結果檔的額外欄位</strong>（<code>levelX_coverage.csv</code>）：<code>n_rep</code>（重複次數）、<code>coverage</code>（95% CI 包含理論值的比例），其餘欄位意義同上表。</p>
+<h2 id="5-R-與-Python-結果比對表">5. R 與 Python 結果比對表</h2>
+<p><strong>第 1 關</strong>（R：N = 10,000，種子 115007；Python：窮舉所有情況的精確分數）</p>
+<table>
+<thead>
+<tr>
+<th>n</th>
+<th>k</th>
+<th>策略</th>
+<th>R 估計值</th>
+<th>95% CI</th>
+<th>Python 精確值</th>
+<th>差距 ÷ SE</th>
+<th>4·SE 內</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>不換</td>
+<td>0.3399</td>
+<td>0.3306–0.3492</td>
+<td>1/3</td>
+<td>+1.39</td>
+<td>是</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>換</td>
+<td>0.6601</td>
+<td>0.6508–0.6694</td>
+<td>2/3</td>
+<td>−1.39</td>
+<td>是</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>不換</td>
+<td>0.2563</td>
+<td>0.2477–0.2649</td>
+<td>1/4</td>
+<td>+1.44</td>
+<td>是</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>換</td>
+<td>0.3706</td>
+<td>0.3611–0.3801</td>
+<td>3/8</td>
+<td>−0.91</td>
+<td>是</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>不換</td>
+<td>0.2521</td>
+<td>0.2436–0.2606</td>
+<td>1/4</td>
+<td>+0.48</td>
+<td>是</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>換</td>
+<td>0.7479</td>
+<td>0.7394–0.7564</td>
+<td>3/4</td>
+<td>−0.48</td>
+<td>是</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3</td>
+<td>不換</td>
+<td>0.2042</td>
+<td>0.1963–0.2121</td>
+<td>1/5</td>
+<td>+1.04</td>
+<td>是</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3</td>
+<td>換</td>
+<td>0.7958</td>
+<td>0.7879–0.8037</td>
+<td>4/5</td>
+<td>−1.04</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>涵蓋率實驗（n = 3、換洞，重複 1,000 次、每次 N = 1,000）：0.940，在 93.5%–96.5% 內。</p>
+<p><strong>注意</strong>：同一組 (n, k) 的「不換」與「換」來自<strong>同一批</strong>模擬，兩列不是互相獨立的估計。k = n − 2 時兩者互補（每局恰好一方贏），所以差距 ÷ SE 正負相反、大小相同；n = 4、k = 1 時換洞也可能換到另一個空洞，兩者不互補。</p>
+<h2 id="6-試用紀錄摘要">6. 試用紀錄摘要</h2>
+<p>（實際試用後填入，見 <code>user_testing.md</code>）</p>
+<h2 id="7-限制">7. 限制</h2>
+<ul>
+<li>模擬基於均勻與獨立假設；真實生日分布有季節性，生日問題的真實機率會略高。</li>
+<li>蒙地卡羅估計有隨機誤差，以 SE 與 95% CI 呈現。</li>
+<li>試用者人數少且非隨機抽樣，結果只能描述，不能推論到所有學生。</li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../docs/index.htm">文件總覽</a>｜<a href="../index.htm">回成果首頁</a>｜<a href="../docs/rubric.htm">評分項目對照表</a></p></div>
+</footer>
+</body>
+</html>

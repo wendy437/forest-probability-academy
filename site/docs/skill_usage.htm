@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI skill 使用紀錄：sim-validation（模擬結果驗證）｜森林機率學院</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../index.htm">森林機率學院</a>
+    <nav><a href="../game.htm">關卡</a><a href="../docs/index.htm">文件</a><a href="../summary.htm">總結</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc-page">
+<p class="doc-source">原始檔：<code>docs/skill_usage.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
+<h1 id="AI-skill-使用紀錄-sim-validation-模擬結果驗證">AI skill 使用紀錄：sim-validation（模擬結果驗證）</h1>
+<blockquote>
+<p>skill 定義：<code>.claude/skills/sim-validation/SKILL.md</code>
+指引第 6 章要求：至少以兩組不同輸入執行同一技能，包含一個邊界或異常案例。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>預定時機</th>
+<th>類型</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>第 1 關 R 模擬完成後</td>
+<td>一般</td>
+<td>已執行（2026-12-17），檢查全部通過；本人判斷待填</td>
+</tr>
+<tr>
+<td>2</td>
+<td>第 2 關 R 模擬完成後</td>
+<td>邊界（SE = 0：k ≤ 1、k &gt; d）</td>
+<td>已執行（2026-12-20），檢查全部通過；本人判斷待填</td>
+</tr>
+<tr>
+<td>3</td>
+<td>第 2 關之後</td>
+<td>異常（fixtures 壞 csv）</td>
+<td>已執行（2026-12-20），3 個壞檔都回報失敗並停止；本人判斷待填</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="案例紀錄範本">案例紀錄範本</h2>
+<pre><code>### 案例 N｜（一般／邊界／異常）
+- 日期：
+- 輸入檔：
+- 呼叫方式：
+- skill 輸出（原文貼上或連結）：
+- 結論（本人判斷）：
+- 後續處理：
+- commit：
+</code></pre>
+<hr>
+<h3 id="案例-1-一般">案例 1｜一般</h3>
+<ul>
+<li>日期：2026-12-17</li>
+<li>輸入檔：<code>R/output/level1_monty.csv</code>（8 列；由 <code>R/run_all.R</code> → <code>level1_monty.R</code> 產生，seed 115007）</li>
+<li>呼叫方式：Claude Code 中以 Skill 工具呼叫 <code>sim-validation</code>，參數「第 1 關，csv_path = R/output/level1_monty.csv（案例 1：一般）」；skill 依步驟 3 執行 <code>.venv/Scripts/python.exe python/cross_validate.py --level 1</code>（回傳碼 0），並以 <code>ls R/figures</code> 確認圖檔名稱。</li>
+<li>skill 輸出（原文）：</li>
+</ul>
+<pre><code>## sim-validation 報告：第 1 關（2026-12-17）
+- 輸入：R/output/level1_monty.csv（8 列）
+- 欄位檢查：通過
+- 範圍檢查：通過
+- 交叉驗證：8/8 通過；失敗列：無
+- R 的 theory 欄與 Python 精確值一致：是
+- 95% CI 包含理論值：8/8（參考）
+- 圖檔檢查：通過
+- 涵蓋率：0.940（在 93.5%–96.5%）
+
+| 情境 | n | k | d | R 估計值 | SE | Python 精確值 | 差距/SE | 4·SE 內 | CI 含理論值 |
+|---|---|---|---|---|---|---|---|---|---|
+| stay | 3 | 1 | — | 0.3399 | 0.0047 | 1/3 ≈ 0.3333 | +1.39 | 是 | 是 |
+| switch | 3 | 1 | — | 0.6601 | 0.0047 | 2/3 ≈ 0.6667 | -1.39 | 是 | 是 |
+| stay | 4 | 1 | — | 0.2563 | 0.0044 | 1/4 ≈ 0.2500 | +1.44 | 是 | 是 |
+| switch | 4 | 1 | — | 0.3706 | 0.0048 | 3/8 ≈ 0.3750 | -0.91 | 是 | 是 |
+| stay | 4 | 2 | — | 0.2521 | 0.0043 | 1/4 ≈ 0.2500 | +0.48 | 是 | 是 |
+| switch | 4 | 2 | — | 0.7479 | 0.0043 | 3/4 ≈ 0.7500 | -0.48 | 是 | 是 |
+| stay | 5 | 3 | — | 0.2042 | 0.0040 | 1/5 ≈ 0.2000 | +1.04 | 是 | 是 |
+| switch | 5 | 3 | — | 0.7958 | 0.0040 | 4/5 ≈ 0.8000 | -1.04 | 是 | 是 |
+
+- 結論：可以進入下一步（統計結論仍由本人判斷）
+</code></pre>
+<ul>
+<li>AI 補充觀察（非結論）：同一組模擬中 stay 與 switch 的差距/SE 正負相反、大小相同，因為 n = 3 時兩者互補（每局恰好一個贏）；n = 4, k = 1 不互補（換到另一個空洞也可能輸），所以兩列數值不同。</li>
+<li>結論（本人判斷）：（待本人填寫）</li>
+<li>後續處理：（待本人填寫）</li>
+<li>commit：（待 commit 後填入）</li>
+</ul>
+<h3 id="案例-2-邊界">案例 2｜邊界</h3>
+<ul>
+<li>日期：2026-12-20</li>
+<li>輸入檔：<code>R/output/level2_birthday.csv</code>（9 列；其中 k = 1、d = 365 的理論值必為 0，k = 8、d = 7 的理論值必為 1，兩列 SE = 0）</li>
+<li>呼叫方式：Claude Code 中以 Skill 工具呼叫 <code>sim-validation</code>，參數「第 2 關，csv_path = R/output/level2_birthday.csv（案例 2：邊界，重點是 SE = 0 的 k = 1 與 k &gt; d 兩列）」；skill 執行 <code>python/cross_validate.py --level 2</code>（回傳碼 0），並以 <code>ls R/figures</code> 確認圖檔名稱。</li>
+<li>第一次執行後的修改：報告的「n」欄顯示 <code>None</code>、精確分數長達上百位數無法閱讀，修改 <code>cross_validate.py</code> 的報告格式（n 顯示「—」；太長的分數只標「精確分數」並顯示小數，完整分數仍寫在 <code>cross_validation.csv</code>）。只改顯示，沒有改任何檢查或容差。以下是修改後重跑的原文。</li>
+<li>skill 輸出（原文）：</li>
+</ul>
+<pre><code>## sim-validation 報告：第 2 關（2026-12-20）
+- 輸入：R/output/level2_birthday.csv（9 列）
+- 欄位檢查：通過
+- 範圍檢查：通過
+- 交叉驗證：9/9 通過；失敗列：無
+- R 的 theory 欄與 Python 精確值一致：是
+- 95% CI 包含理論值：9/9（參考）
+- 圖檔檢查：通過
+- 涵蓋率：0.946（在 93.5%–96.5%）
+
+| 情境 | n | k | d | R 估計值 | SE | Python 精確值 | 差距/SE | 4·SE 內 | CI 含理論值 |
+|---|---|---|---|---|---|---|---|---|---|
+| shared | — | 1 | 365 | 0.0000 | 0.0000 | 0 ≈ 0.0000 | +0.00 | 是 | 是 |
+| shared | — | 10 | 365 | 0.1194 | 0.0032 | 精確分數 ≈ 0.1169 | +0.76 | 是 | 是 |
+| shared | — | 22 | 365 | 0.4776 | 0.0050 | 精確分數 ≈ 0.4757 | +0.38 | 是 | 是 |
+| shared | — | 23 | 365 | 0.5051 | 0.0050 | 精確分數 ≈ 0.5073 | -0.44 | 是 | 是 |
+| shared | — | 30 | 365 | 0.7124 | 0.0045 | 精確分數 ≈ 0.7063 | +1.34 | 是 | 是 |
+| shared | — | 50 | 365 | 0.9685 | 0.0017 | 精確分數 ≈ 0.9704 | -1.07 | 是 | 是 |
+| shared | — | 12 | 100 | 0.4950 | 0.0050 | 精確分數 ≈ 0.4968 | -0.37 | 是 | 是 |
+| shared | — | 13 | 100 | 0.5522 | 0.0050 | 精確分數 ≈ 0.5572 | -1.01 | 是 | 是 |
+| shared | — | 8 | 7 | 1.0000 | 0.0000 | 1 ≈ 1.0000 | +0.00 | 是 | 是 |
+
+- 結論：可以進入下一步（統計結論仍由本人判斷）
+</code></pre>
+<ul>
+<li>AI 補充觀察（非結論）：兩個 SE = 0 的列差距為 0，符合「完全相等」規則；這兩列的 95% CI 寬度為 0，「CI 含理論值」只是因為估計值剛好等於理論值。</li>
+<li>結論（本人判斷）：（待本人填寫）</li>
+<li>後續處理：（待本人填寫）</li>
+<li>commit：見本次 <code>test(level2)</code> commit</li>
+</ul>
+<h3 id="案例-3-異常">案例 3｜異常</h3>
+<ul>
+<li>日期：2026-12-20</li>
+<li>輸入檔：三個故意做壞的 csv（說明見 <code>python/tests/fixtures/README.md</code>）
+  1. <code>bad_level2_se0_mismatch.csv</code>：SE = 0 但 k &gt; d 的估計值 0.9998（應為 1）、k = 23 的估計值 0（應約 0.507）
+  2. <code>bad_estimate_over_1.csv</code>：機率估計值 1.2
+  3. <code>bad_missing_column.csv</code>：缺少 <code>se</code> 欄</li>
+<li>呼叫方式：以 Skill 工具呼叫 <code>sim-validation</code>，參數要求依序檢查三個壞檔；skill 依步驟 3 對每個檔案執行 <code>python/cross_validate.py --level &lt;level&gt; --csv &lt;檔案&gt;</code>。</li>
+<li>第一次執行發現的問題（D05）：三個檔案都正確回報失敗（回傳碼 1），但檢查第 1 個壞檔時，報告的「圖檔檢查：通過」「涵蓋率：0.946」其實是沿用 <code>R/</code> 正式輸出的結果，會讓人誤以為壞檔的圖檔也沒問題；失敗列也顯示 <code>n=None</code>。修改後：指定 <code>--csv</code> 時圖檔與涵蓋率標為「不適用」，並新增測試。第一次執行的那兩行原文：</li>
+</ul>
+<pre><code>- 圖檔檢查：通過
+- 涵蓋率：0.946（在 93.5%–96.5%）
+</code></pre>
+<ul>
+<li>skill 輸出（修改後重跑的原文）：</li>
+</ul>
+<pre><code>### bad_level2_se0_mismatch.csv
+## sim-validation 報告：第 2 關（2026-12-20）
+- 輸入：python/tests/fixtures/bad_level2_se0_mismatch.csv（3 列）
+- 欄位檢查：通過
+- 範圍檢查：通過
+- 交叉驗證：1/3 通過；失敗列：shared(k=8,d=7)、shared(k=23,d=365)
+- R 的 theory 欄與 Python 精確值一致：是
+- 95% CI 包含理論值：1/3（參考）
+- 圖檔檢查：不適用（檢查的是指定的 csv，不是 R/output/ 的正式輸出）
+- 涵蓋率：不適用（同上）
+
+| 情境 | n | k | d | R 估計值 | SE | Python 精確值 | 差距/SE | 4·SE 內 | CI 含理論值 |
+|---|---|---|---|---|---|---|---|---|---|
+| shared | — | 1 | 365 | 0.0000 | 0.0000 | 0 ≈ 0.0000 | +0.00 | 是 | 是 |
+| shared | — | 8 | 7 | 0.9998 | 0.0000 | 1 ≈ 1.0000 | +inf | 否 | 否 |
+| shared | — | 23 | 365 | 0.0000 | 0.0000 | 精確分數 ≈ 0.5073 | +inf | 否 | 否 |
+
+- 結論：必須停止並修正
+exit code: 1
+
+### bad_estimate_over_1.csv
+## sim-validation 報告：第 1 關（2026-12-20）
+- 輸入：python/tests/fixtures/bad_estimate_over_1.csv（1 列）
+- 欄位檢查：通過
+- 範圍檢查：失敗（第 2 行機率估計值 1.2 不在 [0, 1]）
+- 結論：必須停止並修正
+exit code: 1
+
+### bad_missing_column.csv
+## sim-validation 報告：第 1 關（2026-12-20）
+- 輸入：python/tests/fixtures/bad_missing_column.csv（1 列）
+- 欄位檢查：失敗（欄位不符：缺少 ['se']，多出 []，或順序不同（實際：['level', 'scenario', 'n', 'k', 'd', 'n_sim', 'estimate', 'ci_low', 'ci_high', 'theory', 'seed']））
+- 結論：必須停止並修正
+exit code: 1
+</code></pre>
+<ul>
+<li>AI 補充觀察（非結論）：SE = 0 而數值不相等時，「差距/SE」顯示 <code>+inf</code>（不分正負），只表示不相等，不代表方向。</li>
+<li>結論（本人判斷）：（待本人填寫）</li>
+<li>後續處理：（待本人填寫）</li>
+<li>commit：見本次 <code>test(level2)</code> commit</li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p><a href="../docs/index.htm">文件總覽</a>｜<a href="../index.htm">回成果首頁</a>｜<a href="../docs/rubric.htm">評分項目對照表</a></p></div>
+</footer>
+</body>
+</html>
