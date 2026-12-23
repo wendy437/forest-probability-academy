@@ -339,3 +339,12 @@ def test_every_character_image_is_used():
     text = "".join(p.read_text(encoding="utf-8") for pat in ("*.htm", "assets/js/*.js", "assets/css/*.css")
                    for p in SITE_ROOT.glob(pat) if p.name != "results_data.js")
     assert [n for n in CHARACTER_IMAGES if f"{n}.png" not in text] == []
+
+
+def test_web_plan_hides_decision_section():
+    """網站版 PLAN 不顯示第 11 節（與決策日誌重複），改放一行連到決策日誌；原始檔保留第 11 節。"""
+    page = (SITE_ROOT / "docs" / "plan.htm").read_text(encoding="utf-8")
+    assert "決策紀錄見" in page and 'href="meeting_notes.htm"' in page
+    assert "11.1 第一輪決定" not in page and "11.5 第二輪調整" not in page
+    src = (SITE_ROOT.parent / "docs" / "PLAN.md").read_text(encoding="utf-8")
+    assert "### 11.1 第一輪決定" in src and "### 11.5 第二輪調整" in src

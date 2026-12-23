@@ -58,6 +58,7 @@
 | T50 | 真瀏覽器拉桿測試 `browser_sliders.js`（無頭 Edge＋除錯介面，真的滑鼠、鍵盤、觸控事件）：兩種狀態 × 四關 17 個拉桿，每個檢查沒被蓋住（中心點最上層是拉桿本身）、滑鼠拖曳、點軌道、方向鍵、觸控拖曳都讓數值改變且旁邊數字一致；完成第 1 步等 3.5 秒仍不換頁；送出後與第 1 關 n = 3 的 k 拉桿變灰並寫原因 | `checked 34 sliders`、OK（此腳本只留在 repo，不放進網站成果包 `site/repro/`，因為它用本機除錯連線操作瀏覽器，會被「網站不可發出網路請求」檢查擋下） | 通過 |
 | T51 | 全部 pytest（含新增 `test_all_sliders_in_real_browser`） | 412 passed、1 skipped（影片尚未放入） | 通過 |
 | T52 | 提案、README、PLAN、關卡選單改為只呈現最終範圍，並填寫本人判斷欄之後：全部 pytest；`make_package.py`（開發版）重新打包並解壓核對 SHA-256 | 412 passed、1 skipped（影片尚未放入）；開發版成果包 155 個檔案、manifest 公開 155 列與受限 2 列、ZIP 5.33 MB，解壓核對 SHA-256 全部相符；尚缺報告、簡報、影片、字幕與文字稿 7 個交件檔 | 通過 |
+| T53 | 網站版 PLAN 不顯示第 11 節、改放一行連到決策日誌，原始檔保留第 11 節（新增 `test_web_plan_hides_decision_section`）；填寫本人判斷欄後全部 pytest | 413 passed、1 skipped（影片尚未放入） | 通過 |
 
 ## 執行紀錄
 
