@@ -226,6 +226,22 @@ assert.ok(s.els["badge-count"].textContent.includes("全部集滿"));
 assert.strictEqual(s.els["festival-confetti"].hidden, false);
 
 // 16. 沒有任何紀錄 → 慶典還沒準備好，四件事都在清單上
+// 15. 呼呼老師的總結依實際結果：後測變準的關卡過半才說變準了，否則用中性說法
+function owlFor(rec) { return loadPage(site, "summary.htm", SUMMARY_SCRIPTS, { fpa_guesses_v1: JSON.stringify(rec) }).els["owl-summary"].textContent; }
+const P2 = { level1: { pre: { guess: 79, truth: 200 / 3 }, post: { guess: 73, truth: 80 } },
+             level2: { pre: { guess: 100, truth: 23 }, post: { guess: 58, truth: 13 } },
+             level3: { pre: { guess: 8, truth: 14.7 }, post: { guess: 71, truth: 7381 / 252 } },
+             level4: { pre: { guess: 33, truth: 1900 / 118 }, post: { guess: 27, truth: 1900 / 28 } } };
+let owl = owlFor(P2);   // 後測只有第 1 關變準（1/4）
+assert.ok(owl.includes("比一比深綠和藍色") && !owl.includes("變準了"), owl);
+owl = owlFor({ level1: P2.level1, level2: { pre: P2.level2.pre, post: { guess: 14, truth: 13 } }, level3: P2.level3 });   // 2/3 變準
+assert.ok(owl.includes("3 關裡有 2 關的後測誤差比前測小，你的直覺變準了"), owl);
+owl = owlFor({ level1: P2.level1, level2: P2.level2 });   // 1/2：剛好一半不算過半
+assert.ok(owl.includes("比一比深綠和藍色") && !owl.includes("變準了"), owl);
+owl = owlFor({ level2: { pre: P2.level2.pre } });   // 只有前測
+assert.ok(owl.includes("第 2 關") && owl.includes("比一比深綠和藍色"), owl);
+assert.ok(!owlFor(P2).includes("短多了"));
+
 s = loadPage(site, "summary.htm", SUMMARY_SCRIPTS, {});
 assert.ok(s.els["festival-msg"].textContent.includes("還差 4 件事"));
 assert.strictEqual((s.els["festival-todo"].innerHTML.match(/<li>/g) || []).length, 4);

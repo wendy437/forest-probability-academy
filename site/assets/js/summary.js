@@ -103,7 +103,7 @@
     var data = FPA.loadProgress();
     renderFestival(data);
     renderBadges(data);
-    var rows = "", worst = null;
+    var rows = "", worst = null, both = 0, better = 0;
     LEVELS.forEach(function (lv) {
       var d = data[lv.id] || {};
       rows += "<tr><th scope=\"row\">" + lv.name.slice(0, 5) + "<span class=\"lv-long\">" + lv.name.slice(5) + "</span></th>" +
@@ -111,12 +111,19 @@
       if (d.pre) {
         var r = FPA.errorRatio(d.pre.guess, d.pre.truth);
         if (!isNaN(r) && (worst === null || r > worst.ratio)) { worst = { name: lv.name, ratio: r }; }
+        // 前測與後測都有的關卡：後測誤差比前測小才算變準
+        var r2 = d.post ? FPA.errorRatio(d.post.guess, d.post.truth) : NaN;
+        if (!isNaN(r) && !isNaN(r2)) { both += 1; if (r2 < r) { better += 1; } }
       }
     });
     document.getElementById("summary-rows").innerHTML = rows;
     renderChart(data);
+    // 依實際結果：後測變準的關卡過半才說變準了，否則用中性說法，不預設玩家一定進步
+    var after = (both > 0 && better * 2 > both)
+      ? "換了數字之後，" + both + " 關裡有 " + better + " 關的後測誤差比前測小，你的直覺變準了！"
+      : "比一比深綠和藍色：換了數字之後，你的直覺有變準嗎？";
     document.getElementById("owl-summary").textContent = worst
-      ? "呼呼老師：你的直覺在「" + worst.name + "」差最多，一開始差了 " + worst.ratio.toFixed(2) + " 倍。看看藍色的後測，是不是短多了？"
+      ? "呼呼老師：你的直覺在「" + worst.name + "」差最多，一開始差了 " + worst.ratio.toFixed(2) + " 倍。" + after
       : "呼呼老師：你還沒有挑戰任何關卡，先去玩一關吧！";
     if (!FPA.storageAvailable) {
       document.getElementById("storage-note").textContent =

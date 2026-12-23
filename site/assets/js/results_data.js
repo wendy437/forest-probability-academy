@@ -1,7 +1,7 @@
 /* results_data.js：由 python/build_site.py 自動產生，請勿手動修改。
    內容是 R 模擬結果與 Python 精確值；網站不連網，所以用這個檔案代替讀取 csv。 */
 window.FPA_RESULTS = {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "seed": 115007,
   "source": "本組 R 模擬（R/run_all.R），Python 精確值交叉驗證",
   "levels": {
