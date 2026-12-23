@@ -85,8 +85,8 @@ REPRO_CODE_GLOBS = ["R/*.R", "R/tools/*.R", "R/renv.lock", "R/forest_probability
 REPRO_CODE_SKIP = {"python/tests/js/browser_sliders.js"}
 REPRO_DATA_GLOBS = ["R/output/*.csv", "R/output/session_info.txt", "python/output/cross_validation.csv"]
 SVG_INSERTS = {"ai_workflow": "docs/img/ai_workflow.svg", "pipeline": "docs/img/pipeline.svg"}
-VERSION_PLACEHOLDER = ('<p id="build-version" class="pending">開發版：交件版本標籤與 commit SHA '
-                       '由 python/make_package.py 打包時寫入。</p>')
+VERSION_PLACEHOLDER = ('<p id="build-version" class="pending">交件版本、commit 與打包日期由 python/make_package.py '
+                       '寫入上傳用的 dist/G05/；這裡是原始檔 site/ 的預留欄位。</p>')
 
 
 def sha256(path):

@@ -392,6 +392,12 @@
 <td>node 印出 OK；一般與交件模式都是 413 passed、1 skipped（新增檢查寫在 <code>level4_smoke.js</code> 內，項目數不變）</td>
 <td>通過</td>
 </tr>
+<tr>
+<td>T61</td>
+<td>上傳用的 dist/G05/（<code>test_version_written_only_into_package</code> 加上檢查）：ZIP 與 manifest 在 dist/G05/ 裡且與 dist/ 的正本相同；首頁與重現頁的下載連結指向它們；ZIP 不包含自己、manifest 不列 ZIP。網站文字檢查：影片頁、重現頁、manifest 不再出現「開發中」「之後補上」「尚未提供」。一般與交件模式全部 pytest</td>
+<td>一般與交件模式都是 413 passed、1 skipped（新檢查併入既有測試，項目數不變，與書面報告的 413 項一致）</td>
+<td>通過</td>
+</tr>
 </tbody>
 </table>
 <h2 id="執行紀錄">執行紀錄</h2>

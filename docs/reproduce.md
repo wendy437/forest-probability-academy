@@ -29,7 +29,7 @@
 3. **交叉驗證**：`python python/cross_validate.py --level 1`（其他關改成 `--level 2`～`--level 4`）。
 4. **產生網站資料與文件頁**：`python python/build_site.py`（任何一關交叉驗證失敗就停止）。
 5. **測試**：`python -m pytest`。
-6. **打包**：`python python/make_package.py`，產生 `dist/G05/`、`dist/G05_manifest.csv` 與 ZIP。
+6. **打包**：`python python/make_package.py`，產生 `dist/G05/`、`dist/G05_manifest.csv` 與 ZIP；交件版加 `--release --version final-v1.0`。上傳課程伺服器的是 `dist/G05/` 的內容（含版本資訊、ZIP 與 manifest）。
 
 ## 3. 預期結果與容差
 
@@ -38,7 +38,7 @@
 | `run_all.R` | 每一關的 `stopifnot()` 全部通過；涵蓋率第 1 關 0.940、第 2 關 0.946、第 3 關 0.958、第 4 關 0.959 | 約 10 分鐘 |
 | 重跑一致性 | 同一種子（115007）重跑，`R/output/*.csv` 的 SHA-256 和[資料說明](data_notes.md)記錄的一樣 | — |
 | 交叉驗證 | 每一列 \|R 估計值 − Python 精確值\| ≤ 4·SE；SE = 0 的列完全相等 | 1 秒內 |
-| pytest | 全部通過（開發期間「影片尚未放入」那一項會略過） | 約 2 分鐘 |
+| pytest | 413 passed、1 skipped（略過的那一項只在缺少交件檔時才有東西可測） | 約 2 分鐘 |
 
 **最小示例**：第 1 關三洞、老師開 1 洞，R 模擬 N = 10,000 次，換洞贏的估計值應在 2/3 ± 4·SE（約 0.648–0.686）之內；本組結果是 0.6601。
 
@@ -53,7 +53,6 @@
 ## 5. 已知問題
 
 - 網站的角色與道具圖是本人以 ChatGPT 生成的正式 PNG（2026-12-20 放入），與模擬數字無關；`R/tools/placeholder_images.R` 只是開發期間的暫代圖程式，預設不會覆蓋已存在的圖。
-- 課程伺服器若限制上傳檔案大小，MP4 可能需要壓縮（交件前確認）。
 
 ## 6. 補充：GitHub repo
 

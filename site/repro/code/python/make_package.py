@@ -6,11 +6,12 @@
         --video-cloud-url https://drive.google.com/...                   # 交件版
 
 會做的事：
-1. 把 site/ 整個複製成 dist/G05/（含本機的 MP4；MP4 不進 git）。
+1. 把 site/ 整個複製成 dist/G05/（含本機的 MP4；MP4 不進 git）。上傳課程伺服器的是 dist/G05/ 的內容。
 2. 在 G05/repro/reproduce.htm 寫入版本標籤、commit SHA 與打包日期。
 3. 產生 G05_manifest.csv（欄位依課程指引：檔名,用途,版本,公開或受限,相對路徑或穩定連結,SHA-256,備註）：
    G05/ 內每個檔案一列；受限項目（個人反思、試用者同意書）也列出，註明理由與存放位置。
 4. 壓成 ZIP，根目錄是 G05/ 與 G05_manifest.csv；壓完重新解壓，逐一核對 SHA-256。
+5. 把 ZIP 與 manifest 各複製一份到 dist/G05/，讓首頁與重現頁的下載連結有效。
 
 交件版（--release）另外要求：所有交件檔都在、工作目錄沒有未 commit 的修改、有指定版本標籤。
 本程式不連網、不上傳；上傳課程伺服器由本人執行。
@@ -114,7 +115,9 @@ def write_version(package_root, version, commit, dirty, today):
     note = "（打包時有未 commit 的修改，僅供測試）" if dirty else ""
     info = (f'<p id="build-version"><strong>交件版本：</strong>{html.escape(version)}　'
             f"<strong>commit：</strong><code>{html.escape(commit or '不明')}</code>　"
-            f"<strong>打包日期：</strong>{today}{note}</p>")
+            f"<strong>打包日期：</strong>{today}{note}<br>"
+            f'<strong>下載：</strong><a href="../{ZIP_NAME}">成果包 ZIP（{ZIP_NAME}）</a>、'
+            f'<a href="../{MANIFEST_NAME}">{MANIFEST_NAME}</a>（線上版提供；ZIP 解壓後的副本不含 ZIP 本身）</p>')
     page.write_text(text[:start] + info + text[end:], encoding="utf-8", newline="\n")
 
 
@@ -126,7 +129,7 @@ def build_manifest(package_root, version, cloud_url=None):
         note = ""
         if rel == VIDEO:
             note = "MP4 不進 git，SHA-256 由本機檔案計算"
-            note += f"；雲端連結（補充）：{cloud_url}" if cloud_url else "；雲端連結（補充）：尚未提供"
+            note += f"；雲端連結（補充）：{cloud_url}" if cloud_url else "；不放雲端，影片放在課程伺服器"
         rows.append({"檔名": path.name, "用途": purpose_of(rel), "版本": version, "公開或受限": "公開",
                      "相對路徑或穩定連結": f"{GROUP}/{rel}", "SHA-256": sha256(path), "備註": note})
     for name, purpose, reason in RESTRICTED:
@@ -217,6 +220,10 @@ def package(version="開發版", release=False, cloud_url=None, dist=DIST, site_
     problems = verify_zip(zip_path)
     if problems:
         raise SystemExit("ZIP 核對失敗：\n- " + "\n- ".join(problems))
+    # 上傳課程伺服器的是 dist/G05/ 的內容：ZIP 與 manifest 也放一份進去，網頁才能提供下載
+    # （在 ZIP 做好、核對完之後才複製，所以 ZIP 不會包含自己，manifest 也不列這兩個檔）
+    shutil.copyfile(zip_path, package_root / ZIP_NAME)
+    shutil.copyfile(manifest_path, package_root / MANIFEST_NAME)
     return zip_path, rows
 
 

@@ -20,7 +20,7 @@
 <blockquote>
 <p>第 05 組「森林機率學院」：如何從程式重新產生網站上的所有數字與圖。成果包內已附上程式與資料（本頁連結都是本地檔案），GitHub repo 只是補充。</p>
 </blockquote>
-<p id="build-version" class="pending">開發版：交件版本標籤與 commit SHA 由 python/make_package.py 打包時寫入。</p>
+<p id="build-version" class="pending">交件版本、commit 與打包日期由 python/make_package.py 寫入上傳用的 dist/G05/；這裡是原始檔 site/ 的預留欄位。</p>
 <h2 id="1-需要什麼">1. 需要什麼</h2>
 <table>
 <thead>
@@ -71,7 +71,7 @@
 <li><strong>交叉驗證</strong>：<code>python python/cross_validate.py --level 1</code>（其他關改成 <code>--level 2</code>～<code>--level 4</code>）。</li>
 <li><strong>產生網站資料與文件頁</strong>：<code>python python/build_site.py</code>（任何一關交叉驗證失敗就停止）。</li>
 <li><strong>測試</strong>：<code>python -m pytest</code>。</li>
-<li><strong>打包</strong>：<code>python python/make_package.py</code>，產生 <code>dist/G05/</code>、<code>dist/G05_manifest.csv</code> 與 ZIP。</li>
+<li><strong>打包</strong>：<code>python python/make_package.py</code>，產生 <code>dist/G05/</code>、<code>dist/G05_manifest.csv</code> 與 ZIP；交件版加 <code>--release --version final-v1.0</code>。上傳課程伺服器的是 <code>dist/G05/</code> 的內容（含版本資訊、ZIP 與 manifest）。</li>
 </ol>
 <h2 id="3-預期結果與容差">3. 預期結果與容差</h2>
 <table>
@@ -100,7 +100,7 @@
 </tr>
 <tr>
 <td>pytest</td>
-<td>全部通過（開發期間「影片尚未放入」那一項會略過）</td>
+<td>413 passed、1 skipped（略過的那一項只在缺少交件檔時才有東西可測）</td>
 <td>約 2 分鐘</td>
 </tr>
 </tbody>
@@ -116,7 +116,6 @@
 <h2 id="5-已知問題">5. 已知問題</h2>
 <ul>
 <li>網站的角色與道具圖是本人以 ChatGPT 生成的正式 PNG（2026-12-20 放入），與模擬數字無關；<code>R/tools/placeholder_images.R</code> 只是開發期間的暫代圖程式，預設不會覆蓋已存在的圖。</li>
-<li>課程伺服器若限制上傳檔案大小，MP4 可能需要壓縮（交件前確認）。</li>
 </ul>
 <h2 id="6-補充-GitHub-repo">6. 補充：GitHub repo</h2>
 <p>完整版本歷史在 <a href="https://github.com/wendy437/forest-probability-academy">GitHub repo</a>（補充，本地檔案已足以重現）。</p>

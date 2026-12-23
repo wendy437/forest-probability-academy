@@ -61,7 +61,7 @@
 3. **交叉驗證**：`python python/cross_validate.py --level 1`（其他關改 `--level 2`～`--level 4`）；任何一項失敗就停止並回傳 1。
 4. **網站資料與文件頁**：`python python/build_site.py`（先驗證四關，失敗就不產生網站資料）。
 5. **測試**：`python -m pytest`（約 2 分鐘，含真瀏覽器拉桿測試；沒有 Edge／Chrome 時那一項略過）。
-6. **成果包**：`python python/make_package.py`（開發版）；交件時 `python python/make_package.py --release --version final-v1.0`。輸出在 `dist/`（不進 git）。
+6. **成果包**：`python python/make_package.py`（開發版）；交件時 `python python/make_package.py --release --version final-v1.0`。輸出在 `dist/`（不進 git）；上傳課程伺服器的是 `dist/G05/` 的內容。
 
 ## 最小示例
 

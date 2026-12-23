@@ -119,7 +119,7 @@
 <li><strong>交叉驗證</strong>：<code>python python/cross_validate.py --level 1</code>（其他關改 <code>--level 2</code>～<code>--level 4</code>）；任何一項失敗就停止並回傳 1。</li>
 <li><strong>網站資料與文件頁</strong>：<code>python python/build_site.py</code>（先驗證四關，失敗就不產生網站資料）。</li>
 <li><strong>測試</strong>：<code>python -m pytest</code>（約 2 分鐘，含真瀏覽器拉桿測試；沒有 Edge／Chrome 時那一項略過）。</li>
-<li><strong>成果包</strong>：<code>python python/make_package.py</code>（開發版）；交件時 <code>python python/make_package.py --release --version final-v1.0</code>。輸出在 <code>dist/</code>（不進 git）。</li>
+<li><strong>成果包</strong>：<code>python python/make_package.py</code>（開發版）；交件時 <code>python python/make_package.py --release --version final-v1.0</code>。輸出在 <code>dist/</code>（不進 git）；上傳課程伺服器的是 <code>dist/G05/</code> 的內容。</li>
 </ol>
 <h2 id="最小示例">最小示例</h2>
 <table>

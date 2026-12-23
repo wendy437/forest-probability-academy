@@ -116,6 +116,11 @@ def check_refs(root):
     return problems
 
 
+# 交件打包時才由 make_package.py 放進 dist/G05/ 的檔案（ZIP 不能包含自己），site/ 裡不存在是正常的；
+# 打包後檔案是否真的在 dist/G05/ 由 test_package.py 檢查
+PACKAGED_LATER = {"115-1_StatSoft_G05_Final_v1.zip", "G05_manifest.csv"}
+
+
 def check_one_ref(root, page, tag, attr, value, pending):
     where = f"{page.relative_to(root).as_posix()} <{tag} {attr}={value!r}>"
     if value.startswith("#") or value == "":
@@ -134,7 +139,7 @@ def check_one_ref(root, page, tag, attr, value, pending):
         rel = target.relative_to(root.resolve()).as_posix()
     except ValueError:
         return [f"指向 site/ 以外：{where}"]
-    if not target.exists() and rel not in pending:
+    if not target.exists() and rel not in pending and rel not in PACKAGED_LATER:
         return [f"連結目標不存在：{where}"]
     return []
 

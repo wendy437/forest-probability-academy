@@ -54,11 +54,23 @@ def test_restricted_items_listed_with_reason(dev_package):
 
 
 def test_version_written_only_into_package(dev_package):
-    dist, _, _ = dev_package
+    """版本只寫進 dist/G05/；上傳的 dist/G05/ 也要有 ZIP 與 manifest，下載連結有效，ZIP 不包含自己。"""
+    dist, zip_path, rows = dev_package
     packed = (dist / "G05" / "repro" / "reproduce.htm").read_text(encoding="utf-8")
     original = (SITE_ROOT / "repro" / "reproduce.htm").read_text(encoding="utf-8")
     assert "交件版本：</strong>開發版" in packed and "commit：" in packed
     assert mp.VERSION_MARK in original, "site/ 裡的原檔不可被改動"
+
+    root = dist / "G05"
+    assert (root / mp.ZIP_NAME).read_bytes() == zip_path.read_bytes()
+    assert (root / mp.MANIFEST_NAME).read_bytes() == (dist / mp.MANIFEST_NAME).read_bytes()
+    index = (root / "index.htm").read_text(encoding="utf-8")
+    repro = (root / "repro" / "reproduce.htm").read_text(encoding="utf-8")
+    assert f'href="{mp.ZIP_NAME}"' in index and f'href="{mp.MANIFEST_NAME}"' in index
+    assert f'href="../{mp.ZIP_NAME}"' in repro and f'href="../{mp.MANIFEST_NAME}"' in repro
+    with zipfile.ZipFile(zip_path) as zf:
+        assert f"G05/{mp.ZIP_NAME}" not in zf.namelist()
+    assert f"G05/{mp.ZIP_NAME}" not in {r["相對路徑或穩定連結"] for r in rows}
 
 
 def test_purposes():
