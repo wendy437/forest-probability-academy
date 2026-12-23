@@ -14,7 +14,7 @@
 | T06 | 交叉驗證（`test_cross_validation.py`，21 項）：一般＝真實 R 輸出全部通過；邊界＝SE=0 時 0.6667≠2/3 必須判失敗、恰在 4·SE 內通過、超過失敗；異常＝7 個故意做壞的 fixtures（缺欄、缺值、重複鍵、機率 1.2、CI 顛倒、seed 42、離理論 33 SE）都必須被擋下，命令列工具回傳碼 1 且欄位／範圍失敗時不寫出比對檔 | 21 項全部 PASSED；`cross_validate.py --level 1` 實際輸出 8/8 通過（見 `skill_usage.md` 案例 1） | 通過；開發中發現 1 個錯誤（D03），已修正 |
 | T07 | 網站資料一致性（`test_build_site.py`，4 項）：`results_data.js` 的 csv SHA-256 與目前 R 輸出相同、每列數字一致、圖檔與 R 原圖逐位元組相同、種子 115007 | 4 項全部 PASSED | 通過 |
 | T08 | 第 1 關網頁 JS 煙霧測試（`test_site_js.py` → node 執行 `python/tests/js/level1_smoke.js`，自製極簡假 DOM，不需安裝套件）：前測前看不到答案；錯誤輸入（空白、abc、-5、150、全形１２０）提示且不記錄；全形「５０％」可接受；R 表 8 列皆通過；模擬參數防呆（n=2、n=5 時 k=4、N=50、N=99999、n=4.5）；改 n 時 k 自動設為 n−2；n=5,k=3,N=50,000 換洞估計離 80% 在 4 SE 內；親手玩一局老師只開空洞；後測 80 判「很接近」；重開頁面前測不可改；summary 頁讀到前後測 | PASSED（node v22.14.0）；沒有 node 的電腦會自動略過 | 通過 |
-| T09 | 手機版面（375 px）人工檢查 | 尚未進行：無頭 Edge 截圖的視窗最小寬度約 500 px（量得 innerWidth=504），不能代表 375 px 手機；截圖中發現並修正 `hidden` 屬性被 `display:flex` 蓋掉的問題（D04）。待本人用手機實測 | 待測 |
+| T09 | 手機版面（375 px）人工檢查 | 尚未進行：無頭 Edge 截圖的視窗最小寬度約 500 px（量得 innerWidth=504），不能代表 375 px 手機；截圖中發現並修正 `hidden` 屬性被 `display:flex` 蓋掉的問題（D04）。待本人用手機實測。**2026-12-23**：本人上傳後用手機從首頁玩到總結頁，四關都能玩完，拉桿用手指拖得動，版面沒有跑掉 | 通過（本人實機試玩） |
 | T10 | 換行統一與可重現（2026-12-20）：加入 `.gitattributes`、R 改用 `write_lf_csv()` 後重跑 `run_all.R`；預期：csv 數字與 12/17 完全相同，檔案為 LF，git 裡的內容不變 | 去掉 CR 後與 12/17 的 csv 逐字相同（`diff` 無輸出）；`git ls-files --eol` 顯示 `w/lf`；`git diff` 只有 `session_info.txt` 的執行時間改變；兩張 R 圖位元組相同 | 通過；data_notes 的 SHA-256 更正為 LF 版本 |
 | T11 | 交件檔案與本地連結（`test_site_files.py` 新增 7 項，教師 12/19 公告）：交件檔存在或列在 pending；MP4 有效（ftyp）；首頁直接連到每個交件檔；影片頁用 `<video>` 播放本地 MP4、有字幕軌與下載連結；每張首頁卡片有本地連結；MP4 被 `.gitignore` 排除；網站不再出現 G07；網站不再連到第 4 關 | 開發模式 6 項 PASSED、MP4 有效性 1 項 SKIPPED（影片尚未放入，交件模式會改成失敗） | 通過 |
 | T12 | 交件模式負向檢查：`FPA_RELEASE=1` 時缺少報告、簡報、MP4、docs 頁面必須失敗 | 5 項 FAILED（必要頁面、連結、複製後連結、交件檔、MP4），符合預期；交件前補齊檔案後應全部通過 | 符合預期（測試有效） |
@@ -61,6 +61,7 @@
 | T53 | 網站版 PLAN 不顯示第 11 節、改放一行連到決策日誌，原始檔保留第 11 節（新增 `test_web_plan_hides_decision_section`）；填寫本人判斷欄後全部 pytest | 413 passed、1 skipped（影片尚未放入） | 通過 |
 | T54 | 網站版 PLAN 開頭版本說明改為「修改內容見決策日誌」（連結），原始檔保留「見第 11.5 節」；`test_web_plan_hides_decision_section` 加上這兩項檢查；全部 pytest | 413 passed、1 skipped（影片尚未放入） | 通過 |
 | T55 | 整理過時狀態與公開內容（2026-12-23）後：新增 `test_stage0_transcript_not_published`（階段 0 逐字稿不在網站上，連結一律指向 GitHub 原始檔）；網站文件頁 28 → 27 頁；全部 pytest | 413 passed、1 skipped（影片尚未放入）；新增 1 項，逐頁檢查少 1 頁，總數不變 | 通過 |
+| T56 | 補記手機試玩、圖片生成提示原文與 ai_log 第 16 筆後：全部 pytest；文件頁的程式碼區塊改為自動換行（`white-space: pre-wrap`），讓提示原文在手機上不用左右捲動 | 413 passed、1 skipped（影片尚未放入） | 通過 |
 
 ## 執行紀錄
 

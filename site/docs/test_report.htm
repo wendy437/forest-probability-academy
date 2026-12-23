@@ -83,8 +83,8 @@
 <tr>
 <td>T09</td>
 <td>手機版面（375 px）人工檢查</td>
-<td>尚未進行：無頭 Edge 截圖的視窗最小寬度約 500 px（量得 innerWidth=504），不能代表 375 px 手機；截圖中發現並修正 <code>hidden</code> 屬性被 <code>display:flex</code> 蓋掉的問題（D04）。待本人用手機實測</td>
-<td>待測</td>
+<td>尚未進行：無頭 Edge 截圖的視窗最小寬度約 500 px（量得 innerWidth=504），不能代表 375 px 手機；截圖中發現並修正 <code>hidden</code> 屬性被 <code>display:flex</code> 蓋掉的問題（D04）。待本人用手機實測。<strong>2026-12-23</strong>：本人上傳後用手機從首頁玩到總結頁，四關都能玩完，拉桿用手指拖得動，版面沒有跑掉</td>
+<td>通過（本人實機試玩）</td>
 </tr>
 <tr>
 <td>T10</td>
@@ -360,6 +360,12 @@
 <td>T55</td>
 <td>整理過時狀態與公開內容（2026-12-23）後：新增 <code>test_stage0_transcript_not_published</code>（階段 0 逐字稿不在網站上，連結一律指向 GitHub 原始檔）；網站文件頁 28 → 27 頁；全部 pytest</td>
 <td>413 passed、1 skipped（影片尚未放入）；新增 1 項，逐頁檢查少 1 頁，總數不變</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>T56</td>
+<td>補記手機試玩、圖片生成提示原文與 ai_log 第 16 筆後：全部 pytest；文件頁的程式碼區塊改為自動換行（<code>white-space: pre-wrap</code>），讓提示原文在手機上不用左右捲動</td>
+<td>413 passed、1 skipped（影片尚未放入）</td>
 <td>通過</td>
 </tr>
 </tbody>

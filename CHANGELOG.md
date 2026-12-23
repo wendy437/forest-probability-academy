@@ -30,4 +30,5 @@
 - 2026-12-23　`docs:` 提案、README、PLAN 與關卡選單只呈現最終範圍（四關都是必做，不寫修訂過程）；填寫本人判斷：ai_log 接受與修改欄、vibe coding 手改與手機試玩欄、skill 案例結論、debug_log D03–D07、meeting_notes 確認（e8a3c3c）
 - 2026-12-23　`docs:` 填寫本人反思、ai_log 原先想法與驗證方式、skill 後續處理、D07 維持原範圍；網站版 PLAN 第 11 節改為連到決策日誌（原始檔不動）；agent_workflow 標題精簡（0f925ba）
 - 2026-12-23　`docs:` 網站版 PLAN 開頭版本說明改為「修改內容見決策日誌」（原始檔不動）（ac4b997）
-- 2026-12-23　`docs:` 更新過時狀態（首頁成果與限制、README、skill、agent_workflow、vibe coding commit、試用紀錄、AIReview）；精簡公開內容（組別改編與種子說明、第 4 關標題、決策日誌標題、ai_log 第 1 筆摘要）；階段 0 逐字稿不放上網站（本則所在 commit）
+- 2026-12-23　`docs:` 更新過時狀態（首頁成果與限制、README、skill、agent_workflow、vibe coding commit、試用紀錄、AIReview）；精簡公開內容（組別改編與種子說明、第 4 關標題、決策日誌標題、ai_log 第 1 筆摘要）；階段 0 逐字稿不放上網站（8b9711c）
+- 2026-12-23　`docs:` 補記手機實機試玩結果（vibe coding 各輪、T09、README）、ai_log 第 7 筆與 licenses 的圖片生成提示原文、ai_log 第 16 筆人類判斷（本則所在 commit）

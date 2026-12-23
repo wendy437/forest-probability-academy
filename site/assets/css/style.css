@@ -311,7 +311,7 @@ details.more[open] { padding-bottom: 0.8rem; }
 .doc-page { padding-bottom: 2rem; }
 .doc-page .doc-source { font-size: 0.85rem; color: var(--muted); }
 .doc-page table { display: block; overflow-x: auto; max-width: 100%; }
-.doc-page pre { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 0.8rem; overflow-x: auto; white-space: pre; }
+.doc-page pre { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 0.8rem; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .doc-page blockquote { margin: 1rem 0; padding: 0.5rem 1rem; border-left: 5px solid var(--leaf); background: #fff; }
 .doc-page h2 { margin-top: 2rem; }
 .doc-page img { max-width: 100%; height: auto; }
