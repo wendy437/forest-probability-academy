@@ -45,6 +45,15 @@
 
   FPA.storyToggle($("level-root"), $("skip-btn"));
 
+  /* 一次只顯示一個步驟（vibe coding 第 3 輪）；回訪還原紀錄時不自動換頁 */
+  var steps = FPA.steps(FPA.STEP_IDS, FPA.STEP_TITLES);
+  var restoring = false;
+  function advance(n, ms) {
+    if (steps.reached() >= n) { return; }
+    steps.reach(n, restoring ? undefined : ms);
+  }
+  $("why-btn").addEventListener("click", function () { steps.go(5); });
+
   ["pre", "post"].forEach(function (phase) {
     $(phase + "-range").addEventListener("input", function () { $(phase + "-val").textContent = $(phase + "-range").value; });
   });
@@ -83,6 +92,7 @@
     preDone(guess);
     $("play-msg").textContent = "記下來了（" + guess + " 罐）！開買囉——";
     buyUntilFull();
+    advance(2, 3000);
   });
 
   /* ---------- 陪蜜蜜買蜂蜜（6 種貼紙） ---------- */
@@ -203,6 +213,7 @@
       far: "哇，差了 " + ratio.toFixed(2) + " 倍！很多人以為 6 種只要 6、7 罐。"
     }[mood];
     $("after-reveal").hidden = false;
+    advance(3, 4000);
   }
 
   /* ---------- R 與 Python 的正式結果（收在最下面） ---------- */
@@ -241,6 +252,7 @@
              : "你答 " + guess + " 罐，差了 " + ratio.toFixed(2) + " 倍，可以打開「自己調參數」把種類改成 10 試試。");
     $("post-owl").src = img(close ? "owl_happy.png" : FACES[mood]);
     $("next").hidden = false;
+    if (steps.reached() < 5) { steps.reach(5); steps.reach(4, restoring ? undefined : 2500); }
   }
 
   $("post-btn").addEventListener("click", function () {
@@ -258,6 +270,7 @@
   resetAlbum();
   $("shop-msg").textContent = "";
   renderR();
+  restoring = true;
   var saved = FPA.loadProgress()[LEVEL_ID] || {};
   if (saved.pre) {
     preDone(saved.pre.guess);
@@ -267,4 +280,7 @@
     runSim();
     postDone(saved.post.guess);
   }
+  if (saved.pre) { steps.reach(2); }
+  restoring = false;
+  steps.go(steps.reached() >= 5 ? 4 : steps.reached());
 }());

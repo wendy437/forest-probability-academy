@@ -52,6 +52,8 @@
 | T44 | vibe coding 第 2 輪套用到第 2–4 關與總結頁：`level2_smoke.js`～`level4_smoke.js` 新流程（事件＋前測一個動作、自動玩、模擬即揭曉、小圖示、R 證據在收合區、原防呆與邊界保留、解釋 ≤ 3 句、過關點擊數 = 3、回訪、跳過劇情；總結頁慶典全部完成／完成 1 關／沒有紀錄）；剛進關、手機寬 500、完成狀態、總結頁兩種狀態截圖人工檢視 | node 四關與 about 都印出 OK；截圖發現第 4 關回訪時警報器仍顯示、手機寬度警報器擠壓對話框，修正後重截正常 | 通過 |
 | T45 | 全部 pytest（vibe coding 第 2 輪第 2–4 關與總結頁後） | 409 passed、1 skipped（影片尚未放入） | 通過 |
 | T46 | 整理公開內容後：全部 pytest，含新增 `test_requirements_checklist_not_published`（網站沒有對照表頁面與本地連結）、`test_homepage_has_no_internal_todo_text` | 410 passed、1 skipped（影片尚未放入）；網站文件頁 29 → 28 頁 | 通過 |
+| T47 | 對話紀錄網頁的連結：轉網頁時相對路徑找不到就改用 repo 根目錄路徑；檢查 `site/docs/transcripts/*.htm` 中指向 `docs/transcripts/docs/`、`docs/transcripts/R/`、`docs/transcripts/python/` 的連結 | 修正前 38 個（stage0 18、stage1 20），修正後 0 個；連結文字未改 | 通過 |
+| T48 | vibe coding 第 3 輪（一次一個步驟）：新增 `steps_smoke.js`（四關的步驟顯示、進度、自動換頁、上一步／下一步、回訪）；原有四關冒煙測試；全部 pytest；四關修改前後 `<details>` 數量與 id 比對；無頭 Edge 截圖與自動換頁人工檢視 | node 印出 OK；411 passed、1 skipped（影片尚未放入）；`<details>` 數量相同、id 沒有減少 | 通過 |
 
 ## 執行紀錄
 
@@ -630,3 +632,12 @@ SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
 ```
 
 項目數 409 → 410：新增 2 項測試；`requirements_checklist.htm` 不再產生，逐頁的編碼測試少 1 項。
+
+### 2026-12-23 vibe coding 第 3 輪（一次一個步驟）：pytest（`python -m pytest -q -rs`）
+
+```
+SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
+411 passed, 1 skipped in 42.20s
+```
+
+項目數 410 → 411：新增 `steps_smoke.js`。

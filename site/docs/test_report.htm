@@ -308,6 +308,18 @@
 <td>410 passed、1 skipped（影片尚未放入）；網站文件頁 29 → 28 頁</td>
 <td>通過</td>
 </tr>
+<tr>
+<td>T47</td>
+<td>對話紀錄網頁的連結：轉網頁時相對路徑找不到就改用 repo 根目錄路徑；檢查 <code>site/docs/transcripts/*.htm</code> 中指向 <code>docs/transcripts/docs/</code>、<code>docs/transcripts/R/</code>、<code>docs/transcripts/python/</code> 的連結</td>
+<td>修正前 38 個（stage0 18、stage1 20），修正後 0 個；連結文字未改</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>T48</td>
+<td>vibe coding 第 3 輪（一次一個步驟）：新增 <code>steps_smoke.js</code>（四關的步驟顯示、進度、自動換頁、上一步／下一步、回訪）；原有四關冒煙測試；全部 pytest；四關修改前後 <code>&lt;details&gt;</code> 數量與 id 比對；無頭 Edge 截圖與自動換頁人工檢視</td>
+<td>node 印出 OK；411 passed、1 skipped（影片尚未放入）；<code>&lt;details&gt;</code> 數量相同、id 沒有減少</td>
+<td>通過</td>
+</tr>
 </tbody>
 </table>
 <h2 id="執行紀錄">執行紀錄</h2>
@@ -796,6 +808,11 @@ ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（5.31 MB），解壓核對 SHA-256 �
 410 passed, 1 skipped in 39.80s
 </code></pre>
 <p>項目數 409 → 410：新增 2 項測試；<code>requirements_checklist.htm</code> 不再產生，逐頁的編碼測試少 1 項。</p>
+<h3 id="2026-12-23-vibe-coding-第-3-輪-一次一個步驟-pytest-python--m-pytest--q--rs">2026-12-23 vibe coding 第 3 輪（一次一個步驟）：pytest（<code>python -m pytest -q -rs</code>）</h3>
+<pre><code>SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
+411 passed, 1 skipped in 42.20s
+</code></pre>
+<p>項目數 410 → 411：新增 <code>steps_smoke.js</code>。</p>
 </main>
 
 <footer class="site-footer">

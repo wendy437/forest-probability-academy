@@ -174,6 +174,15 @@ class LinkMap:
         self.copied_dirs = copied_dirs or {}
         self.repo_files = repo_files
 
+    def _known(self, target):
+        """target 是否為已知的網頁、複製檔、資料夾或 repo 內的檔案。"""
+        t = target.rstrip("/")
+        if target in self.pages or target in self.copied or t in self.copied_dirs:
+            return True
+        if self.repo_files is None:
+            return False
+        return t in self.repo_files or any(f.startswith(t + "/") for f in self.repo_files)
+
     def rewrite(self, src_repo_path, out_site_path, value):
         """回傳改寫後的連結；None 表示刪除這個屬性。"""
         value = value.strip()
@@ -193,6 +202,11 @@ class LinkMap:
             target = posixpath.normpath(posixpath.join(posixpath.dirname(src_repo_path), path))
         if target.startswith(".."):
             return None
+        # 對話紀錄裡的路徑是以 repo 根目錄為準（例如 docs/PLAN.md）：相對路徑找不到時，改用根目錄路徑
+        root_target = posixpath.normpath(path)
+        if (not path.startswith("/") and target != root_target and not root_target.startswith("..")
+                and not self._known(target) and self._known(root_target)):
+            target = root_target
         out_dir = posixpath.dirname(out_site_path)
         for mapping in (self.pages, self.copied):
             if target in mapping:

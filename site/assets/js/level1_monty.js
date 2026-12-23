@@ -57,6 +57,15 @@
 
   FPA.storyToggle($("level-root"), $("skip-btn"));
 
+  /* 一次只顯示一個步驟（vibe coding 第 3 輪）；回訪還原紀錄時不自動換頁 */
+  var steps = FPA.steps(FPA.STEP_IDS, FPA.STEP_TITLES);
+  var restoring = false;
+  function advance(n, ms) {
+    if (steps.reached() >= n) { return; }
+    steps.reach(n, restoring ? undefined : ms);
+  }
+  $("why-btn").addEventListener("click", function () { steps.go(5); });
+
   /* 拉桿數字即時顯示 */
   ["pre", "post"].forEach(function (phase) {
     $(phase + "-range").addEventListener("input", function () { $(phase + "-val").textContent = $(phase + "-range").value; });
@@ -141,6 +150,7 @@
     }).join("");
     $("play-tally").textContent = "換洞 " + tally.sw + " 次贏 " + tally.swWin + " 次；不換 " + tally.stay + " 次贏 " + tally.stayWin + " 次。";
     $("after-pre").hidden = false;
+    if (preGuess !== null) { advance(2, 2500); }
   }
 
   holeButtons.forEach(function (btn, i) {
@@ -255,6 +265,7 @@
       far: "哎呀，差了 " + (isNaN(ratio) ? "很多" : ratio.toFixed(2) + " 倍") + "！很多人都以為是 50%。"
     }[mood];
     $("after-reveal").hidden = false;
+    advance(3, 4000);
   }
 
   /* ---------- R 與 Python 的正式結果（來自 results_data.js；收在最下面） ---------- */
@@ -295,6 +306,7 @@
              : "你答 " + guess + "%，差了 " + (isNaN(ratio) ? "—" : ratio.toFixed(2)) + " 倍，可以打開「自己調參數」試試 n = 5、k = 3。");
     $("post-owl").src = img(close ? "owl_happy.png" : FACES[mood]);
     $("next").hidden = false;
+    if (steps.reached() < 5) { steps.reach(5); steps.reach(4, restoring ? undefined : 2500); }
   }
 
   $("post-btn").addEventListener("click", function () {
@@ -311,6 +323,7 @@
   /* ---------- 開啟頁面時：還原之前的紀錄 ---------- */
   resetGame();
   renderR();
+  restoring = true;
   var saved = FPA.loadProgress()[LEVEL_ID] || {};
   if (saved.pre) {
     preDone(saved.pre.guess);
@@ -320,4 +333,7 @@
     runSim();                       // 回訪：重新跑一次，讓長條與圖示有內容
     postDone(saved.post.guess);
   }
+  if (saved.pre) { steps.reach(2); }
+  restoring = false;
+  steps.go(steps.reached() >= 5 ? 4 : steps.reached());
 }());

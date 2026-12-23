@@ -65,10 +65,10 @@
 <h3 id="Claude-Code_1">Claude Code</h3>
 <p>我已經建好兩份規劃文件，沒有寫任何程式，也還沒 commit。</p>
 <ul>
-<li><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/PLAN.md">docs/PLAN.md</a>：資料夾結構、四關的理論值與推導大綱、模擬與統計方法、R 和 Python 的分工、網站規劃、測試清單、10 個階段的完成順序。</li>
-<li><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/ai_log.md">docs/ai_log.md</a>：紀錄範本，加上第 1 筆規劃紀錄。「採納／拒絕」和「驗證方式」先留白，等你填。</li>
+<li><a href="../plan.htm">docs/PLAN.md</a>：資料夾結構、四關的理論值與推導大綱、模擬與統計方法、R 和 Python 的分工、網站規劃、測試清單、10 個階段的完成順序。</li>
+<li><a href="../ai_log.htm">docs/ai_log.md</a>：紀錄範本，加上第 1 筆規劃紀錄。「採納／拒絕」和「驗證方式」先留白，等你填。</li>
 </ul>
-<p><strong>一個要先處理的問題</strong>：<a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/.gitignore">.gitignore</a> 第 44 行有 <code>docs/</code>（R 套件範本留下的），整個 docs/ 資料夾都會被 git 忽略，這兩份文件現在沒辦法 commit。我沒有自己改，等你決定。</p>
+<p><strong>一個要先處理的問題</strong>：<a href="https://github.com/wendy437/forest-probability-academy/blob/main/.gitignore">.gitignore</a> 第 44 行有 <code>docs/</code>（R 套件範本留下的），整個 docs/ 資料夾都會被 git 忽略，這兩份文件現在沒辦法 commit。我沒有自己改，等你決定。</p>
 <p><strong>四關的理論值</strong>我都用 Python 精確分數算過一次：
 - 蒙提霍爾 n=3：換的話贏的機率 2/3。推廣到 n 個樹洞、老師打開 k 個空洞時，換贏的機率是 (n−1)/[n(n−1−k)]。
 - 生日問題 d=365：至少要 23 隻，機率 0.5073；22 隻時是 0.4757。
@@ -80,7 +80,7 @@
 - <strong>網站不讀 csv</strong>：用 <code>file://</code> 雙擊開網頁時，瀏覽器會擋 <code>fetch</code>，所以網站的模擬由 JS 即時算，R 的結果圖放在 about 頁。
 - <strong>自動檢查</strong>：網站檔名規則、相對路徑、UTF-8，還有「repo 裡不能有帳號密碼」，都寫成 pytest 自動檢查。</p>
 <p><strong>環境現況</strong>：你的電腦有 R 4.3.3，但不在 PATH 上；Python 3.10.1 還沒裝 pytest。這兩件事階段 1 會處理。</p>
-<p><strong>請你確認</strong>（<a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/PLAN.md">PLAN.md</a> 第 8 節）：
+<p><strong>請你確認</strong>（<a href="../plan.htm">PLAN.md</a> 第 8 節）：
 1. 刪掉 <code>.gitignore</code> 裡的 <code>docs/</code> 那一行？
 2. renv 放在 <code>R/</code> 資料夾內（我的建議，根目錄比較乾淨），還是放在 repo 根目錄？
 3. 第 1 關網站預設「老師開到只剩一個洞」可以嗎？這樣直覺落差最明顯，進階模式可以自己調。
@@ -141,16 +141,16 @@
 </blockquote>
 <h3 id="Claude-Code_6">Claude Code</h3>
 <p>六項決定都已寫進文件，還沒開始階段 1，也沒有 commit。</p>
-<p><strong><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/.gitignore">.gitignore</a></strong>
+<p><strong><a href="https://github.com/wendy437/forest-probability-academy/blob/main/.gitignore">.gitignore</a></strong>
 - 刪掉了 <code>docs/</code> 那一行。確認過 git 現在會追蹤 docs/ 資料夾。</p>
-<p><strong><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/PLAN.md">docs/PLAN.md</a></strong>（版本改為 v0.2）
+<p><strong><a href="../plan.htm">docs/PLAN.md</a></strong>（版本改為 v0.2）
 - 第 8 節「待你決定的事項」改成「已確認的決定」表格，列出六項決定。
 - R 專案檔取名 <code>R/forest_probability.Rproj</code>，並補上 RStudio 的開啟順序：開 .Rproj → <code>renv::restore()</code> → <code>source("run_all.R")</code>。想換名字可以跟我說。
 - 第 4 關寫明敏感度 95%（小偷有 95% 會響）、偽陽性率 5%（無辜者有 5% 會誤響）。「兩次警報都響」註明假設兩次警報互相獨立，並提醒網頁和報告都要寫出來。
 - 第 1 關預設和角色名稱標成「已確認」。
 - AIReview/ 改成每位審查者一份 <code>review_&lt;審查者&gt;.md</code>，加一份 <code>summary.md</code> 整合摘要。
 - 全文的「靈敏度」統一改成「敏感度」，跟你的用語一致。</p>
-<p><strong><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/ai_log.md">docs/ai_log.md</a></strong>
+<p><strong><a href="../ai_log.htm">docs/ai_log.md</a></strong>
 - 第 1 筆的「採納」填入六項決定全部採納，「拒絕」填「無」，「驗證方式」照你給的文字填。
 - 另加一行「後續更新」，記錄這次改了哪些檔案。</p>
 <p>目前 git 狀態是 <code>.gitignore</code> 已修改、<code>docs/</code> 尚未追蹤，你可以直接 commit 這個規劃版本。commit 完告訴我，我再開始階段 1。</p>
@@ -205,7 +205,7 @@
 </blockquote>
 <h3 id="Claude-Code_9">Claude Code</h3>
 <p>四點修訂已寫進 PLAN.md（升到 v0.3）和 ai_log.md，沒有開始實作，也沒有 commit。第 2 節理論值完全沒動。</p>
-<p><strong><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/PLAN.md">docs/PLAN.md</a> 改了哪些</strong>
+<p><strong><a href="../plan.htm">docs/PLAN.md</a> 改了哪些</strong>
 1. <strong>垂直切片</strong>（第 10 節）：階段 1 先建環境和共用骨架（樣式、<code>common.js</code>、首頁、summary 骨架、skill），階段 2 把第 1 關完整做完（Python → R → 交叉驗證 → 網頁 → vibe coding）。這樣今晚就有可上傳的 site/。之後設一個檢查點，等你確認再做第 2～4 關。
 2. <strong>AI 協作</strong>（第 7 節）
    - <strong>Skill「模擬結果驗證」</strong>：放在 <code>.claude/skills/sim-validation/SKILL.md</code>，規劃三次使用：
@@ -222,7 +222,7 @@
    - site/ 獨立運作：R 的圖和結果由 Python 腳本複製或轉成 site/ 內的檔案。唯一允許的外部連結是評分表裡連到你 GitHub repo 的超連結。
 4. <strong>主軸</strong>（第 6 節）：<code>summary.htm</code> 用「誤差倍數 max(猜測/正確, 正確/猜測)」跨關比較，四關單位不同也能比。資料只存在瀏覽器的 localStorage，網站不發任何網路請求，這點寫進測試自動檢查。為了能比較，每關的「先猜」都會加一題數值猜測。</p>
 <p>測試清單（第 9 節）也照這些改動補齊。</p>
-<p><strong><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/ai_log.md">docs/ai_log.md</a></strong>：新增「第 1 筆之二｜規劃審查與修訂」，記錄審查者是 Claude 對話（非 Claude Code）、四點發現、全部採納、以及我做的修改。這一筆的「我自己的驗證方式」留空給你填。第 1 筆原本那欄（你上次指定的文字）我沒動，如果你也想自己重寫，跟我說一聲。</p>
+<p><strong><a href="../ai_log.htm">docs/ai_log.md</a></strong>：新增「第 1 筆之二｜規劃審查與修訂」，記錄審查者是 Claude 對話（非 Claude Code）、四點發現、全部採納、以及我做的修改。這一筆的「我自己的驗證方式」留空給你填。第 1 筆原本那欄（你上次指定的文字）我沒動，如果你也想自己重寫，跟我說一聲。</p>
 <p><strong>需要你確認的事</strong>（PLAN 第 11.3 節）：
 1. <strong>GitHub repo 是公開的嗎？</strong> 這項最重要。評分表要連到 GitHub 上的 R、Python、docs 檔案，私人 repo 評分者打不開。
 2. 有沒有課程正式的評分表原文？
@@ -280,7 +280,7 @@ E. 首頁評分項目對照表改用指引的正式評分項目原文。</p>
 <h3 id="Claude-Code_14">Claude Code</h3>
 <p>我讀完了課程指引全文（v1.1，27 頁），也建好了對照清單。依你的指示，沒有修改 PLAN.md，也沒有開始階段 1。</p>
 <p><strong>A. 讀取指引</strong>：網址可以直接下載。PDF 只存在本機暫存資料夾，不在 repo 裡。我確認過你提供的教師 7 項、同儕 6 項評分摘要和 PDF 原文一致。</p>
-<p><strong>B. <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/requirements_checklist.md">docs/requirements_checklist.md</a></strong>
+<p><strong>B. <a href="https://github.com/wendy437/forest-probability-academy/blob/main/docs/requirements_checklist.md">docs/requirements_checklist.md</a></strong>
 - <strong>第 A 節</strong>：逐章列出指引的每一條要求，每條有原文摘錄、我們的做法、證據位置、狀態。涵蓋評分規準和附錄 A、B 的所有欄位。
 - <strong>第 B 節</strong>：首頁評分對照表草案，用正式項目原文（需求 E）。
 - <strong>第 C 節</strong>：PLAN v0.3 和指引之間的 21 項落差與修訂建議（G-01～G-21）。</p>
@@ -321,7 +321,7 @@ E. 首頁評分項目對照表改用指引的正式評分項目原文。</p>
 3. 首頁「成員與分工」要用什麼<strong>公開署名</strong>？
 4. AI 揭露需要寫「是否付費」：你用的 Claude Code 是付費方案嗎？
 5. 有沒有<strong>外部同學</strong>可以幫忙試用、獨立重跑和交件前交叉確認？</p>
-<p>另外，我在 <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/ai_log.md">ai_log.md</a> 加了「第 1 筆之三」記錄這一步，「採納／拒絕」寫待填，「驗證方式」留空給你。目前 git 顯示 <code>docs/</code> 還沒被追蹤，所以 v0.3 的 PLAN 和這次的新檔案都還沒 commit。</p>
+<p>另外，我在 <a href="../ai_log.htm">ai_log.md</a> 加了「第 1 筆之三」記錄這一步，「採納／拒絕」寫待填，「驗證方式」留空給你。目前 git 顯示 <code>docs/</code> 還沒被追蹤，所以 v0.3 的 PLAN 和這次的新檔案都還沒 commit。</p>
 <hr>
 <h3 id="使用者_4">使用者</h3>
 <p>回答你的五個問題：
@@ -387,24 +387,24 @@ E. 首頁評分項目對照表改用指引的正式評分項目原文。</p>
 </blockquote>
 <h3 id="Claude-Code_21">Claude Code</h3>
 <p>PLAN.md 已改成定案版 v1.0，對照清單、ai_log 也同步更新，另外新增了待辦清單。沒有開始階段 1，也沒有 commit。</p>
-<p><strong><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/PLAN.md">docs/PLAN.md</a>（v1.0）</strong>
+<p><strong><a href="../plan.htm">docs/PLAN.md</a>（v1.0）</strong>
 - 開頭的修訂說明已拿掉，第 11 節保留所有決定紀錄，新增 11.3「對照課程指引後的決定」。
 - <strong>範圍</strong>：必做是第 1–3 關和所有交件文件，第 4 關標為可選，12/19 檢查點決定做不做。
 - <strong>成果包</strong>：<code>site/</code> 改成和 <code>G07/</code> 相同的結構，打包時整個複製過去。
 - <strong>首頁</strong>：最上方是作品介紹和「開始遊戲」按鈕，下面 8 張簡短卡片，細節連到內頁；評分對照表放在 <code>docs/rubric.htm</code>，首頁頁尾留連結。
 - <strong>前後測</strong>：每關加一題變化題，例如第 1 關後測是 5 個洞、開到只剩一洞（答案 80%）。
 - <strong>時程</strong>：每個階段標上日期，從 12/17 排到 12/23 交件，12/24 互評。</p>
-<p><strong><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/requirements_checklist.md">docs/requirements_checklist.md</a></strong>：狀態已同步。剩下兩項要問老師：ZIP 要不要包含完整原始碼，以及個人反思能不能用 AI 協助整理（指引第 13 章和第 18 章說法不同）。第 C 節保留原本的 21 項建議當審查紀錄，開頭註明全部採納，調整內容見 PLAN 第 11.3 節。</p>
-<p><strong><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/ai_log.md">docs/ai_log.md</a></strong>
+<p><strong><a href="https://github.com/wendy437/forest-probability-academy/blob/main/docs/requirements_checklist.md">docs/requirements_checklist.md</a></strong>：狀態已同步。剩下兩項要問老師：ZIP 要不要包含完整原始碼，以及個人反思能不能用 AI 協助整理（指引第 13 章和第 18 章說法不同）。第 C 節保留原本的 21 項建議當審查紀錄，開頭註明全部採納，調整內容見 PLAN 第 11.3 節。</p>
+<p><strong><a href="../ai_log.htm">docs/ai_log.md</a></strong>
 - 加了工具清單，Claude 對話列在裡面。
 - 格式範本改成指引附錄 B 的五組欄位。前幾筆的舊格式會在階段 1 匯出對話紀錄後補齊。
 - 第 1 筆之三的「採納／拒絕」照你的內容填好，「驗證方式」留空給你。</p>
-<p><strong><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/todo_for_me.md">docs/todo_for_me.md</a>（新增）</strong>：把要你本人做的事依時間排好，包括 vibe coding 試玩回饋、外部協助、報告、簡報、影片、私密資料和要問老師的事。</p>
+<p><strong><a href="https://github.com/wendy437/forest-probability-academy/blob/main/docs/todo_for_me.md">docs/todo_for_me.md</a>（新增）</strong>：把要你本人做的事依時間排好，包括 vibe coding 試玩回饋、外部協助、報告、簡報、影片、私密資料和要問老師的事。</p>
 <p><strong>有三個數字是我訂的</strong>，你想改可以直接說：
 - 候選版標籤 <code>rc1</code> 預定 12/20 建立，給外部同學重跑和試用用。
 - 後測的誤差倍數 ≤ 1.25 算「接近正確」，也就是猜測和正確答案差不到 25%。
 - 涵蓋率實驗的合理範圍定在 93.5%–96.5%。</p>
-<p><strong>commit 前要你處理的事</strong>（<a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/todo_for_me.md">todo_for_me.md</a> 最上面）：
+<p><strong>commit 前要你處理的事</strong>（<a href="https://github.com/wendy437/forest-probability-academy/blob/main/docs/todo_for_me.md">todo_for_me.md</a> 最上面）：
 - 補上 Claude 對話用的模型版本，以及是否用付費方案。
 - 決定文件和圖片的授權方式。我的建議：程式用 MIT，文件和原創圖片用 CC BY-NC 4.0。</p>
 <p>建議的 commit 訊息：<code>plan: 專題規劃 v1.0</code>。這次 commit 會包含 <code>.gitignore</code> 的修改，以及 <code>docs/</code> 底下的四個檔案。</p>
@@ -426,13 +426,13 @@ E. 首頁評分項目對照表改用指引的正式評分項目原文。</p>
 <p>三項都改好了。沒有開始階段 1，也沒有 commit。</p>
 <ol>
 <li><strong>中性描述</strong>
-   - <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/PLAN.md">PLAN.md</a> 第 8.2 節和第 11.3 節 7c 改成「本專題於 2026-12-17 開始，12/17–12/20 壓縮開發」。
-   - <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/requirements_checklist.md">requirements_checklist.md</a> 第 15 章的 15-1～15-5，狀態都改為「專題於 12/17 開始」。</li>
-<li><strong>Claude 對話</strong>：<a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/ai_log.md">ai_log.md</a> 工具清單已填上 Claude Fable 5.2、Claude 訂閱方案（付費）、未使用外部 API。PLAN 第 11.3 節也加了一列紀錄。</li>
+   - <a href="../plan.htm">PLAN.md</a> 第 8.2 節和第 11.3 節 7c 改成「本專題於 2026-12-17 開始，12/17–12/20 壓縮開發」。
+   - <a href="https://github.com/wendy437/forest-probability-academy/blob/main/docs/requirements_checklist.md">requirements_checklist.md</a> 第 15 章的 15-1～15-5，狀態都改為「專題於 12/17 開始」。</li>
+<li><strong>Claude 對話</strong>：<a href="../ai_log.htm">ai_log.md</a> 工具清單已填上 Claude Fable 5.2、Claude 訂閱方案（付費）、未使用外部 API。PLAN 第 11.3 節也加了一列紀錄。</li>
 <li><strong>授權</strong>：PLAN 第 8.4 節寫明程式用 MIT，文件與原創圖片用 CC BY-NC 4.0。第 11.3 節加了一列紀錄，第 11.4 節「待確認」裡的授權項目已移除。</li>
 </ol>
 <p>另外兩處順手更新：
-- <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/todo_for_me.md">todo_for_me.md</a> 的「補 Claude 對話資訊」和「決定授權方式」已打勾。
+- <a href="https://github.com/wendy437/forest-probability-academy/blob/main/docs/todo_for_me.md">todo_for_me.md</a> 的「補 Claude 對話資訊」和「決定授權方式」已打勾。
 - ai_log 第 1 筆之三的「後續更新」下面，加了一段「commit 前再修改」，記錄這三項修改。</p>
 <p><strong>需要你決定一處</strong>：ai_log 第 121 行仍有「並註明本組未參加 11/12–12/11 的里程碑」，那是你上一輪指示的原文紀錄，所以我沒有改，而這次修改已經記在同一筆下面。如果你希望公開版完全不出現這句，我可以把它改成中性寫法。</p>
 <p>這次 commit 會包含 <code>.gitignore</code> 和 <code>docs/</code> 底下四個檔案：<code>PLAN.md</code>、<code>requirements_checklist.md</code>、<code>ai_log.md</code>、<code>todo_for_me.md</code>。commit 訊息：<code>plan: 專題規劃 v1.0</code>。</p>

@@ -51,6 +51,15 @@
 
   FPA.storyToggle($("level-root"), $("skip-btn"));
 
+  /* 一次只顯示一個步驟（vibe coding 第 3 輪）；回訪還原紀錄時不自動換頁 */
+  var steps = FPA.steps(FPA.STEP_IDS, FPA.STEP_TITLES);
+  var restoring = false;
+  function advance(n, ms) {
+    if (steps.reached() >= n) { return; }
+    steps.reach(n, restoring ? undefined : ms);
+  }
+  $("why-btn").addEventListener("click", function () { steps.go(5); });
+
   ["pre", "post"].forEach(function (phase) {
     $(phase + "-range").addEventListener("input", function () { $(phase + "-val").textContent = $(phase + "-range").value; });
   });
@@ -90,6 +99,7 @@
     preDone(guess);
     $("play-msg").textContent = "記下來了（" + guess + " 隻）！客人一隻一隻進場囉——";
     inviteUntilClash();
+    advance(2, 3000);
   });
 
   /* ---------- 親手辦一場派對（365 天） ---------- */
@@ -201,6 +211,7 @@
       far: "哇，差了 " + ratio.toFixed(2) + " 倍！很多人都以為要 183 隻（365 的一半）。"
     }[mood];
     $("after-reveal").hidden = false;
+    advance(3, 4000);
   }
 
   /* ---------- R 與 Python 的正式結果（收在最下面） ---------- */
@@ -239,6 +250,7 @@
              : "你答 " + guess + " 隻，差了 " + ratio.toFixed(2) + " 倍，可以打開「自己調參數」把天數改成 100 試試。");
     $("post-owl").src = img(close ? "owl_happy.png" : FACES[mood]);
     $("next").hidden = false;
+    if (steps.reached() < 5) { steps.reach(5); steps.reach(4, restoring ? undefined : 2500); }
   }
 
   $("post-btn").addEventListener("click", function () {
@@ -255,6 +267,7 @@
   /* ---------- 開啟頁面時 ---------- */
   resetParty();
   renderR();
+  restoring = true;
   var saved = FPA.loadProgress()[LEVEL_ID] || {};
   if (saved.pre) {
     preDone(saved.pre.guess);
@@ -264,4 +277,7 @@
     runSim();
     postDone(saved.post.guess);
   }
+  if (saved.pre) { steps.reach(2); }
+  restoring = false;
+  steps.go(steps.reached() >= 5 ? 4 : steps.reached());
 }());

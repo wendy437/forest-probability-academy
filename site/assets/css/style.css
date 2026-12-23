@@ -271,6 +271,21 @@ details.more[open] { padding-bottom: 0.8rem; }
 .festival .badge-row { justify-content: center; }
 .festival-todo a { font-weight: bold; }
 @media (max-width: 520px) { .festival-cast img { width: 64px; } .talk > img.alarm-ring { width: 36px; } .talk > img { width: 72px; } }
+/* 一次一個步驟（vibe coding 第 3 輪） */
+.step-off { display: none !important; }
+.stepper { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+  background: var(--cream); padding: 0.5rem 0; margin: 0.4rem 0 0.6rem; border-bottom: 2px solid #e6e0d2; }
+.step-dots { display: flex; gap: 0.35rem; list-style: none; margin: 0; padding: 0; font-size: 1.2rem; line-height: 1; }
+.step-dots .dot-now { color: var(--orange); transform: scale(1.25); }
+.step-dots .dot-done { color: var(--forest); }
+.step-dots .dot-todo { color: #b9b4a8; }
+.step-count { font-weight: bold; color: var(--forest); flex: 1; }
+.btn-step { min-height: 44px; padding: 0.3rem 0.9rem; border: 2px solid var(--forest); border-radius: 999px; background: #fff;
+  color: var(--forest); font-size: 1rem; cursor: pointer; }
+.btn-step:disabled { opacity: 0.35; cursor: default; }
+#step-next { background: var(--forest); color: #fff; }
+.step-panel { animation: fpa-pop-in-step 0.35s ease-out; }
+@keyframes fpa-pop-in-step { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 /* 系統設定「減少動態效果」：全部關閉 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

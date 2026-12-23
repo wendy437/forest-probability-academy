@@ -21,9 +21,15 @@
   </div>
   <h1>三個樹洞</h1>
   <p class="story-only story-link">你一到學院，就看到松鼠栗栗在樹洞前急得團團轉。</p>
+  <nav class="stepper" id="stepper" aria-label="關卡進度">
+    <button class="btn-step" id="step-prev" type="button">← 上一步</button>
+    <ol class="step-dots" id="step-dots" aria-hidden="true"></ol>
+    <span class="step-count" id="step-count" aria-live="polite">1 / 5</span>
+    <button class="btn-step" id="step-next" type="button" hidden>下一步 →</button>
+  </nav>
 
   <!-- ① 事件＋親手玩：一進來就動手；前測包在劇情裡 -->
-  <section class="panel" id="play" aria-labelledby="play-title">
+  <section class="panel step-panel" id="play" aria-labelledby="play-title">
     <h2 id="play-title" class="visually-hidden">幫栗栗找橡果</h2>
     <div class="talk">
       <img id="play-squirrel" class="bob" src="assets/img/squirrel.png" alt="松鼠栗栗的表情">
@@ -60,7 +66,7 @@
   <div id="after-pre" hidden>
 
     <!-- ② 電腦一次玩很多局＋揭曉 -->
-    <section class="panel" id="sim" aria-labelledby="sim-title">
+    <section class="panel step-panel" id="sim" aria-labelledby="sim-title">
       <h2 id="sim-title">呼呼老師的魔法：一口氣玩 10,000 局</h2>
       <p class="story-only">「一局看不出來，交給我的電腦吧！」</p>
       <p><button class="btn btn-big" id="sim-btn" type="button">開始！</button></p>
@@ -123,7 +129,7 @@
     <div id="after-reveal" hidden>
 
       <!-- ③ 變化題：包在劇情裡，拉一下就揭曉 -->
-      <section class="panel" id="post" aria-labelledby="post-title">
+      <section class="panel step-panel" id="post" aria-labelledby="post-title">
         <h2 id="post-title">慶典彩排：5 個樹洞</h2>
         <div class="talk talk-small">
           <img src="assets/img/squirrel_happy.png" class="bob" alt="松鼠栗栗">
@@ -145,7 +151,7 @@
       </section>
 
       <!-- ④ 過關：徽章＋彩帶，接到下一關 -->
-      <section class="panel celebrate" id="next" aria-labelledby="next-title" hidden>
+      <section class="panel step-panel celebrate" id="next" aria-labelledby="next-title" hidden>
         <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <h2 id="next-title">橡果找到了！</h2>
         <div class="badge-get">
@@ -154,13 +160,14 @@
         </div>
         <p class="story-only story-link">才剛鬆一口氣，廚房就傳來小熊蜜蜜的叫聲：「生日蛋糕出包了！」</p>
         <p class="input-row">
+          <button class="btn btn-secondary" id="why-btn" type="button">想知道為什麼？</button>
           <a class="btn" href="level2_birthday.htm">前往第 2 關</a>
           <a class="btn btn-secondary" href="summary.htm">看我的徽章</a>
         </p>
       </section>
 
       <!-- ⑤ 解釋放最後：3 句，其餘收合 -->
-      <section class="panel" id="explain" aria-labelledby="explain-title">
+      <section class="panel step-panel" id="explain" aria-labelledby="explain-title">
         <h2 id="explain-title">呼呼老師的三句話</h2>
         <div class="talk talk-small">
           <img src="assets/img/owl_explain.png" alt="呼呼老師拿著指示棒解說">

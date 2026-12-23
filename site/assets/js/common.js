@@ -120,6 +120,59 @@ FPA.storyToggle = function (root, btn) {
   });
 };
 
+/* 一次只顯示一個步驟（vibe coding 第 3 輪，2026-12-23）
+   ids：五個步驟的區塊 id；titles：步驟名稱。上方顯示 ● ● ○ ○ ○ 與「2 / 5」，可按「上一步」「下一步」。
+   reach(n, delay)：第 n 步可以去了；有 delay（毫秒）就在 delay 後自動換過去（中途按上一步會取消）。 */
+FPA.STEP_IDS = ["play", "sim", "post", "next", "explain"];
+FPA.STEP_TITLES = ["闖關", "呼呼老師的魔法", "慶典彩排", "過關", "為什麼？"];
+FPA.steps = function (ids, titles) {
+  var cur = 1, max = 1, timer = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var later = (typeof window !== "undefined" && window.setTimeout) ? function (fn, ms) { return window.setTimeout(fn, ms); }
+                                                                   : function (fn) { fn(); return null; };
+  var cancel = function () {
+    if (timer !== null && typeof window !== "undefined" && window.clearTimeout) { window.clearTimeout(timer); }
+    timer = null;
+  };
+  function setOff(el, off) {
+    var c = (el.className || "").replace(/\s*\bstep-off\b/g, "");
+    el.className = off ? (c ? c + " step-off" : "step-off") : c;
+  }
+  function render() {
+    ids.forEach(function (id, i) { setOff($(id), i + 1 !== cur); });
+    var dots = "";
+    for (var i = 1; i <= ids.length; i++) {
+      dots += "<li class=\"" + (i === cur ? "dot-now" : (i <= max ? "dot-done" : "dot-todo")) + "\" title=\"" +
+        titles[i - 1] + "\">" + (i <= max ? "●" : "○") + "</li>";
+    }
+    $("step-dots").innerHTML = dots;
+    $("step-count").textContent = cur + " / " + ids.length + "　" + titles[cur - 1];
+    $("step-prev").disabled = cur === 1;
+    $("step-next").hidden = cur >= max;
+    if (typeof window !== "undefined" && window.scrollTo) { window.scrollTo(0, 0); }
+  }
+  function go(n) {
+    cancel();
+    cur = Math.max(1, Math.min(n, max));
+    render();
+  }
+  $("step-prev").addEventListener("click", function () { go(cur - 1); });
+  $("step-next").addEventListener("click", function () { go(cur + 1); });
+  render();
+  return {
+    go: go,
+    reach: function (n, delay) {
+      if (n > max) { max = Math.min(n, ids.length); }
+      if (delay === undefined) { render(); return; }
+      cancel();
+      $("step-next").hidden = false;
+      timer = later(function () { timer = null; go(n); }, delay);
+    },
+    current: function () { return cur; },
+    reached: function () { return max; }
+  };
+};
+
 /* 依誤差倍數決定角色表情：happy（≤ 1.25 倍，接近）、near（≤ 2 倍）、far（其他，含猜 0） */
 FPA.mood = function (ratio) {
   if (isNaN(ratio)) { return "far"; }

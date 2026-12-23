@@ -173,23 +173,23 @@
 - R 裝了 renv 1.3.1，並在 <code>R/</code> 初始化。因為只用 base R，<code>renv.lock</code> 只記錄 R 4.3.3 和 renv 本身，這是正常的。</p>
 <p><strong>這個階段做了什麼</strong>
 - <strong>網站</strong>：
-  - <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/site/index.htm">site/index.htm</a>：最上方是作品介紹和「開始遊戲」按鈕，下面 8 張卡片，頁尾連到評分對照表。
+  - <a href="https://github.com/wendy437/forest-probability-academy/blob/main/site/index.htm">site/index.htm</a>：最上方是作品介紹和「開始遊戲」按鈕，下面 8 張卡片，頁尾連到評分對照表。
   - 關卡選單 <code>game.htm</code>、總結頁 <code>summary.htm</code>：猜測只存在瀏覽器，有「清除我的紀錄」按鈕。
   - 共用樣式與程式，以及呼呼老師 SVG。
   - 報告、簡報、影片的連結位置已預留，目前標示「尚未上傳」。
 - <strong>R</strong>：
-  - <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/R/utils.R">R/utils.R</a>：各關共用的函式，包括估計值與標準誤、結果檢查、收斂圖、涵蓋率實驗。
+  - <a href="../../repro/code/R/utils.R">R/utils.R</a>：各關共用的函式，包括估計值與標準誤、結果檢查、收斂圖、涵蓋率實驗。
   - 試畫過收斂圖，中文正常顯示。
-- <strong>測試</strong>：網站結構檢查（<a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/python/tests/test_site_files.py">test_site_files.py</a>）和帳密與 email 掃描（<a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/python/tests/test_no_secrets.py">test_no_secrets.py</a>）。
-- <strong>skill</strong>：<a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/.claude/skills/sim-validation/SKILL.md">SKILL.md</a>，指引要求的欄位都有。它要呼叫的驗證腳本在階段 2 才建立。
+- <strong>測試</strong>：網站結構檢查（<a href="../../repro/code/python/tests/test_site_files.py">test_site_files.py</a>）和帳密與 email 掃描（<a href="../../repro/code/python/tests/test_no_secrets.py">test_no_secrets.py</a>）。
+- <strong>skill</strong>：<a href="../skill_sim_validation.htm">SKILL.md</a>，指引要求的欄位都有。它要呼叫的驗證腳本在階段 2 才建立。
 - <strong>文件</strong>：
   - 提案，日期 12/17，用中性描述。
   - 決策日誌：12/17 起共 5 則，包括 commit 授權和安裝同意。
   - 分工、試用告知、評分表、授權清單、除錯紀錄。除錯紀錄有 D01、D02 兩筆，都是今天真實發生的事。
   - 其餘證據檔都是空白範本，包括獨立重跑、試用、vibe coding、skill 案例。
-- <strong>對話紀錄</strong>：<a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/python/export_transcript.py">export_transcript.py</a> 匯出了階段 0 的對話（<a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/transcripts/stage0_planning.md">stage0_planning.md</a>），已刪除 email、本機使用者名稱和路徑，不含 AI 思考內容。我用 grep 檢查過，沒有殘留。
-- <strong>其他</strong>：<a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/ai_log.md">ai_log.md</a> 補齊第 1 筆的附錄 B 欄位，新增第 2 筆，commit 授權也記在裡面和決策日誌。對照清單有 17 項標為完成，待辦清單也已更新。</p>
-<p><strong>測試實際輸出</strong>（完整輸出也寫在 <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/test_report.md">test_report.md</a>）：</p>
+- <strong>對話紀錄</strong>：<a href="../../repro/code/python/export_transcript.py">export_transcript.py</a> 匯出了階段 0 的對話（<a href="stage0_planning.htm">stage0_planning.md</a>），已刪除 email、本機使用者名稱和路徑，不含 AI 思考內容。我用 grep 檢查過，沒有殘留。
+- <strong>其他</strong>：<a href="../ai_log.htm">ai_log.md</a> 補齊第 1 筆的附錄 B 欄位，新增第 2 筆，commit 授權也記在裡面和決策日誌。對照清單有 17 項標為完成，待辦清單也已更新。</p>
+<p><strong>測試實際輸出</strong>（完整輸出也寫在 <a href="../test_report.htm">test_report.md</a>）：</p>
 <pre><code>python/tests/test_no_secrets.py::test_no_forbidden_files PASSED          [  7%]
 python/tests/test_no_secrets.py::test_no_secret_patterns PASSED          [ 14%]
 python/tests/test_no_secrets.py::test_no_email_addresses PASSED          [ 21%]
@@ -217,8 +217,8 @@ n &lt; 2 error caught: TRUE
 bad CI caught: TRUE 
 estimate &gt; 1 caught: TRUE
 </code></pre>
-<p>網站的連結檢查目前允許 21 個還沒做的頁面暫時不存在，清單在 <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/python/tests/pending_links.txt">pending_links.txt</a>。交件時用交件模式跑，一個缺檔都不允許。</p>
-<p><strong>需要你親自做的事</strong>（完整清單在 <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/todo_for_me.md">todo_for_me.md</a>）：
+<p>網站的連結檢查目前允許 21 個還沒做的頁面暫時不存在，清單在 <a href="../../repro/code/python/tests/pending_links.txt">pending_links.txt</a>。交件時用交件模式跑，一個缺檔都不允許。</p>
+<p><strong>需要你親自做的事</strong>（完整清單在 <a href="https://github.com/wendy437/forest-probability-academy/blob/main/docs/todo_for_me.md">todo_for_me.md</a>）：
 1. <strong>重新登入 GitHub</strong>：在 VS Code 的「原始檔控制」按推送，或在終端機執行 <code>git push origin main</code>，跳出視窗時用瀏覽器登入。登入好之後告訴我。<strong>不要把 token 或密碼貼給我。</strong>
 2. 用電腦和手機打開 <code>site/index.htm</code> 看版面，也看看呼呼老師的造型接不接受。
 3. 在 ai_log 第 2 筆填「人類判斷」欄。
@@ -501,19 +501,19 @@ Claude 對話審查只保留摘要，不放原文，請在 AIReview 的檔案中
 <tbody>
 <tr>
 <td>① Python</td>
-<td><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/python/forest_prob/monty.py">monty.py</a> computes exact fractions two ways: the formula, and listing every possible case. 61 tests.</td>
+<td><a href="../../repro/code/python/forest_prob/monty.py">monty.py</a> computes exact fractions two ways: the formula, and listing every possible case. 61 tests.</td>
 </tr>
 <tr>
 <td>② R</td>
-<td><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/R/level1_monty.R">level1_monty.R</a> uses a for loop with <code>sample</code>: 8 scenarios × N=10,000, seed 115007. All 8 estimates are within 0.48–1.44 SE of the theory. Coverage is <strong>0.940</strong> (acceptable range 93.5%–96.5%). I also added <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/R/run_all.R">run_all.R</a>, which records sessionInfo.</td>
+<td><a href="../../repro/code/R/level1_monty.R">level1_monty.R</a> uses a for loop with <code>sample</code>: 8 scenarios × N=10,000, seed 115007. All 8 estimates are within 0.48–1.44 SE of the theory. Coverage is <strong>0.940</strong> (acceptable range 93.5%–96.5%). I also added <a href="../../repro/code/R/run_all.R">run_all.R</a>, which records sessionInfo.</td>
 </tr>
 <tr>
 <td>③ Cross-validation</td>
-<td><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/python/forest_prob/validate.py">validate.py</a>, <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/python/cross_validate.py">cross_validate.py</a>, 7 deliberately broken fixture csv files, and 21 tests. Skill case 1 ran through the Skill tool and passed 8/8; the report is in <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/skill_usage.md">skill_usage.md</a>.</td>
+<td><a href="../../repro/code/python/forest_prob/validate.py">validate.py</a>, <a href="../../repro/code/python/cross_validate.py">cross_validate.py</a>, 7 deliberately broken fixture csv files, and 21 tests. Skill case 1 ran through the Skill tool and passed 8/8; the report is in <a href="../skill_usage.htm">skill_usage.md</a>.</td>
 </tr>
 <tr>
 <td>④ Level page</td>
-<td><a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/python/build_site.py">build_site.py</a> refuses to build if validation fails. New: <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/site/level1_monty.htm">level1_monty.htm</a> and its JS, and a squirrel placeholder SVG. The page runs pre-test → play one round → live simulation → R/Python comparison → owl explanation → post-test, and the summary page is connected.</td>
+<td><a href="../../repro/code/python/build_site.py">build_site.py</a> refuses to build if validation fails. New: <a href="https://github.com/wendy437/forest-probability-academy/blob/main/site/level1_monty.htm">level1_monty.htm</a> and its JS, and a squirrel placeholder SVG. The page runs pre-test → play one round → live simulation → R/Python comparison → owl explanation → post-test, and the summary page is connected.</td>
 </tr>
 </tbody>
 </table>
@@ -530,14 +530,14 @@ python/tests/test_site_files.py        12 passed
 python/tests/test_site_js.py            1 passed
 ============================= 102 passed in 3.35s =============================
 </code></pre>
-<p>The full verbose output and the R output are in <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/test_report.md">test_report.md</a> (T04–T09).</p>
+<p>The full verbose output and the R output are in <a href="../test_report.htm">test_report.md</a> (T04–T09).</p>
 <h2 id="What-I-couldn-t-verify">What I couldn't verify</h2>
 <ul>
 <li><strong>375 px phone layout:</strong> headless Edge has a minimum window width of about 500 px, so my screenshots can't show a real phone. I recorded this as T09, still to be tested.</li>
 <li>The R results table on the page has 6 columns. My screenshots showed it cramped, but at about 500 px, not 375, so please check it on your phone.</li>
 <li><strong>Docs to HTML:</strong> PLAN schedules this for stage 5, so I didn't do it in this stage.</li>
 </ul>
-<h2 id="What-you-need-to-do-yourself-full-list-in-todo_for_me-md">What you need to do yourself (full list in <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/todo_for_me.md">todo_for_me.md</a>)</h2>
+<h2 id="What-you-need-to-do-yourself-full-list-in-todo_for_me-md">What you need to do yourself (full list in <a href="https://github.com/wendy437/forest-probability-academy/blob/main/docs/todo_for_me.md">todo_for_me.md</a>)</h2>
 <ol>
 <li>Push <code>0d73401</code> and <code>aa666ea</code> with GitHub Desktop.</li>
 <li>Play level 1 on your phone and computer. Describe what you want changed in your own words, and take "before" screenshots into <code>docs/img/</code>.</li>
@@ -579,7 +579,7 @@ commit 完先停下來，等我試玩後再做 vibe coding。</p>
 <p>我發現一個還沒處理的小風險。<code>R/output/level1_monty.csv</code> 在你的電腦上是 Windows 換行，git 裡存的是 Unix 換行。如果幫忙重跑的同學用 Mac 或 Linux 下載，檔案的 SHA-256 會不一樣，<code>test_build_site.py</code> 就會判失敗，但數字本身完全沒變。解法很簡單：加一個 <code>.gitattributes</code>，或改成先統一換行再算 SHA-256。我想在 vibe coding 那一步順便修，你同意再做。</p>
 <p>我先停在這裡，等你試玩第 1 關。你要做的事：
 1. 用 GitHub Desktop push，三個 commit 一起上傳。
-2. 用手機和電腦試玩 <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/site/level1_monty.htm">site/level1_monty.htm</a>，改之前先截圖存到 <code>docs/img/</code>，再用自己的話告訴我想改什麼。
+2. 用手機和電腦試玩 <a href="https://github.com/wendy437/forest-probability-academy/blob/main/site/level1_monty.htm">site/level1_monty.htm</a>，改之前先截圖存到 <code>docs/img/</code>，再用自己的話告訴我想改什麼。
 3. 角色 PNG 準備好就傳給我。</p>
 <hr>
 <h3 id="使用者_6">使用者</h3>
@@ -716,8 +716,8 @@ commit 完先停下來，等我試玩後再做 vibe coding。</p>
 - R 改用新的 <code>write_lf_csv()</code> 寫 csv。重跑 <code>run_all.R</code> 後，數字和 12/17 完全相同，可重現性也一併確認了。
 - 我發現 data_notes 原本記的 SHA-256 是 Windows CRLF 副本的值，和 git 裡的檔案本來就對不上。已經更正，並在 data_notes 寫明原因。</p>
 <p><strong>2. 組別改為 G05</strong>
-- 現行檔案全部改成 G05：網站、測試、README、PLAN（升為 v1.1）、requirements_checklist、proposal、其他 docs，以及報告、簡報、影片、manifest、ZIP 的檔名。影片頁也改名為 <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/site/media/G05_Video_Link.htm">G05_Video_Link.htm</a>。
-- 亂數種子 115007 沒改，<a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/docs/data_notes.md">data_notes</a> 和 <a href="https://github.com/wendy437/forest-probability-academy/tree/main/docs/transcripts/R/utils.R">utils.R</a> 都註明這是組別變更前訂的。
+- 現行檔案全部改成 G05：網站、測試、README、PLAN（升為 v1.1）、requirements_checklist、proposal、其他 docs，以及報告、簡報、影片、manifest、ZIP 的檔名。影片頁也改名為 <a href="https://github.com/wendy437/forest-probability-academy/blob/main/site/media/G05_Video_Link.htm">G05_Video_Link.htm</a>。
+- 亂數種子 115007 沒改，<a href="../data_notes.htm">data_notes</a> 和 <a href="../../repro/code/R/utils.R">utils.R</a> 都註明這是組別變更前訂的。
 - 歷史紀錄保留原文，只在檔頭加註，包括：ai_log 各筆、測試報告裡貼的實際輸出、AIReview、PLAN 第 11 節的決定紀錄、checklist 第 C 節。</p>
 <p><strong>3. 本地影片與附件（12/19 公告）</strong>
 - 影片頁用 <code>&lt;video&gt;</code> 直接播放 <code>site/media/G05_Video.mp4</code>，附字幕和下載連結；雲端連結只當補充。

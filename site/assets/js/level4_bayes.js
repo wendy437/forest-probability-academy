@@ -46,6 +46,15 @@
 
   FPA.storyToggle($("level-root"), $("skip-btn"));
 
+  /* 一次只顯示一個步驟（vibe coding 第 3 輪）；回訪還原紀錄時不自動換頁 */
+  var steps = FPA.steps(FPA.STEP_IDS, FPA.STEP_TITLES);
+  var restoring = false;
+  function advance(n, ms) {
+    if (steps.reached() >= n) { return; }
+    steps.reach(n, restoring ? undefined : ms);
+  }
+  $("why-btn").addEventListener("click", function () { steps.go(5); });
+
   ["pre", "post"].forEach(function (phase) {
     $(phase + "-range").addEventListener("input", function () { $(phase + "-val").textContent = $(phase + "-range").value; });
   });
@@ -85,6 +94,7 @@
     preDone(guess);
     passMany();
     $("play-msg").textContent = "記下來了（" + guess + "%）！我們先守一晚：1,000 隻動物走過警報器，看看響的時候抓到的是誰。";
+    advance(2, 3000);
   });
 
   /* ---------- 陪橘探長巡邏 ---------- */
@@ -235,6 +245,7 @@
       far: "哇，差了 " + ratio.toFixed(2) + " 倍！很多人以為準確率 95%，響了就有 95% 是小偷。"
     }[mood];
     $("after-reveal").hidden = false;
+    advance(3, 4000);
   }
 
   /* ---------- R 與 Python 的正式結果（收在最下面） ---------- */
@@ -273,6 +284,7 @@
              : "你答 " + guess + "%，差了 " + ratio.toFixed(2) + " 倍，可以打開「自己調參數」把小偷比例改成 10 試試。");
     $("post-owl").src = close ? "assets/img/owl_happy.png" : FACES[mood];
     $("next").hidden = false;
+    if (steps.reached() < 5) { steps.reach(5); steps.reach(4, restoring ? undefined : 2500); }
   }
 
   $("post-btn").addEventListener("click", function () {
@@ -291,6 +303,7 @@
   $("play-msg").innerHTML = "嗶嗶！剛剛有一隻動物經過，<strong>警報響了</strong>！牠真的是小偷的機率有多少？";
   $("play-alarm").hidden = false;
   renderR();
+  restoring = true;
   var saved = FPA.loadProgress()[LEVEL_ID] || {};
   if (saved.pre) {
     preDone(saved.pre.guess);
@@ -301,4 +314,7 @@
     runSim();
     postDone(saved.post.guess);
   }
+  if (saved.pre) { steps.reach(2); }
+  restoring = false;
+  steps.go(steps.reached() >= 5 ? 4 : steps.reached());
 }());

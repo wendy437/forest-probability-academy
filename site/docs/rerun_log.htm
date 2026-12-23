@@ -19,7 +19,7 @@
 <h1 id="獨立重跑紀錄">獨立重跑紀錄</h1>
 <blockquote>
 <p>依課程指引第 8 章：由非主要作者以全新資料夾下載固定版本，依 README 建立環境並重跑。
-狀態：<strong>尚未進行</strong>（人選待定）。實際重跑後才填寫，不杜撰。</p>
+狀態：已進行 1 次（2026-12-23，同學 A）。以下依同學 A 的實際回報記錄，沒有回報的資訊不補寫。</p>
 </blockquote>
 <table>
 <thead>
@@ -31,35 +31,43 @@
 <tbody>
 <tr>
 <td>測試者（公開署名或代號）</td>
-<td></td>
+<td>同學 A（外部同學，非本專題作者）</td>
 </tr>
 <tr>
 <td>日期</td>
-<td></td>
+<td>2026-12-23</td>
 </tr>
 <tr>
 <td>環境（作業系統、R 版本、Python 版本）</td>
-<td></td>
+<td>Ubuntu 24.04.5 LTS（同學使用 Claude 的雲端環境執行）；R version 4.3.3 (2024-02-29)；未執行 Python 部分</td>
 </tr>
 <tr>
 <td>版本（標籤與 commit SHA）</td>
-<td></td>
+<td>commit <code>80c82c41f51291ad69fe1c0543fa613b5db485b9</code>（下載該版本的 ZIP）</td>
 </tr>
 <tr>
 <td>執行的指令</td>
-<td></td>
+<td><code>renv::restore()</code>、<code>source("run_all.R")</code>、<code>read.csv("output/level1_monty.csv")[2, c("scenario","estimate","theory")]</code></td>
 </tr>
 <tr>
 <td>結果（與 README 預期輸出比較）</td>
-<td></td>
+<td>switch 的 estimate 為 0.6601、theory 為 0.6666667，與 README 預期輸出一致</td>
 </tr>
 <tr>
 <td>失敗與修正</td>
-<td></td>
+<td>無錯誤、無警告</td>
 </tr>
 <tr>
 <td>確定性步驟與無法完全一致的步驟</td>
-<td></td>
+<td>（同學 A 未回報）</td>
+</tr>
+<tr>
+<td>花費時間</td>
+<td>全部約 5 分鐘，其中 <code>run_all.R</code> 3 分 6 秒</td>
+</tr>
+<tr>
+<td>備註</td>
+<td>本次重跑由同學透過 AI 工具在雲端 Linux 環境操作，與作者的 Windows 環境不同，結果相同。</td>
 </tr>
 </tbody>
 </table>

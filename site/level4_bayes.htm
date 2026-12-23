@@ -21,9 +21,15 @@
   </div>
   <h1>狐狸偵探抓小偷</h1>
   <p class="story-only story-link">慶典要用的大罐蜂蜜不見了！你和蜜蜜一路跑到路口，找狐狸橘探長幫忙。</p>
+  <nav class="stepper" id="stepper" aria-label="關卡進度">
+    <button class="btn-step" id="step-prev" type="button">← 上一步</button>
+    <ol class="step-dots" id="step-dots" aria-hidden="true"></ol>
+    <span class="step-count" id="step-count" aria-live="polite">1 / 5</span>
+    <button class="btn-step" id="step-next" type="button" hidden>下一步 →</button>
+  </nav>
 
   <!-- ① 事件＋前測（包在劇情裡）＋陪橘探長巡邏 -->
-  <section class="panel" id="play" aria-labelledby="play-title">
+  <section class="panel step-panel" id="play" aria-labelledby="play-title">
     <h2 id="play-title" class="visually-hidden">陪橘探長巡邏</h2>
     <div class="talk">
       <img id="play-fox" class="bob" src="assets/img/fox.png" alt="狐狸橘探長的表情">
@@ -80,7 +86,7 @@
   <div id="after-pre" hidden>
 
     <!-- ② 電腦巡邏很多隻＋揭曉 -->
-    <section class="panel" id="sim" aria-labelledby="sim-title">
+    <section class="panel step-panel" id="sim" aria-labelledby="sim-title">
       <h2 id="sim-title">呼呼老師的魔法：讓 100,000 隻經過</h2>
       <p class="story-only">「巡邏一晚太少了，讓電腦放十萬隻動物走過警報器，只看響了的那些！」</p>
       <p><button class="btn btn-big" id="sim-btn" type="button">開始！</button></p>
@@ -142,7 +148,7 @@
     <div id="after-reveal" hidden>
 
       <!-- ③ 變化題 -->
-      <section class="panel" id="post" aria-labelledby="post-title">
+      <section class="panel step-panel" id="post" aria-labelledby="post-title">
         <h2 id="post-title">慶典彩排：隔壁森林</h2>
         <div class="talk talk-small">
           <img src="assets/img/fox_happy.png" class="bob" alt="狐狸橘探長">
@@ -164,7 +170,7 @@
       </section>
 
       <!-- ④ 過關 -->
-      <section class="panel celebrate" id="next" aria-labelledby="next-title" hidden>
+      <section class="panel step-panel celebrate" id="next" aria-labelledby="next-title" hidden>
         <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <h2 id="next-title">蜂蜜找回來了！</h2>
         <div class="badge-get">
@@ -173,13 +179,14 @@
         </div>
         <p class="story-only story-link">橘探長學會了：響一次先別急著抓人。等警報連響兩次，才在樹叢後找到偷吃蜂蜜的浣熊。明天的森林慶典，終於可以開始了！</p>
         <p class="input-row">
+          <button class="btn btn-secondary" id="why-btn" type="button">想知道為什麼？</button>
           <a class="btn" href="summary.htm">前往森林慶典！</a>
           <a class="btn btn-secondary" href="game.htm">回關卡選單</a>
         </p>
       </section>
 
       <!-- ⑤ 解釋放最後 -->
-      <section class="panel" id="explain" aria-labelledby="explain-title">
+      <section class="panel step-panel" id="explain" aria-labelledby="explain-title">
         <h2 id="explain-title">呼呼老師的三句話</h2>
         <div class="talk talk-small">
           <img src="assets/img/owl_explain.png" alt="呼呼老師拿著指示棒解說">

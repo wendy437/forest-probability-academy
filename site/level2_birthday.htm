@@ -21,9 +21,15 @@
   </div>
   <h1>森林生日派對</h1>
   <p class="story-only story-link">橡果才剛找到，你就被小熊蜜蜜拉進了廚房。</p>
+  <nav class="stepper" id="stepper" aria-label="關卡進度">
+    <button class="btn-step" id="step-prev" type="button">← 上一步</button>
+    <ol class="step-dots" id="step-dots" aria-hidden="true"></ol>
+    <span class="step-count" id="step-count" aria-live="polite">1 / 5</span>
+    <button class="btn-step" id="step-next" type="button" hidden>下一步 →</button>
+  </nav>
 
   <!-- ① 事件＋前測（包在劇情裡）＋親手開派對 -->
-  <section class="panel" id="play" aria-labelledby="play-title">
+  <section class="panel step-panel" id="play" aria-labelledby="play-title">
     <h2 id="play-title" class="visually-hidden">幫蜜蜜準備生日蛋糕</h2>
     <div class="talk">
       <img id="play-bear" class="bob" src="assets/img/bear.png" alt="小熊蜜蜜的表情">
@@ -63,7 +69,7 @@
   <div id="after-pre" hidden>
 
     <!-- ② 電腦辦很多場派對＋揭曉 -->
-    <section class="panel" id="sim" aria-labelledby="sim-title">
+    <section class="panel step-panel" id="sim" aria-labelledby="sim-title">
       <h2 id="sim-title">呼呼老師的魔法：一口氣辦 10,000 場派對</h2>
       <p class="story-only">「一場說不準，讓電腦每場請 23 位客人，辦一萬場看看！」</p>
       <p><button class="btn btn-big" id="sim-btn" type="button">開始！</button></p>
@@ -123,7 +129,7 @@
     <div id="after-reveal" hidden>
 
       <!-- ③ 變化題 -->
-      <section class="panel" id="post" aria-labelledby="post-title">
+      <section class="panel step-panel" id="post" aria-labelledby="post-title">
         <h2 id="post-title">慶典彩排：100 天星球</h2>
         <div class="talk talk-small">
           <img src="assets/img/bear_happy.png" class="bob" alt="小熊蜜蜜">
@@ -145,7 +151,7 @@
       </section>
 
       <!-- ④ 過關 -->
-      <section class="panel celebrate" id="next" aria-labelledby="next-title" hidden>
+      <section class="panel step-panel celebrate" id="next" aria-labelledby="next-title" hidden>
         <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <h2 id="next-title">蛋糕搞定了！</h2>
         <div class="badge-get">
@@ -154,13 +160,14 @@
         </div>
         <p class="story-only story-link">蜜蜜擦擦手又皺起眉頭：「糟糕，我還差好幾張貼紙，才能換到慶典要用的蜂蜜！」</p>
         <p class="input-row">
+          <button class="btn btn-secondary" id="why-btn" type="button">想知道為什麼？</button>
           <a class="btn" href="level3_coupon.htm">前往第 3 關</a>
           <a class="btn btn-secondary" href="summary.htm">看我的徽章</a>
         </p>
       </section>
 
       <!-- ⑤ 解釋放最後 -->
-      <section class="panel" id="explain" aria-labelledby="explain-title">
+      <section class="panel step-panel" id="explain" aria-labelledby="explain-title">
         <h2 id="explain-title">呼呼老師的三句話</h2>
         <div class="talk talk-small">
           <img src="assets/img/owl_explain.png" alt="呼呼老師拿著指示棒解說">
