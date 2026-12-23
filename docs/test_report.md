@@ -62,6 +62,9 @@
 | T54 | 網站版 PLAN 開頭版本說明改為「修改內容見決策日誌」（連結），原始檔保留「見第 11.5 節」；`test_web_plan_hides_decision_section` 加上這兩項檢查；全部 pytest | 413 passed、1 skipped（影片尚未放入） | 通過 |
 | T55 | 整理過時狀態與公開內容（2026-12-23）後：新增 `test_stage0_transcript_not_published`（階段 0 逐字稿不在網站上，連結一律指向 GitHub 原始檔）；網站文件頁 28 → 27 頁；全部 pytest | 413 passed、1 skipped（影片尚未放入）；新增 1 項，逐頁檢查少 1 頁，總數不變 | 通過 |
 | T56 | 補記手機試玩、圖片生成提示原文與 ai_log 第 16 筆後：全部 pytest；文件頁的程式碼區塊改為自動換行（`white-space: pre-wrap`），讓提示原文在手機上不用左右捲動 | 413 passed、1 skipped（影片尚未放入） | 通過 |
+| T57 | 交件檔放入後（2026-12-23）：7 個交件檔都能開啟（報告 PDF 10 頁、Word 結構完整；簡報 PDF 與 PPTX 各 14 頁；文字稿 PDF 3 頁；MP4 為 isom、1920×1080、304.3 秒；SRT 134 段，最後結束於 00:05:03,626）；首頁 8 個交件連結都指向存在的檔案；`build_site.py` 轉出 `G05_Subtitles.vtt`；無頭 Edge 開啟影片頁：播放 `G05_Video.mp4`、字幕 134 段載入 | 全部符合 | 通過 |
+| T58 | 交件檔放入後全部 pytest：一般模式與交件模式（`FPA_RELEASE=1`） | 兩種模式都是 413 passed、1 skipped。原本因影片未放入而略過的 `test_mp4_is_valid` 這次執行並通過；改為略過的是 `test_release_requires_deliverables`（只在缺交件檔時檢查「缺檔會被擋下」，交件檔到齊後無檔可缺） | 通過 |
+| T59 | 總結頁「前測與後測對照」表在手機寬 390 px（無頭 Edge 模擬手機）：修改前第一欄一字一行；修改後窄螢幕只顯示「第 N 關」、表格不換行，可左右滑動，整頁寬度維持 390 px | 截圖人工檢視可讀 | 通過 |
 
 ## 執行紀錄
 

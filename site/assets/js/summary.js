@@ -106,7 +106,8 @@
     var rows = "", worst = null;
     LEVELS.forEach(function (lv) {
       var d = data[lv.id] || {};
-      rows += "<tr><th scope=\"row\">" + lv.name + "</th>" + cell(d.pre) + cell(d.post) + "</tr>";
+      rows += "<tr><th scope=\"row\">" + lv.name.slice(0, 5) + "<span class=\"lv-long\">" + lv.name.slice(5) + "</span></th>" +
+        cell(d.pre) + cell(d.post) + "</tr>";
       if (d.pre) {
         var r = FPA.errorRatio(d.pre.guess, d.pre.truth);
         if (!isNaN(r) && (worst === null || r > worst.ratio)) { worst = { name: lv.name, ratio: r }; }

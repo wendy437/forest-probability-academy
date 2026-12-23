@@ -76,6 +76,9 @@ table { border-collapse: collapse; width: 100%; background: var(--card); }
 th, td { border: 1px solid #ccc; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
 th { background: #e6efe9; }
 .table-scroll { overflow-x: auto; }
+/* 總結頁前後測對照表：關卡欄不換行；手機上只顯示「第 N 關」 */
+.summary-table th[scope="row"] { white-space: nowrap; }
+@media (max-width: 520px) { .summary-table .lv-long { display: none; } .summary-table th, .summary-table td { padding: 0.35rem 0.5rem; white-space: nowrap; } }
 
 /* 呼呼老師對話框 */
 .owl-say { display: flex; gap: 0.8rem; align-items: flex-start; background: #fff; border-radius: var(--radius); padding: 0.8rem; border-left: 6px solid var(--forest); }

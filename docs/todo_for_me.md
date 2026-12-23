@@ -67,12 +67,12 @@
 
 > 檔名一律用 **G05**。所有檔案都放進 `site/` 對應資料夾，隨成果包上傳課程伺服器（教師 2026-12-19 公告）。
 
-- [ ] 書面報告 Word＋PDF：`site/report/G05_Report.docx`、`G05_Report.pdf`（正文 8–12 頁）
-- [ ] 簡報 PPTX＋PDF：`site/slides/G05_Slides.pptx`、`G05_Slides.pdf`（10–14 張）
-- [ ] 影片 5–7 分鐘 MP4：存成 **`site/media/G05_Video.mp4`**（網頁會直接播放；檔案不進 git，交件時隨成果包上傳）
+- [x] 書面報告 Word＋PDF：`site/report/G05_Report.docx`、`G05_Report.pdf`（正文 8–12 頁）
+- [x] 簡報 PPTX＋PDF：`site/slides/G05_Slides.pptx`、`G05_Slides.pdf`（10–14 張）
+- [x] 影片 5–7 分鐘 MP4：存成 **`site/media/G05_Video.mp4`**（網頁會直接播放；檔案不進 git，交件時隨成果包上傳）
   - 建議 H.264 編碼；放好後執行 `pytest` 會檢查它是不是有效的 MP4
   - 若也上傳雲端硬碟，打包時加 `--video-cloud-url <觀看連結>`，會寫進 manifest 備註
-- [ ] 校對過的中文字幕 `site/media/G05_Subtitles.srt` 與文字稿 `site/media/G05_Transcript.pdf`（放好後執行 `python/build_site.py`，會自動轉出 `G05_Subtitles.vtt`）
+- [x] 校對過的中文字幕 `site/media/G05_Subtitles.srt` 與文字稿 `site/media/G05_Transcript.pdf`（放好後執行 `python/build_site.py`，會自動轉出 `G05_Subtitles.vtt`）
 - [ ] **問老師或看課程網頁：課程伺服器上傳的檔案大小上限**（目前成果包不含影片約 5.3 MB（縮圖後）；MP4 超過上限要先壓縮）
 - [ ] 若有雲端連結：用另一個帳號（或無痕視窗）測試觀看權限
 
@@ -101,8 +101,8 @@
 ## I. 交件與之後
 
 - [ ] 12/23：確認 `docs/final_check.md` 每一項都打勾；執行 `FPA_RELEASE=1 python -m pytest` 全部通過
-- [ ] 同意建立 `final-v1.0` 標籤與 GitHub Release
-- [ ] 執行 `python python/make_package.py --release --version final-v1.0`，產生 `dist/115-1_StatSoft_G05_Final_v1.zip`
+- [x] 同意建立 `final-v1.0` 標籤與 GitHub Release
+- [x] 執行 `python python/make_package.py --release --version final-v1.0`，產生 `dist/115-1_StatSoft_G05_Final_v1.zip`
 - [ ] 上傳成果包到課程伺服器（含 MP4、報告、簡報與所有附件），上傳後：
   - [ ] 在伺服器上打開影片頁，確認 MP4 能直接播放、字幕正常
   - [ ] 逐一點開首頁所有本地連結

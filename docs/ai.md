@@ -8,7 +8,7 @@
 | 工具 | 模型或版本 | 用途 | 費用或外部 API |
 |---|---|---|---|
 | Claude Code（VS Code 擴充套件） | Claude Opus 5.5（`claude-opus-5-5`） | 規劃、實作 R／Python／網站、測試、文件整理、執行 sim-validation skill | Claude 訂閱方案（付費）；未使用外部 API |
-| Claude 對話（claude.ai） | Claude Fable 5.2 | 題目發想、多顧問討論、規劃審查 | Claude 訂閱方案（付費）；未使用外部 API |
+| Claude 對話（claude.ai） | Claude Fable 5.2 | 題目發想、多顧問討論、規劃審查；圖片生成提示、角色圖去白底；成果影片的網站操作錄製、字幕與逐字稿整理、剪接 | Claude 訂閱方案（付費）；未使用外部 API |
 
 網站與程式執行時**不呼叫任何 AI 或外部服務**；AI 只用在開發過程。
 

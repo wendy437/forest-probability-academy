@@ -1,11 +1,3 @@
 # 開發期間允許「尚未產生」的連結目標（相對於 site/）。
 # 交件模式（環境變數 FPA_RELEASE=1）不允許任何缺檔。
 # 完成一個檔案就把它從清單刪掉。
-report/G05_Report.pdf
-report/G05_Report.docx
-slides/G05_Slides.pdf
-slides/G05_Slides.pptx
-media/G05_Subtitles.srt
-media/G05_Subtitles.vtt
-media/G05_Video.mp4
-media/G05_Transcript.pdf

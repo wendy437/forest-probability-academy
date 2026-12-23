@@ -7,7 +7,7 @@
 | 項目 | 授權 |
 |---|---|
 | 程式碼（`R/`、`python/`、`site/assets/js/`、`.claude/skills/`；成果包內的複本 `site/repro/code/`） | MIT（見 repo 根目錄 `LICENSE`；成果包內為 `repro/code/LICENSE.txt`） |
-| 文件（`docs/`、`AIReview/`、`site/docs/`） | CC BY-NC 4.0（https://creativecommons.org/licenses/by-nc/4.0/） |
+| 文件（`docs/`、`AIReview/`、`site/docs/`）、書面報告（`site/report/`）、簡報（`site/slides/`）、成果影片與字幕、逐字稿（`site/media/`） | CC BY-NC 4.0（https://creativecommons.org/licenses/by-nc/4.0/） |
 | 原創圖片（`site/assets/img/` 的角色與道具圖、`docs/img/` 的流程圖） | CC BY-NC 4.0 |
 | 模擬資料（`R/output/`、`python/output/`；成果包內的複本 `site/repro/data/`） | 由本組程式產生，CC BY-NC 4.0 |
 
@@ -20,6 +20,7 @@
 | R 模擬圖（`site/assets/img/r_level1_*`、`r_level2_*`、`r_level3_*`、`r_level4_*` 共 11 張） | 本組 R 程式產生（由 `R/figures/` 複製） | CC BY-NC 4.0 | |
 | 流程圖（`docs/img/pipeline.svg`、`docs/img/ai_workflow.svg`） | 本組自製：Claude Code 以 SVG 基本圖形撰寫，內嵌於 about.htm 與 AI 協作總覽頁 | CC BY-NC 4.0 | |
 | 字型 | 使用者電腦的系統字型（微軟正黑體等），網站不附字型檔 | — | |
+| 成果影片（`site/media/G05_Video.mp4`，5 分 04 秒）與字幕、逐字稿 | 旁白由本人錄音（16 段，播放速度 1.1 倍）；投影片畫面為本組簡報匯出的圖片；中段兩段網站操作畫面由 Claude 對話以瀏覽器自動操作錄製；字幕與逐字稿由 Claude 對話依錄音整理、本人校對；剪接由 Claude 對話完成（ai_log 第 17 筆） | CC BY-NC 4.0（與書面報告、簡報相同） | 成果影片沒有使用音樂或音效，聲音只有本人旁白 |
 | 音樂、音效、影片素材 | 無 | — | |
 | 第三方程式庫 | 網站不使用；R 只用 base R 與 renv；Python 使用 pytest、markdown | 各自授權（MIT／BSD） | 只用於開發與建置，不隨網站散布；`repro/code/R/renv.lock` 內含 renv 套件的公開中繼資料（作者姓名與 email） |
 
@@ -83,7 +84,6 @@
 
 ## 已知問題
 
-- 角色與道具圖已縮圖（見素材清單），30 張合計約 4.65 MB（縮圖前約 24.8 MB）；成果包 ZIP 約 5.31 MB（不含影片）。網頁上角色只顯示 64–200 px，512×512 在高解析度螢幕上仍足夠清楚。
-- 書面報告、簡報、影片、字幕與文字稿尚未放入（交件前由本人製作）。
+- 角色與道具圖已縮圖（見素材清單），30 張合計約 4.65 MB（縮圖前約 24.8 MB）；成果包 ZIP 約 36.7 MB（含影片、報告與簡報）。網頁上角色只顯示 64–200 px，512×512 在高解析度螢幕上仍足夠清楚。
 - 文件頁由 Markdown 自動轉出；允許清單以外的外部網址（如課程指引 PDF、創用 CC 授權頁）在網頁上顯示為純文字網址，不做成連結（網站只連 GitHub 與雲端硬碟）。
 - 網站上的即時模擬使用瀏覽器的 `Math.random()`，無法設定種子，每次結果略有不同；正式結果以 R 固定種子的輸出為準。
