@@ -398,6 +398,12 @@
 <td>一般與交件模式都是 413 passed、1 skipped（新檢查併入既有測試，項目數不變，與書面報告的 413 項一致）</td>
 <td>通過</td>
 </tr>
+<tr>
+<td>T62</td>
+<td>上傳用的 dist/G05/ 不可有多餘檔案或空資料夾（<code>test_version_written_only_into_package</code> 加上檢查）：dist/G05/ 內的檔案集合必須等於 manifest 的公開列加上 ZIP 與 manifest。另外暫時在 site/ 建一個空的 game/ 資料夾再打包，確認會被移除。一般與交件模式全部 pytest</td>
+<td>暫建空資料夾時該測試 1 passed（空資料夾已移除），測完已刪掉暫建的資料夾；一般與交件模式都是 413 passed、1 skipped（新檢查併入既有測試，項目數不變）</td>
+<td>通過</td>
+</tr>
 </tbody>
 </table>
 <h2 id="執行紀錄">執行紀錄</h2>

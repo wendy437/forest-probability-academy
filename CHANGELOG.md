@@ -34,4 +34,5 @@
 - 2026-12-23　`docs:` 補記手機實機試玩結果（vibe coding 各輪、T09、README）、ai_log 第 7 筆與 licenses 的圖片生成提示原文、ai_log 第 16 筆人類判斷（824b134）
 - 2026-12-23　`release:` 交件版 final-v1.0：放入報告、簡報、影片、字幕與文字稿；影片 AI 使用揭露（ai_log 第 17 筆）；第 2 位試用者的前後測紀錄；總結頁對照表手機版面；final_check 核對（9fe16d3；push 前標籤已移到下一則）
 - 2026-12-24　`release:` 總結頁呼呼老師的話依實際結果：後測變準的關卡過半才說變準了，否則用中性說法；final_check 雲端影片權限標為不適用；final-v1.0 標籤移到本則並重新打包（c2035c3；push 前標籤已移到下一則）
-- 2026-12-24　`release:` 上傳用的 dist/G05/ 加入成果包 ZIP 與 manifest，首頁與重現頁可下載；影片頁移除開發中字樣；manifest 影片備註改為不放雲端；重現說明寫明上傳 dist/G05/（本則所在 commit）
+- 2026-12-24　`release:` 上傳用的 dist/G05/ 加入成果包 ZIP 與 manifest，首頁與重現頁可下載；影片頁移除開發中字樣；manifest 影片備註改為不放雲端；重現說明寫明上傳 dist/G05/（1199d51；push 前標籤已移到下一則）
+- 2026-12-24　`release:` 放入本人修正後的報告 Word／PDF（涵蓋率實驗的 N）與文字稿 PDF（標點）；刪除 12/17 留下的空資料夾 site/game/，打包時移除空資料夾，並檢查 dist/G05/ 只有 manifest 列出的檔案加上 ZIP 與 manifest；final_check 勾選交件版本標記與上傳課程伺服器後的檢查；final-v1.0 標籤移到本則並重新打包（本則所在 commit）

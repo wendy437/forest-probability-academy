@@ -212,6 +212,10 @@ def package(version="開發版", release=False, cloud_url=None, dist=DIST, site_
     if package_root.exists():
         shutil.rmtree(package_root)
     shutil.copytree(site_root, package_root)
+    # 空資料夾（例如 12/17 留下的 site/game/）不會進 manifest，也不帶進上傳資料夾
+    for d in sorted(package_root.rglob("*"), key=lambda x: len(x.parts), reverse=True):
+        if d.is_dir() and not any(d.iterdir()):
+            d.rmdir()
     write_version(package_root, version, commit, dirty, datetime.date.today().isoformat())
     rows = build_manifest(package_root, version, cloud_url)
     manifest_path = dist / MANIFEST_NAME

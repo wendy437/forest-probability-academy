@@ -71,6 +71,11 @@ def test_version_written_only_into_package(dev_package):
     with zipfile.ZipFile(zip_path) as zf:
         assert f"G05/{mp.ZIP_NAME}" not in zf.namelist()
     assert f"G05/{mp.ZIP_NAME}" not in {r["相對路徑或穩定連結"] for r in rows}
+    # dist/G05/ 只能有 manifest 列出的公開檔，加上 ZIP 與 manifest；不可有空資料夾
+    listed = {r["相對路徑或穩定連結"] for r in rows if r["公開或受限"] == "公開"}
+    actual = {"G05/" + p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+    assert actual == listed | {f"G05/{mp.ZIP_NAME}", f"G05/{mp.MANIFEST_NAME}"}
+    assert not [d for d in root.rglob("*") if d.is_dir() and not any(d.iterdir())]
 
 
 def test_purposes():
