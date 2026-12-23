@@ -346,5 +346,6 @@ def test_web_plan_hides_decision_section():
     page = (SITE_ROOT / "docs" / "plan.htm").read_text(encoding="utf-8")
     assert "決策紀錄見" in page and 'href="meeting_notes.htm"' in page
     assert "11.1 第一輪決定" not in page and "11.5 第二輪調整" not in page
+    assert "第 11.5 節" not in page and '修改內容見<a href="meeting_notes.htm">決策日誌</a>' in page
     src = (SITE_ROOT.parent / "docs" / "PLAN.md").read_text(encoding="utf-8")
-    assert "### 11.1 第一輪決定" in src and "### 11.5 第二輪調整" in src
+    assert "### 11.1 第一輪決定" in src and "### 11.5 第二輪調整" in src and "修改內容見第 11.5 節" in src

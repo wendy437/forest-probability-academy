@@ -73,6 +73,8 @@ DOC_PAGES = [
 DOC_GROUPS = ["專題規劃", "合作歷程", "程式與資料", "AI 協作", "試用", "公開與引用"]
 # 網站版要省略的段落（原始檔保留不動）：{原始檔: (從這個標題開始到檔尾, 改放的文字)}
 WEB_TAILS = {"docs/PLAN.md": ("## 11. 決定紀錄", "## 11. 決定紀錄\n\n決策紀錄見[決策日誌](meeting_notes.md)。\n")}
+# 網站版要換掉的句子（原始檔保留不動）：{原始檔: [(原句, 網站版句子)]}
+WEB_REPLACE = {"docs/PLAN.md": [("修改內容見第 11.5 節", "修改內容見[決策日誌](meeting_notes.md)")]}
 PRIVATE_DOCS = {"docs/todo_for_me.md", "docs/requirements_checklist.md"}   # 本人內部使用，不轉成網頁
 
 # 複製進成果包的程式（repo 路徑樣式）與資料
@@ -234,11 +236,14 @@ def repro_index_pages(mapping):
 
 # ---------------- 文件轉網頁 ----------------
 def web_text(src, text):
-    """網站版的文字：依 WEB_TAILS 把指定標題之後的段落換成一行連結。"""
+    """網站版的文字：依 WEB_REPLACE 換句子，再依 WEB_TAILS 把指定標題之後的段落換成一行連結。"""
+    text = text.replace("\r\n", "\n")
+    for old, new in WEB_REPLACE.get(src, []):
+        assert text.count(old) == 1, f"{src} 找不到或不只一處：{old}"
+        text = text.replace(old, new)
     if src not in WEB_TAILS:
         return text
     head, replacement = WEB_TAILS[src]
-    text = text.replace("\r\n", "\n")
     assert text.count("\n" + head + "\n") == 1, f"{src} 找不到標題 {head}"
     return text[:text.index("\n" + head + "\n") + 1] + replacement
 

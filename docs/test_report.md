@@ -59,6 +59,7 @@
 | T51 | 全部 pytest（含新增 `test_all_sliders_in_real_browser`） | 412 passed、1 skipped（影片尚未放入） | 通過 |
 | T52 | 提案、README、PLAN、關卡選單改為只呈現最終範圍，並填寫本人判斷欄之後：全部 pytest；`make_package.py`（開發版）重新打包並解壓核對 SHA-256 | 412 passed、1 skipped（影片尚未放入）；開發版成果包 155 個檔案、manifest 公開 155 列與受限 2 列、ZIP 5.33 MB，解壓核對 SHA-256 全部相符；尚缺報告、簡報、影片、字幕與文字稿 7 個交件檔 | 通過 |
 | T53 | 網站版 PLAN 不顯示第 11 節、改放一行連到決策日誌，原始檔保留第 11 節（新增 `test_web_plan_hides_decision_section`）；填寫本人判斷欄後全部 pytest | 413 passed、1 skipped（影片尚未放入） | 通過 |
+| T54 | 網站版 PLAN 開頭版本說明改為「修改內容見決策日誌」（連結），原始檔保留「見第 11.5 節」；`test_web_plan_hides_decision_section` 加上這兩項檢查；全部 pytest | 413 passed、1 skipped（影片尚未放入） | 通過 |
 
 ## 執行紀錄
 
