@@ -143,7 +143,7 @@
 <tr>
 <td>Code／Test ③</td>
 <td><code>validate.py</code>、<code>cross_validate.py</code>、fixtures、<code>test_cross_validation.py</code>；以 Skill 工具執行 sim-validation 案例 1</td>
-<td>★ 案例 1 結論待本人判斷</td>
+<td>★ 案例 1 結論：本人看過報告，接受結果</td>
 <td><code>6ad7791</code></td>
 <td><code>skill_usage.md</code> 案例 1、T06、D03</td>
 </tr>
@@ -156,10 +156,10 @@
 </tr>
 <tr>
 <td>Reflect</td>
-<td>（本人試玩、vibe coding 後，於步驟 ⑥ 填寫）</td>
-<td></td>
-<td></td>
-<td></td>
+<td>本人試玩後做了三輪 vibe coding</td>
+<td>★ 每輪由本人試玩後提出修改</td>
+<td><code>db5fe74</code>、<code>d397b22</code>、<code>80c82c4</code>、<code>cc77c5f</code>、<code>1221762</code></td>
+<td><code>vibe_coding.md</code></td>
 </tr>
 </tbody>
 </table>
@@ -241,7 +241,7 @@
 <tr>
 <td>Test</td>
 <td>第 2 關交叉驗證、skill 案例 2（邊界）與 3（異常）</td>
-<td>★ 案例結論待本人判斷</td>
+<td>★ 案例結論：本人看過報告，接受結果</td>
 <td><code>824baff</code></td>
 <td>T16、<code>skill_usage.md</code>、D05</td>
 </tr>
@@ -318,16 +318,16 @@
 <tr>
 <td>Reflect</td>
 <td>data_notes、test_report、debug_log、ai_log 第 5 筆、README</td>
-<td>★ 人類判斷欄待本人填寫</td>
-<td>（文件 commit）</td>
+<td>★ 人類判斷欄已由本人填寫</td>
+<td><code>318978f</code></td>
 <td>本表</td>
 </tr>
 </tbody>
 </table>
-<p><strong>反思（AI 整理，待本人確認）</strong>
+<p><strong>反思（AI 整理，本人已確認）</strong>
 - 修正紀錄：D05（skill 在 <code>--csv</code> 模式誤用正式輸出的圖檔與涵蓋率）、D06（過濾器預設放行 <code>javascript:</code>）、D07（about 頁涵蓋率說明算錯）。三個都由測試或自行核對抓到，沒有調整任何容差或測試標準。
 - 通過條件與結果：pytest 345 passed、1 skipped；三關交叉驗證全部通過；三關涵蓋率都在 93.5%–96.5%；重跑結果 SHA-256 相同。
-- 剩餘限制：角色圖是暫代圖（2026-12-20 已換成正式圖）；網頁顯示只在無頭 Edge（最小寬度約 500 px）檢查過，手機 375 px 未實測；試用、vibe coding、獨立重跑尚未進行；交件檔（報告、簡報、影片）尚未製作。
+- 剩餘限制：角色圖是暫代圖（2026-12-20 已換成正式圖）；網頁顯示當時只在無頭 Edge（最小寬度約 500 px）檢查過，之後由本人用手機實機試玩（2026-12-23）；vibe coding 三輪、外部同學獨立重跑與 1 人試用已完成（2026-12-20～12-23）。
 - 下次工作：第 4 關（有條件）；本人處理需親自完成的項目。</p>
 <h2 id="2026-12-20-連續作業模式">2026-12-20：連續作業模式</h2>
 <table>
@@ -393,16 +393,16 @@
 <tr>
 <td>Reflect</td>
 <td>範圍文件改回四關、ai_log 第 6 筆、meeting_notes ⑫</td>
-<td>★ 人類判斷欄待本人填寫</td>
-<td>（文件 commit）</td>
+<td>★ 人類判斷欄已由本人填寫</td>
+<td><code>bde2fa0</code></td>
 <td>本表</td>
 </tr>
 </tbody>
 </table>
-<p><strong>反思（AI 整理，待本人確認）</strong>
+<p><strong>反思（AI 整理，本人已確認）</strong>
 - 設計重點：第 4 關的樣本是「警報響的那些動物」，不是經過的動物，所以 csv 的 <code>n_sim</code> 記警報次數、SE 也用它算；這一點寫進 data_notes、about 頁與關卡頁，避免讀者以為 N = 200,000。
 - 通過條件與結果：交叉驗證 5/5、涵蓋率 0.959、四關完整重跑 csv 不變（T32）、全部 pytest 407 passed、1 skipped（T33）；過程沒有需要退回三關版本的問題，也沒有調整任何容差。
-- 剩餘限制：連響兩次的獨立假設是教學簡化；狐狸與警報器當時是暫代圖（2026-12-20 已換成正式圖）；第 4 關尚未有人試玩。</p>
+- 剩餘限制：連響兩次的獨立假設是教學簡化；狐狸與警報器當時是暫代圖（2026-12-20 已換成正式圖）；第 4 關已由本人試玩（vibe coding 第 2、3 輪）。</p>
 <h2 id="反思-本人-2026-12-23">反思（本人，2026-12-23）</h2>
 <p>AI 寫程式真的很快，也能幫我完成測試。但這個網站到底好不好玩、哪些地方寫得太多、哪些地方需要調整，還是要靠我自己去看、去玩才知道。這也是我在這次專題中花最多心思的地方。</p>
 <h2 id="反思範本-每個切片結束時填寫">反思範本（每個切片結束時填寫）</h2>

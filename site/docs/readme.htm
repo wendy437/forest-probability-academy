@@ -17,9 +17,9 @@
 <main class="wrap doc-page">
 <p class="doc-source">原始檔：<code>README.md</code>（由 python/build_site.py 自動轉成網頁，內容以原始檔為準）</p>
 <h1 id="森林機率學院-forest-probability-academy">森林機率學院（forest-probability-academy）</h1>
-<p>115-1 程式設計與統計軟體　期末專題　第 05 組（一人一組；2026-12-18 由第 07 組改編）　成員：許伃萱</p>
+<p>115-1 程式設計與統計軟體　期末專題　第 05 組（一人一組）　成員：許伃萱</p>
 <blockquote>
-<p>狀態：第 1–4 關、總結頁、方法與結果頁、文件網頁、成果包程式已完成（2026-12-20）。書面報告、簡報、影片由本人製作中；角色與道具圖為本人以 ChatGPT 生成的正式圖（2026-12-20 放入）。</p>
+<p>狀態：第 1–4 關、總結頁、方法與結果頁、文件網頁、成果包程式已完成（2026-12-20）；vibe coding 三輪、外部同學獨立重跑（R）與 1 人試用已完成（2026-12-23）。書面報告、簡報與影片放在成果包的 <code>report/</code>、<code>slides/</code>、<code>media/</code>；角色與道具圖為本人以 ChatGPT 生成的正式圖（2026-12-20 放入）。</p>
 </blockquote>
 <h2 id="專題問題與功能範圍">專題問題與功能範圍</h2>
 <p>用原創動物闖關遊戲測試機率直覺：使用者先猜 → 電腦模擬 → 對照理論值 → 貓頭鷹呼呼老師解釋 → 變化題。
@@ -57,7 +57,7 @@
 </table>
 <ul>
 <li>總結頁：四關前測／後測的誤差倍數 max(猜測 ÷ 答案, 答案 ÷ 猜測) 與比較圖；資料只存在瀏覽器（localStorage），不上傳。</li>
-<li>詳細規劃：<a href="plan.htm">docs/PLAN.md</a>；課程要求對照：<a href="https://github.com/wendy437/forest-probability-academy/blob/main/docs/requirements_checklist.md">docs/requirements_checklist.md</a>。</li>
+<li>詳細規劃：<a href="plan.htm">docs/PLAN.md</a>。</li>
 </ul>
 <h2 id="成員與責任">成員與責任</h2>
 <p>許伃萱：全部角色（見 <a href="roles.htm">docs/roles.md</a>）。AI 工具的使用與揭露見 <a href="ai.htm">docs/ai.md</a>（總覽）與 <a href="ai_log.htm">docs/ai_log.md</a>。</p>
@@ -118,7 +118,7 @@
 <ol start="3">
 <li><strong>交叉驗證</strong>：<code>python python/cross_validate.py --level 1</code>（其他關改 <code>--level 2</code>～<code>--level 4</code>）；任何一項失敗就停止並回傳 1。</li>
 <li><strong>網站資料與文件頁</strong>：<code>python python/build_site.py</code>（先驗證四關，失敗就不產生網站資料）。</li>
-<li><strong>測試</strong>：<code>python -m pytest</code>（約 30–40 秒）。</li>
+<li><strong>測試</strong>：<code>python -m pytest</code>（約 2 分鐘，含真瀏覽器拉桿測試；沒有 Edge／Chrome 時那一項略過）。</li>
 <li><strong>成果包</strong>：<code>python python/make_package.py</code>（開發版）；交件時 <code>python python/make_package.py --release --version final-v1.0</code>。輸出在 <code>dist/</code>（不進 git）。</li>
 </ol>
 <h2 id="最小示例">最小示例</h2>
@@ -189,7 +189,6 @@
 <ul>
 <li>角色與道具圖為本人以 ChatGPT 生成的正式 PNG（來源見 <code>docs/licenses.md</code>）；已縮為 512×512（背景圖寬 1600），30 張合計約 4.65 MB。</li>
 <li>手機 375 px 版面尚未用實機測試（無頭瀏覽器最小寬度約 500 px）。</li>
-<li>試用（3–5 人）、獨立重跑、vibe coding 尚未進行；相關紀錄在進行後才填寫。</li>
 <li>第 3 關平均的 95% CI 使用常態近似；罐數分布右偏，但 N = 10,000 時涵蓋率實驗 0.958 支持這個近似。</li>
 <li>第 4 關假設連續兩次警報互相獨立；警報器的敏感度、誤報率與小偷比例都是教學用假設。</li>
 </ul>

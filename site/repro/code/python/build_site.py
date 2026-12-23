@@ -64,7 +64,6 @@ DOC_PAGES = [
     ("docs/debug_log.md", "docs/debug_log.htm", "AI 協作"),
     ("AIReview/summary.md", "docs/aireview_summary.htm", "AI 協作"),
     ("AIReview/review_claude_chat.md", "docs/review_claude_chat.htm", "AI 協作"),
-    ("docs/transcripts/stage0_planning.md", "docs/transcripts/stage0_planning.htm", "AI 協作"),
     ("docs/transcripts/stage1_development.md", "docs/transcripts/stage1_development.htm", "AI 協作"),
     ("docs/user_testing.md", "docs/user_testing.htm", "試用"),
     ("docs/consent_notice.md", "docs/consent_notice.htm", "試用"),
@@ -75,7 +74,7 @@ DOC_GROUPS = ["專題規劃", "合作歷程", "程式與資料", "AI 協作", "�
 WEB_TAILS = {"docs/PLAN.md": ("## 11. 決定紀錄", "## 11. 決定紀錄\n\n決策紀錄見[決策日誌](meeting_notes.md)。\n")}
 # 網站版要換掉的句子（原始檔保留不動）：{原始檔: [(原句, 網站版句子)]}
 WEB_REPLACE = {"docs/PLAN.md": [("修改內容見第 11.5 節", "修改內容見[決策日誌](meeting_notes.md)")]}
-PRIVATE_DOCS = {"docs/todo_for_me.md", "docs/requirements_checklist.md"}   # 本人內部使用，不轉成網頁
+PRIVATE_DOCS = {"docs/todo_for_me.md", "docs/requirements_checklist.md", "docs/transcripts/stage0_planning.md"}   # 本人內部使用，不轉成網頁
 
 # 複製進成果包的程式（repo 路徑樣式）與資料
 REPRO_CODE_GLOBS = ["R/*.R", "R/tools/*.R", "R/renv.lock", "R/forest_probability.Rproj",

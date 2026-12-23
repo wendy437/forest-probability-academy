@@ -25,8 +25,6 @@
 
 ## 引用文獻
 
-（待本人查核後確認）
-
 - Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. *Science, 185*(4157), 1124–1131.
 - Gigerenzer, G., & Hoffrage, U. (1995). How to improve Bayesian reasoning without instruction: Frequency formats. *Psychological Review, 102*(4), 684–704.
 - 國立政治大學統計學系（2026）。115 學年度第 1 學期 程式設計與統計軟體 分組期末報告指引 v1.1。

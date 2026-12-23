@@ -122,6 +122,20 @@ def test_requirements_checklist_not_published():
             assert href.startswith("http") or "requirements_checklist" not in href, (page.name, href)
 
 
+def test_stage0_transcript_not_published():
+    """階段 0 逐字稿只留在 repo，網站上的連結一律指向 GitHub 原始檔。"""
+    assert (build_site.REPO_ROOT / "docs" / "transcripts" / "stage0_planning.md").exists()
+    assert not list(SITE.rglob("stage0_planning*"))
+    gh = "https://github.com/wendy437/forest-probability-academy/blob/main/docs/transcripts/stage0_planning.md"
+    found = 0
+    for page in SITE.rglob("*.htm"):
+        for href in re.findall(r'href="([^"]+)"', page.read_text(encoding="utf-8")):
+            if "stage0_planning" in href:
+                assert href == gh, (page.name, href)
+                found += 1
+    assert found >= 1
+
+
 def test_homepage_has_no_internal_todo_text():
     text = (SITE / "index.htm").read_text(encoding="utf-8")
     assert "todo_for_me" not in text and "待辦" not in text

@@ -112,29 +112,29 @@
   - 發現指引建議排程中 12/18 23:59 為團體成果定稿，列為最優先確認事項（G-01）。
 - **我採納的部分與理由**：
   - 回答 AI 的五個問題：
-    1. 截止時間：老師 12/17 上課說明時程表僅供參考，實際期限是 12/24 上課互評前；我的目標是 12/20（日）完成，12/21–12/23 留給修正。
+    1. 截止時間：老師 12/17 上課說明時程表僅供參考，實際期限是 12/24 上課互評前。
     2. 教師樣版：老師 12/17 上課表示目前沒有規定網頁設計，各組自行設計；index.htm 由我們自行設計，但必須包含指引規定的 8 個區塊。
     3. 公開署名：許伃萱。
     4. Claude Code 使用 Claude 訂閱方案（付費），未使用外部 API；工具清單另加「Claude 對話（claude.ai）」，用途是題目發想、多顧問討論、規劃審查。
-    5. 我會找 1 位同學做獨立重跑、3–5 位試用者，人選待定，紀錄等實際發生後再寫。
+    5. 找 1 位同學做獨立重跑並邀請試用者，紀錄等實際發生後再寫。
   - G-01 到 G-21 的修訂建議全部採納（調整見下一欄）。
 - **我拒絕或修改的部分與理由**：
   - G-03／G-18：index.htm 是成果首頁，要有 8 個必備區塊，但版面要乾淨：最上方是作品介紹和「開始遊戲」按鈕，8 個區塊用簡短卡片呈現，細節連到內頁。評分對照表不放首頁，放在 docs 內頁，首頁頁尾留一個連結。
   - G-10：每關加變化題做前後測；試用者紀錄只做描述；告知文字要簡短。
-  - G-11：提案文件的日期如實寫 2026-12-17，並註明本組未參加 11/12–12/11 的里程碑。
-  - G-09：決策日誌只從 12/17 起如實記錄，不補寫過去週次。
+  - G-11：提案文件的日期如實寫 2026-12-17。
+  - G-09：決策日誌只如實記錄實際發生的討論，不補寫。
   - 所有紀錄都只寫真實發生的事；尚未發生的（重跑、試用、除錯）先留空白範本。
-  - 範圍：提案的「必做」是第 1–3 關與所有交件文件，第 4 關列為「可選」，時間不夠時可以捨棄。
-  - 我是初學者，需要我本人親自做或親自填的項目集中列在 `docs/todo_for_me.md`，每個階段結束時更新。
+  - 範圍：提案的「必做」是第 1–3 關與所有交件文件，第 4 關列為「可選」。
+  - 需要本人親自做或親自填的項目集中列在 `docs/todo_for_me.md`，每個階段結束時更新。
 - **我自己的驗證方式**：自己對照指引 PDF 第 18 頁，確認教師評分七項與配分和對照清單一致。
 - **後續更新（同日）**：AI 依上述決定——
-  - 將 `docs/PLAN.md` 修訂為定案版 v1.0：移除開頭修訂說明；新增成果包 `G07/` 結構、首頁 8 張卡片版面、前後測與涵蓋率實驗、AI 揭露與合作管理證據規劃、含日期的時程（12/17–12/24）；第 4 關標為可選；第 11 節保留所有決定紀錄。
+  - 將 `docs/PLAN.md` 修訂為定案版 v1.0：移除開頭修訂說明；新增成果包 `G07/` 結構、首頁 8 張卡片版面、前後測與涵蓋率實驗、AI 揭露與合作管理證據規劃；第 4 關標為可選；第 11 節保留所有決定紀錄。
   - 同步更新 `docs/requirements_checklist.md` 的狀態。
   - 新增 `docs/todo_for_me.md`。
   - 本檔改用附錄 B 格式範本並加入工具清單。
   - 尚未開始階段 1。
 - **commit 前再修改（同日，依我的指示）**：
-  - 提案與里程碑改為中性描述「本專題於 2026-12-17 開始，12/17–12/20 壓縮開發」，同步修改 PLAN 第 8.2 節、第 11.3 節 7c 與 requirements_checklist 第 15 章（15-1～15-5 狀態改為「專題於 12/17 開始」）。
+  - 提案日期相關敘述改為中性描述，同步修改 PLAN 第 8.2 節、第 11.3 節 7c 與 requirements_checklist 第 15 章。
   - 工具清單補上 Claude 對話：Claude Fable 5.2；Claude 訂閱方案（付費），未使用外部 API。
   - 授權方式：程式 MIT；文件與原創圖片 CC BY-NC 4.0（寫入 PLAN 第 8.4 節與第 11.3 節）。
 
@@ -164,7 +164,7 @@
 
 #### 公開處理
 - 已刪除的個資或敏感欄位類型：email、本機使用者名稱與路徑、系統自動附加內容；不輸出 AI 隱藏思考內容。
-- 公開摘要與私密紀錄位置：公開版為 `docs/transcripts/stage0_planning.md`；原始對話檔留在本機 Claude Code 資料夾，不放入 repo。
+- 公開摘要與私密紀錄位置：去識別化的對話紀錄 `docs/transcripts/stage0_planning.md` 放在 GitHub repo（不放上網站）；原始對話檔留在本機 Claude Code 資料夾，不放入 repo。
 
 ---
 
@@ -193,7 +193,7 @@
   - skill：`.claude/skills/sim-validation/SKILL.md`（指引要求的所有欄位）。
   - 文件：`proposal.md`、`meeting_notes.md`（12/17 起 5 則）、`roles.md`、`consent_notice.md`、`rubric.md`、`licenses.md`、`data_notes.md`、`test_report.md`、`debug_log.md`、`prompt_quality.md`（草稿）、`skill_usage.md`、`vibe_coding.md`、`agent_workflow.md`、`user_testing.md`、`rerun_log.md`、`final_check.md`；`AIReview/review_claude_chat.md`、`AIReview/summary.md`；README 骨架。
   - `python/export_transcript.py` 並匯出 `docs/transcripts/stage0_planning.md`。
-- 對話或檔案連結：`docs/transcripts/`、本階段 commit（待本人同意）
+- 對話或檔案連結：`docs/transcripts/`、本階段 commit `aa666ea`
 
 ### 人類判斷
 - 原先想法：本人要求階段 1 一次做完，並訂出必須先詢問的操作類型。
@@ -233,7 +233,7 @@
   - 自己發現並修正 2 個錯誤（`debug_log.md` D03、D04）。
   - 更新 `test_report.md`（T04–T09）、`data_notes.md`（SHA-256、比對表）、`agent_workflow.md`、`licenses.md`、`meeting_notes.md` ⑥ 追蹤欄、`todo_for_me.md`、`pending_links.txt`。
   - docs 轉 HTML 依 PLAN 排在階段 5，本階段沒有做。
-- 對話或檔案連結：`docs/transcripts/`（之後匯出）、本階段 commit（待本人同意）
+- 對話或檔案連結：`docs/transcripts/`（之後匯出）、本階段 commit `6ad7791`
 
 ### 人類判斷
 - 原先想法：沒有預設做法，先看 AI 的規劃與成果，再決定是否採用。
@@ -244,7 +244,7 @@
 ### 驗證與修正
 - 使用的獨立證據：Python 窮舉（與 R 不同的方法）對 R 估計值做交叉驗證；pytest 102 項實際輸出；R `stopifnot` 與涵蓋率 0.940；無頭 Edge 截圖檢查版面。
 - 預期與實際結果：8/8 列在 4·SE 內（差距 0.48–1.44 SE）；涵蓋率在 93.5%–96.5% 內；pytest 102 passed。手機 375 px 版面尚未實測（T09）。
-- 修改前後與 commit：D03、D04 修正前後記在 `debug_log.md`；commit 待本人回覆「可以」
+- 修改前後與 commit：D03、D04 修正前後記在 `debug_log.md`；commit `6ad7791`
 
 ### 公開處理
 - 已刪除的個資或敏感欄位類型：測試輸出中的本機使用者路徑以 ~ 代替；`session_info.txt` 檢查過不含使用者名稱或路徑。
@@ -274,7 +274,7 @@
   - 本地連結：影片頁改為 `<video>` 播放 `G05_Video.mp4`（附 vtt 字幕軌與下載連結，雲端為補充）；首頁「報告與媒體」直接連到每個本地檔案、「程式與資料」把 GitHub 移到最後當補充；`.gitignore` 排除 `site/media/*.mp4`；`build_site.py` 新增 srt → vtt；新增 `python/list_external_links.py`；`test_site_files.py` 新增 7 項、`test_build_site.py` 新增 4 項。
   - 第 4 關：PLAN、proposal、README、data_notes、requirements_checklist 改為不做；網站移除第 4 關入口與總結列；`run_all.R` 移除第 4 關那行。
   - meeting_notes 新增 ⑦（補記 12/17 階段 2 驗收）、⑧、⑨、⑩；CHANGELOG、test_report（T10–T13）、agent_workflow 更新。
-- 對話或檔案連結：`docs/transcripts/`（之後匯出）、本次 commit（待本人同意）
+- 對話或檔案連結：`docs/transcripts/`（之後匯出）、本次 commit `ef6b95e`
 
 ### 人類判斷
 - 原先想法：沒有預設做法，先看 AI 的規劃與成果，再決定是否採用。
@@ -329,7 +329,7 @@
 
 ---
 
-## 第 6 筆｜2026-12-20：連續作業模式：第 4 關加回
+## 第 6 筆｜2026-12-20：連續作業模式：第 4 關完成
 
 ### 工具與任務
 - 日期：2026-12-20
@@ -664,3 +664,32 @@
 ### 公開處理
 - 已刪除的個資或敏感欄位類型：無。
 - 公開摘要與私密紀錄位置：同第 1 筆。
+
+## 第 16 筆｜2026-12-23：更新過時狀態與降低不必要的曝光
+
+### 工具與任務
+- 日期：2026-12-23
+- 工具／模型：Claude Code（VS Code 擴充套件）；Claude Opus 5.5（`claude-opus-5-5`）
+- 操作者：許伃萱
+- 任務：依本人指示更新已過時的狀態文字（首頁成果與限制、README、skill_usage、agent_workflow、vibe_coding 的 commit、試用紀錄、AIReview 與分工）；拿掉引用與提示品質的「待確認」字樣；精簡公開內容（組別改編與種子說明、「第 4 關加回」字樣、決策日誌 ⑩⑪⑫ 標題、ai_log 第 1 筆的摘要句）；階段 0 逐字稿不放上網站，連結改指 GitHub 原始檔
+- 費用或 API 依賴：Claude 訂閱方案（付費）；未使用外部 API；沒有安裝套件，沒有網路傳送
+
+### 輸入與回應
+- 提示原文（摘要）：一律改 docs/*.md 與模板原始檔再重建；不可改動事實、日期、測試的原始輸出、用「」引的提示原文、逐字稿原文；rerun_log、debug_log 錯誤紀錄、回饋原話、test_report 原始輸出、提案日期、final_check 不動；完成後給「改之前 → 改之後」清單，測試全過後 commit 並重新打包
+- 提供的資料類型：本人確認事項（引用已查核、提示品質分數同意、手機已試玩）
+- 主要回應：見本筆所在 commit；手機試玩的實際情況與 ChatGPT 生成提示原文本次沒有提供，相關欄位維持原狀
+
+### 人類判斷
+- 原先想法：（待本人填寫）
+- 接受的內容與理由：（待本人填寫）
+- 修改或拒絕的內容與理由：（待本人填寫）
+- 我自己的驗證方式：（待本人填寫）
+
+### 驗證與修正
+- 使用的獨立證據：pytest 413 passed、1 skipped；新增 `test_stage0_transcript_not_published`（`test_report.md` T55）；網站文件頁 28 → 27 頁
+- 預期與實際結果：符合預期
+- 修改前後與 commit：`ac4b997` → 本筆所在 commit
+
+### 公開處理
+- 已刪除的個資或敏感欄位類型：無新增個資；階段 0 逐字稿（已去識別化）改為只放在 GitHub repo
+- 公開摘要與私密紀錄位置：同第 1 筆

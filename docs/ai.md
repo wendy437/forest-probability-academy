@@ -38,7 +38,7 @@
 | 除錯紀錄 | AI 產出的錯誤與修正（真實發生的才記錄） | [debug_log](debug_log.md) |
 | 測試報告 | pytest、R 檢查、交叉驗證的實際輸出 | [test_report](test_report.md) |
 | AI 審查 | 審查發現、處理結果與未處理理由 | [AI 審查摘要](../AIReview/summary.md)、[規劃審查（Claude 對話）](../AIReview/review_claude_chat.md) |
-| 對話紀錄 | Claude Code 對話的去識別化公開版 | [階段 0：專題規劃](transcripts/stage0_planning.md)、[階段 1 起：開發過程](transcripts/stage1_development.md) |
+| 對話紀錄 | Claude Code 對話的去識別化版本 | [階段 0：專題規劃](transcripts/stage0_planning.md)（GitHub 原始檔）、[階段 1 起：開發過程](transcripts/stage1_development.md) |
 
 ## 5. 驗證 AI 產出的方式
 
