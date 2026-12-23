@@ -45,7 +45,7 @@
   - **徽章**：完成變化題就拿到「橡果徽章」；總結頁新增「我的徽章」，顯示「已集到 N / 4 枚」，以本機紀錄中有沒有後測判斷（另外三關的後測紀錄也會亮徽章）。
   - 共用元件放在 `common.js`（`FPA.talk` 對話框、`FPA.mood` 表情、`FPA.BADGES`），之後套用到第 2–4 關。
   - 手機：拉桿圓鈕 34 px、所有按鈕與展開標題至少 44 px 高；窄螢幕縮小角色圖與數字。
-- 我手動修改的內容（若有）：（待本人填寫）
+- 我手動修改的內容（若有）：沒有手改程式，修改都是我提出感覺後由 agent 完成。
 - 修改後 commit：本人試玩後未直接手改，改以第 2 輪回饋繼續迭代（`db5fe74` → 第 2 輪）
 - GitHub 比較連結：https://github.com/wendy437/forest-probability-academy/compare/d7e603e...<本筆所在 commit>（push 後有效）
 - git diff --stat 摘要（網頁與測試 8 個檔）：511 行新增、157 行刪除；主要是 `level1_monty.htm`、`level1_monty.js`、`style.css`、`common.js`、`level1_smoke.js`
@@ -53,7 +53,7 @@
 - 測試前後差異：
   - 修改前：pytest 409 passed、1 skipped。
   - 修改後：pytest 409 passed、1 skipped；`level1_smoke.js` 改寫為新流程（故事一次一句、拉桿、「再想想」不記錄、「確定！」才記錄、模擬後才揭曉、表情、解釋 8 句含統計與限制、徽章 1 / 4），原有檢查（防呆、R 表 8 列全通過、涵蓋率 94.0%、模擬在 4 SE 內、回訪保留紀錄、總結頁）全部保留。
-  - 手機試玩：（待本人試玩）
+  - 手機試玩：尚未測試，上傳後補。
 - 截圖：
   - 修改前（四關，展開版）：`docs/img/vibe_r1_before.png`（第 1 關）、`vibe_r1_before_level2.png`、`vibe_r1_before_level3.png`、`vibe_r1_before_level4.png`
   - 修改後（第 1 關）：`docs/img/vibe_r1_after.png`（桌面寬 1100 px，已完成狀態）、`docs/img/vibe_r1_after_narrow.png`（寬 500 px，剛開始的「確定嗎？」畫面）
@@ -85,13 +85,13 @@
     - 第 1 輪的「確定嗎？」與逐句對話依本輪「點擊減半、一次顯示一段」拿掉。
     - 解釋依「放最後」排在徽章之後；變化題因此在看三句解釋之前作答（但已看過模擬結果與揭曉）。
     - 前測時機：在第一局「老師開完空洞、決定換不換之前」問，問題與原本前測相同（3 洞開 1 洞、換洞的機率）。
-- 我手動修改的內容（若有）：（待本人填寫）
+- 我手動修改的內容（若有）：沒有手改程式，修改都是我提出感覺後由 agent 完成。
 - 修改後 commit：（待本人試玩與修改後填寫）
 - GitHub 比較連結：https://github.com/wendy437/forest-probability-academy/compare/946f077...<本筆所在 commit>（push 後有效）
 - 測試前後差異：
   - 修改前：pytest 409 passed、1 skipped。
   - 修改後：pytest 409 passed、1 skipped；`level1_smoke.js` 改寫為新流程（一進來就選洞、開空洞後才問把握、異常值不記錄、一個動作就記錄、模擬即揭曉、數字動畫 class、小圖示依序延遲、解釋 ≤ 3 句、收合區保留表 1-1／1-2、圖 1-1／1-2、標準誤、信賴區間、推廣、限制、過關點擊數 = 5、跳過劇情與設定、回訪不再問、猜 10% 松鼠難過、總結頁徽章 1 / 4）。
-  - 手機試玩：（待本人試玩）
+  - 手機試玩：尚未測試，上傳後補。
 - 截圖：
   - 修改前：`docs/img/vibe_r2_before.png`（第 1 關；與第 1 輪 after 相同，因為之後沒有改動）、`docs/img/vibe_r2_before_index.png`（首頁）
   - 修改後：`docs/img/vibe_r2_after.png`（第 1 關完成狀態，寬 1100）、`vibe_r2_after_start_narrow.png`（剛進關，寬 500）、`vibe_r2_after_ask_narrow.png`（選洞後老師開空洞、栗栗問把握，寬 500）、`vibe_r2_after_index.png`（首頁開場）
@@ -117,13 +117,13 @@
     - 第 4 關劇情結局寫成「等警報連響兩次才找到偷吃蜂蜜的浣熊」（呼應「想知道為什麼」裡連響兩次的內容；浣熊是新角色，沒有圖）。
     - 第 2–4 關的前測一進關就出現（第 1 關是開完空洞才問），因為這三關的事件本身就是問題。
     - 總結頁比較圖沒有收合（它回答本專題的主要問題），只把算法與對照表收合。
-- 我手動修改的內容（若有）：（待本人填寫）
+- 我手動修改的內容（若有）：沒有手改程式，修改都是我提出感覺後由 agent 完成。
 - 修改後 commit：（待本人試玩與修改後填寫）
 - GitHub 比較連結：https://github.com/wendy437/forest-probability-academy/compare/d397b22...<本筆所在 commit>（push 後有效）
 - 測試前後差異：
   - 修改前：pytest 409 passed、1 skipped。
   - 修改後：pytest 409 passed、1 skipped；`level2_smoke.js`、`level3_smoke.js`、`level4_smoke.js` 改寫為新流程（一進來就是事件與前測、異常值不記錄、一個動作就記錄並自動玩、模擬即揭曉與表情、數字動畫 class、小圖示數量、R 證據在收合區且全部通過、原有防呆訊息與邊界檢查保留、解釋 ≤ 3 句、過關點擊數 = 3、回訪、跳過劇情）；`level4_smoke.js` 另加總結頁慶典三種狀態（全部完成、完成 1 關、沒有紀錄）。第一次 pytest 1 項失敗：第 2 關客人圖示 `alt=""`（頁面規定每張圖都要有 alt），補上「客人兔子」等文字後通過，測試本身沒有修改。
-  - 手機試玩：（待本人試玩）
+  - 手機試玩：尚未測試，上傳後補。
 - 截圖：
   - 修改前：`docs/img/vibe_r1_before_level2.png`、`vibe_r1_before_level3.png`、`vibe_r1_before_level4.png`（第 1 輪前截的，之後這三關沒有改過）、`vibe_r2_before_summary.png`（總結頁，四關都完成的暫存紀錄）
   - 修改後：`vibe_r2_after_level2.png`、`vibe_r2_after_level3.png`、`vibe_r2_after_level4.png`（剛進關，寬 1000）、`vibe_r2_after_level4_narrow.png`（第 4 關剛進關，寬 500）、`vibe_r2_after_level4_done.png`（第 4 關完成狀態）、`vibe_r2_after_summary.png`（慶典順利舉行）、`vibe_r2_after_summary_todo.png`（只完成 2 關，列出還差的事）
@@ -148,14 +148,14 @@
     - 自動換頁的等待秒數（2.5／3／4 秒），讓玩家先看到結果再換頁。
     - 第 1 關第 1 步結尾那句「可是一局說不準，往下看呼呼老師的魔法！」依「劇情文字不動」保留；現在其實是自動換頁、不用往下看，要不要改請本人決定。（本人決定改為「可是一局說不準，交給呼呼老師的魔法！」，見下方）
     - 第 2 步（模擬＋揭曉）在電腦螢幕上仍略超過一個畫面高度，因為模擬結果和揭曉放在同一步。
-- 我手動修改的內容（若有）：（待本人填寫）
+- 我手動修改的內容（若有）：沒有手改程式，修改都是我提出感覺後由 agent 完成。
 - 修改後 commit：（待本人試玩與修改後填寫）
 - GitHub 比較連結：https://github.com/wendy437/forest-probability-academy/compare/41c1d72...<本筆所在 commit>（push 後有效）
 - 測試前後差異：
   - 修改前：pytest 410 passed、1 skipped。
   - 修改後：pytest 411 passed、1 skipped；原有四關冒煙測試不改即通過；新增 `steps_smoke.js`（四關：一開始只顯示第 1 步、進度 1 / 5 與 5 個點、完成後自動換到第 2 步、上一步／下一步、模擬後到第 3 步、變化題後到第 4 步、「想知道為什麼？」到第 5 步、最後一步沒有下一步、回訪停在第 4 步）。
   - 真實瀏覽器（無頭 Edge）：第 3 關按「就這樣，開始買！」後，等待時間過後畫面自動換到「2 / 5　呼呼老師的魔法」。
-  - 手機試玩：（待本人試玩）
+  - 手機試玩：尚未測試，上傳後補。
 - 截圖：
   - 修改前：`docs/img/vibe_r3_before_level1_monty.png`、`vibe_r3_before_level2_birthday.png`、`vibe_r3_before_level3_coupon.png`、`vibe_r3_before_level4_bayes.png`（四關完成狀態的整頁，高 3000 px 仍未到底，顯示要一直往下滑）
   - 修改後：`vibe_r3_after_level1_monty_step1.png`～`vibe_r3_after_level4_bayes_step1.png`（剛進關，第 1 步）、`vibe_r3_after_level1_monty_step2.png`（第 2 步：模擬與揭曉）、`vibe_r3_after_level3_coupon_step3.png`（第 3 步：變化題）、`vibe_r3_after_level4_bayes_step4.png`（第 4 步：過關）、`vibe_r3_after_level2_birthday_narrow.png`（寬 500）
@@ -181,14 +181,14 @@
     - 進度列不再固定在畫面頂端（拿掉 sticky），避免捲動時蓋住內容；拉桿加 `touch-action: pan-y`，手機上左右拖曳交給拉桿、上下捲動照常。
   - **第 1 關那句**改為「可是一局說不準，交給呼呼老師的魔法！」
   - 計算、資料、其他劇情文字沒有改；收合區數量與內容不變。
-- 我手動修改的內容（若有）：（待本人填寫）
+- 我手動修改的內容（若有）：沒有手改程式，修改都是我提出感覺後由 agent 完成。
 - 修改後 commit：（待本人試玩後填寫）
 - 測試前後差異：
   - 修改前：pytest 411 passed、1 skipped。
   - 修改後：pytest 412 passed、1 skipped（影片尚未放入）。
   - `steps_smoke.js` 改寫：「全新瀏覽器」與「四關都玩過」兩種狀態各跑四關，檢查進關都是 1 / 5、「下一步」按鈕一開始隱藏；每一步完成後停在原步驟，按了「下一步 →」才換；上一步、下一步逐步走一遍不會跳錯頁；每個拉桿都沒被鎖住，拉到最大、最小、最小＋一格時旁邊的數字跟著變；作答後拉桿鎖住且有原因；都玩過的狀態有「直接看結果」提示，按了才到第 4 步。四關冒煙測試的回訪部分同步改寫。
   - 新增真瀏覽器測試 `browser_sliders.js`（pytest `test_all_sliders_in_real_browser`，沒有 node 或 Edge／Chrome 時略過）：用無頭 Edge 的除錯介面送出真的滑鼠、鍵盤、觸控事件，兩種狀態 × 四關 17 個拉桿共 34 次，每個拉桿檢查：拉桿中心點最上層就是拉桿本身（沒被蓋住）、滑鼠拖曳、點軌道、方向鍵、觸控拖曳各自讓數值改變且旁邊數字一致；另外檢查完成第 1 步後等 3.5 秒仍停在第 1 步、送出答案後拉桿變灰並寫原因、第 1 關 n = 3 時 k 變灰並寫原因。結果：`checked 34 sliders`、OK。
-  - 手機試玩：（待本人試玩）
+  - 手機試玩：尚未測試，上傳後補。
 - 截圖（無頭 Edge，暫存複本，不在 repo）：
   - 修改前：沿用第 3 輪的 `vibe_r3_after_*.png`。
   - 修改後：`docs/img/vibe_r3_play_level1_revisit_step1.png`（玩過後再進第 1 關：停在第 1 步，上方有「直接看結果 →」）、`vibe_r3_play_level3_next_button.png`（第 3 關第 1 步完成後停在原畫面，下方出現「下一步 →」）、`vibe_r3_play_level2_locked_slider.png`（第 2 關變化題送出後，拉桿變灰並寫出原因）。
