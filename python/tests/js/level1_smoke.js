@@ -127,16 +127,26 @@ assert.strictEqual($("next").hidden, false);
 // 14. 點擊次數：選洞、把握、換、模擬、變化題 = 5 次就能過關
 assert.strictEqual(clicks, 5, "過關點擊數 " + clicks);
 
-// 15. 重新開頁：前測保留且不再問、全部段落顯示、長條有內容
+// 15. 重新開頁：從第 1 步重新玩、拉桿沒有鎖；按「直接看結果」才還原上次答案
 p = loadPage(site, "level1_monty.htm", SCRIPTS, p.store);
-assert.strictEqual(p.els["pre-range"].disabled, true);
+p.holes[1].fire("click");
+assert.strictEqual(p.els["pre"].hidden, false, "重新玩：開完空洞後再問一次把握");
+p = loadPage(site, "level1_monty.htm", SCRIPTS, p.store);
+assert.strictEqual(p.els["pre-range"].disabled, false, "回訪：前測拉桿可以重新拉");
+assert.strictEqual(p.els["post-range"].disabled, false, "回訪：變化題拉桿可以重新拉");
+assert.strictEqual(p.els["pre-lock"].hidden, true);
+assert.strictEqual(p.els["done-hint"].hidden, false, "回訪：第 1 步上方顯示已完成提示");
+assert.strictEqual(p.els["after-pre"].hidden, true, "回訪：從頭開始");
+p.els["jump-btn"].fire("click");
+assert.strictEqual(p.els["done-hint"].hidden, true);
+assert.ok(p.els["step-count"].textContent.startsWith("4 / 5"));
 assert.strictEqual(p.els["after-pre"].hidden, false);
 assert.strictEqual(p.els["after-reveal"].hidden, false);
 assert.strictEqual(p.els["next"].hidden, false);
+assert.strictEqual(p.els["post-range"].disabled, true, "看結果時顯示上次的答案（鎖住）");
+assert.ok(p.els["post-lock"].textContent.includes("已送出答案"), "鎖住時寫出原因");
+assert.strictEqual(p.els["post-lock"].hidden, false);
 assert.ok(p.els["num-sw"].textContent.endsWith("%"));
-p.holes[1].fire("click");
-assert.strictEqual(p.els["pre"].hidden, true, "回訪不再問把握");
-assert.strictEqual(p.els["play-choice"].hidden, false);
 
 // 16. 猜很遠（10%）→ 揭曉時松鼠難過
 const far = loadPage(site, "level1_monty.htm", SCRIPTS);

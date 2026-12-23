@@ -57,14 +57,9 @@
 
   FPA.storyToggle($("level-root"), $("skip-btn"));
 
-  /* 一次只顯示一個步驟（vibe coding 第 3 輪）；回訪還原紀錄時不自動換頁 */
+  /* 一次只顯示一個步驟（vibe coding 第 3 輪）：完成一步後出現「下一步 →」，按了才換頁 */
   var steps = FPA.steps(FPA.STEP_IDS, FPA.STEP_TITLES);
-  var restoring = false;
-  function advance(n, ms) {
-    if (steps.reached() >= n) { return; }
-    steps.reach(n, restoring ? undefined : ms);
-  }
-  $("why-btn").addEventListener("click", function () { steps.go(5); });
+  function advance(n) { steps.reach(n); }
 
   /* 拉桿數字即時顯示 */
   ["pre", "post"].forEach(function (phase) {
@@ -76,7 +71,7 @@
   function lockGuess(phase, guess) {
     $(phase + "-range").value = guess;
     $(phase + "-val").textContent = guess;
-    $(phase + "-range").disabled = true;
+    FPA.lockRange($(phase + "-range"), $(phase + "-lock"), "已送出答案，所以拉桿鎖住了。想重新作答，請回關卡選單再進入這一關。");
     $(phase + "-btn").disabled = true;
   }
 
@@ -140,7 +135,7 @@
       if (i === finalHole) { b.className += " hole-final"; }
     });
     $("play-msg").textContent = (win ? "找到了！是樹洞 " + (game.acorn + 1) + "！" : "嗚，是空的……橡果在樹洞 " + (game.acorn + 1) + "。") +
-      (history.length === 1 ? "可是一局說不準，往下看呼呼老師的魔法！" : "");
+      (history.length === 1 ? "可是一局說不準，交給呼呼老師的魔法！" : "");
     $("play-squirrel").src = img(win ? "squirrel_happy.png" : "squirrel_sad.png");
     $("play-choice").hidden = true;
     $("again-btn").hidden = false;
@@ -150,7 +145,7 @@
     }).join("");
     $("play-tally").textContent = "換洞 " + tally.sw + " 次贏 " + tally.swWin + " 次；不換 " + tally.stay + " 次贏 " + tally.stayWin + " 次。";
     $("after-pre").hidden = false;
-    if (preGuess !== null) { advance(2, 2500); }
+    if (preGuess !== null) { advance(2); }
   }
 
   holeButtons.forEach(function (btn, i) {
@@ -189,10 +184,15 @@
     $("sim-k").max = n - 2;
     $("sim-k").value = n - 2;
     $("k-val").textContent = n - 2;
-    $("k-hint").textContent = "k 可以是 1 到 " + (n - 2) + "；拉到最右邊 = 老師開到只剩 1 個洞可以換。";
+    // 3 個樹洞時 k 只能是 1：拉桿刻意鎖住（變灰）並寫出原因，避免以為壞了
+    $("sim-k").disabled = n - 2 <= 1;
+    $("k-hint").textContent = n - 2 <= 1
+      ? "只有 3 個樹洞時，老師只能開 1 個空洞，所以 k 固定是 1（拉桿鎖住）；把樹洞數 n 調大，就能拉這個拉桿。"
+      : "k 可以是 1 到 " + (n - 2) + "；拉到最右邊 = 老師開到只剩 1 個洞可以換。";
   }
   $("sim-n").addEventListener("input", syncK);
   $("sim-n").addEventListener("change", syncK);
+  syncK();
   $("sim-k").addEventListener("input", function () { $("k-val").textContent = $("sim-k").value; });
 
   function fmtCI(s) { return FPA.pct(Math.max(0, s.ciLow)) + " – " + FPA.pct(Math.min(1, s.ciHigh)); }
@@ -265,7 +265,7 @@
       far: "哎呀，差了 " + (isNaN(ratio) ? "很多" : ratio.toFixed(2) + " 倍") + "！很多人都以為是 50%。"
     }[mood];
     $("after-reveal").hidden = false;
-    advance(3, 4000);
+    advance(3);
   }
 
   /* ---------- R 與 Python 的正式結果（來自 results_data.js；收在最下面） ---------- */
@@ -306,7 +306,7 @@
              : "你答 " + guess + "%，差了 " + (isNaN(ratio) ? "—" : ratio.toFixed(2)) + " 倍，可以打開「自己調參數」試試 n = 5、k = 3。");
     $("post-owl").src = img(close ? "owl_happy.png" : FACES[mood]);
     $("next").hidden = false;
-    if (steps.reached() < 5) { steps.reach(5); steps.reach(4, restoring ? undefined : 2500); }
+    steps.reach(5);
   }
 
   $("post-btn").addEventListener("click", function () {
@@ -323,17 +323,19 @@
   /* ---------- 開啟頁面時：還原之前的紀錄 ---------- */
   resetGame();
   renderR();
-  restoring = true;
   var saved = FPA.loadProgress()[LEVEL_ID] || {};
-  if (saved.pre) {
-    preDone(saved.pre.guess);
-    $("after-pre").hidden = false;   // 回訪：不用再玩一局才能往下
+  /* 進關一律從第 1 步開始、拉桿都可以重新拉。已完成過的關卡在第 1 步上方顯示提示；
+     按「直接看結果 →」才還原上次的答案並跳到第 4 步（過關）。 */
+  if (saved.pre && saved.post) {
+    $("done-hint").hidden = false;
+    $("jump-btn").addEventListener("click", function () {
+      $("done-hint").hidden = true;
+      preDone(saved.pre.guess);
+      $("after-pre").hidden = false;   // 回訪：不用再玩一局才能往下
+      steps.reach(2);
+      runSim();                       // 回訪：重新跑一次，讓長條與圖示有內容
+      postDone(saved.post.guess);
+      steps.go(4);
+    });
   }
-  if (saved.post) {
-    runSim();                       // 回訪：重新跑一次，讓長條與圖示有內容
-    postDone(saved.post.guess);
-  }
-  if (saved.pre) { steps.reach(2); }
-  restoring = false;
-  steps.go(steps.reached() >= 5 ? 4 : steps.reached());
 }());

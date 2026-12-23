@@ -46,14 +46,9 @@
 
   FPA.storyToggle($("level-root"), $("skip-btn"));
 
-  /* 一次只顯示一個步驟（vibe coding 第 3 輪）；回訪還原紀錄時不自動換頁 */
+  /* 一次只顯示一個步驟（vibe coding 第 3 輪）：完成一步後出現「下一步 →」，按了才換頁 */
   var steps = FPA.steps(FPA.STEP_IDS, FPA.STEP_TITLES);
-  var restoring = false;
-  function advance(n, ms) {
-    if (steps.reached() >= n) { return; }
-    steps.reach(n, restoring ? undefined : ms);
-  }
-  $("why-btn").addEventListener("click", function () { steps.go(5); });
+  function advance(n) { steps.reach(n); }
 
   ["pre", "post"].forEach(function (phase) {
     $(phase + "-range").addEventListener("input", function () { $(phase + "-val").textContent = $(phase + "-range").value; });
@@ -65,7 +60,7 @@
   function lockGuess(phase, guess) {
     $(phase + "-range").value = guess;
     $(phase + "-val").textContent = guess;
-    $(phase + "-range").disabled = true;
+    FPA.lockRange($(phase + "-range"), $(phase + "-lock"), "已送出答案，所以拉桿鎖住了。想重新作答，請回關卡選單再進入這一關。");
     $(phase + "-btn").disabled = true;
   }
 
@@ -94,7 +89,7 @@
     preDone(guess);
     passMany();
     $("play-msg").textContent = "記下來了（" + guess + "%）！我們先守一晚：1,000 隻動物走過警報器，看看響的時候抓到的是誰。";
-    advance(2, 3000);
+    advance(2);
   });
 
   /* ---------- 陪橘探長巡邏 ---------- */
@@ -245,7 +240,7 @@
       far: "哇，差了 " + ratio.toFixed(2) + " 倍！很多人以為準確率 95%，響了就有 95% 是小偷。"
     }[mood];
     $("after-reveal").hidden = false;
-    advance(3, 4000);
+    advance(3);
   }
 
   /* ---------- R 與 Python 的正式結果（收在最下面） ---------- */
@@ -284,7 +279,7 @@
              : "你答 " + guess + "%，差了 " + ratio.toFixed(2) + " 倍，可以打開「自己調參數」把小偷比例改成 10 試試。");
     $("post-owl").src = close ? "assets/img/owl_happy.png" : FACES[mood];
     $("next").hidden = false;
-    if (steps.reached() < 5) { steps.reach(5); steps.reach(4, restoring ? undefined : 2500); }
+    steps.reach(5);
   }
 
   $("post-btn").addEventListener("click", function () {
@@ -303,18 +298,20 @@
   $("play-msg").innerHTML = "嗶嗶！剛剛有一隻動物經過，<strong>警報響了</strong>！牠真的是小偷的機率有多少？";
   $("play-alarm").hidden = false;
   renderR();
-  restoring = true;
   var saved = FPA.loadProgress()[LEVEL_ID] || {};
-  if (saved.pre) {
-    preDone(saved.pre.guess);
-    $("play-alarm").hidden = true;
-    $("play-msg").textContent = "你上次猜 " + saved.pre.guess + "%。可以再巡邏一晚看看！";
+  /* 進關一律從第 1 步開始、拉桿都可以重新拉。已完成過的關卡在第 1 步上方顯示提示；
+     按「直接看結果 →」才還原上次的答案並跳到第 4 步（過關）。 */
+  if (saved.pre && saved.post) {
+    $("done-hint").hidden = false;
+    $("jump-btn").addEventListener("click", function () {
+      $("done-hint").hidden = true;
+      preDone(saved.pre.guess);
+      $("play-alarm").hidden = true;
+      $("play-msg").textContent = "你上次猜 " + saved.pre.guess + "%。可以再巡邏一晚看看！";
+      steps.reach(2);
+      runSim();
+      postDone(saved.post.guess);
+      steps.go(4);
+    });
   }
-  if (saved.post) {
-    runSim();
-    postDone(saved.post.guess);
-  }
-  if (saved.pre) { steps.reach(2); }
-  restoring = false;
-  steps.go(steps.reached() >= 5 ? 4 : steps.reached());
 }());

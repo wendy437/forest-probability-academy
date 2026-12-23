@@ -31,6 +31,7 @@
   <!-- ① 事件＋前測（包在劇情裡）＋親手買 -->
   <section class="panel step-panel" id="play" aria-labelledby="play-title">
     <h2 id="play-title" class="visually-hidden">陪蜜蜜集貼紙</h2>
+    <p class="done-hint" id="done-hint" hidden>你已經完成這一關。可以重新玩一次，或 <button class="link-btn" id="jump-btn" type="button">直接看結果 →</button></p>
     <div class="talk">
       <img id="play-bear" class="bob" src="assets/img/bear.png" alt="小熊蜜蜜的表情">
       <div class="bubble" aria-live="polite">
@@ -52,6 +53,7 @@
       <p class="big-num"><span id="pre-val">8</span> 罐</p>
       <input id="pre-range" type="range" min="1" max="60" step="0.5" value="8">
       <p class="range-ends"><span>1 罐</span><span>60 罐</span></p>
+      <p class="lock-note" id="pre-lock" hidden></p>
       <button class="btn" id="pre-btn" type="button">就這樣，開始買！</button>
       <p class="pending" id="pre-msg" aria-live="polite"></p>
     </div>
@@ -66,6 +68,7 @@
         <button class="btn btn-secondary" id="until-btn" type="button">一直買到集滿</button>
       </p>
     </div>
+    <p class="step-go"><button class="btn btn-big" id="go-2" type="button" hidden>下一步 →</button></p>
   </section>
 
   <div id="after-pre" hidden>
@@ -122,6 +125,7 @@
           <p class="pending">網頁用瀏覽器的亂數，每次結果會略有不同；可重現的正式結果請看最下面的 R 模擬。</p>
         </details>
       </div>
+      <p class="step-go"><button class="btn btn-big" id="go-3" type="button" hidden>下一步 →</button></p>
     </section>
 
     <div id="after-reveal" hidden>
@@ -140,12 +144,14 @@
           <p class="big-num"><span id="post-val">20</span> 罐</p>
           <input id="post-range" type="range" min="1" max="100" step="0.5" value="20">
           <p class="range-ends"><span>1 罐</span><span>100 罐</span></p>
+          <p class="lock-note" id="post-lock" hidden></p>
           <button class="btn" id="post-btn" type="button">決定！</button>
         </div>
         <div class="talk talk-small" id="post-result" aria-live="polite" hidden>
           <img id="post-owl" class="bob" src="assets/img/owl_teacher.png" alt="呼呼老師">
           <div class="bubble"><p id="post-msg"></p></div>
         </div>
+        <p class="step-go"><button class="btn btn-big" id="go-4" type="button" hidden>下一步 →</button></p>
       </section>
 
       <!-- ④ 過關 -->
@@ -158,10 +164,10 @@
         </div>
         <p class="story-only story-link">傍晚回到學院，大罐蜂蜜卻不見了！狐狸橘探長已經在路口裝好警報器……</p>
         <p class="input-row">
-          <button class="btn btn-secondary" id="why-btn" type="button">想知道為什麼？</button>
           <a class="btn" href="level4_bayes.htm">前往第 4 關</a>
           <a class="btn btn-secondary" href="summary.htm">看我的徽章</a>
         </p>
+        <p class="step-go"><button class="btn btn-big" id="go-5" type="button" hidden>下一步 →</button></p>
       </section>
 
       <!-- ⑤ 解釋放最後 -->

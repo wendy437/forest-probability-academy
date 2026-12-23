@@ -120,20 +120,15 @@ FPA.storyToggle = function (root, btn) {
   });
 };
 
-/* 一次只顯示一個步驟（vibe coding 第 3 輪，2026-12-23）
+/* 一次只顯示一個步驟（vibe coding 第 3 輪，2026-12-23；本人試玩後改為不自動換頁）
    ids：五個步驟的區塊 id；titles：步驟名稱。上方顯示 ● ● ○ ○ ○ 與「2 / 5」，可按「上一步」「下一步」。
-   reach(n, delay)：第 n 步可以去了；有 delay（毫秒）就在 delay 後自動換過去（中途按上一步會取消）。 */
+   每一步內容下方有一顆大按鈕 go-2…go-5（「下一步 →」）：完成該步後才出現，按了才換頁。
+   reach(n)：第 n 步可以去了（不換頁）；go(n)：換到第 n 步（只能去已經可以去的步驟）。 */
 FPA.STEP_IDS = ["play", "sim", "post", "next", "explain"];
 FPA.STEP_TITLES = ["闖關", "呼呼老師的魔法", "慶典彩排", "過關", "為什麼？"];
 FPA.steps = function (ids, titles) {
-  var cur = 1, max = 1, timer = null;
+  var cur = 1, max = 1;
   var $ = function (id) { return document.getElementById(id); };
-  var later = (typeof window !== "undefined" && window.setTimeout) ? function (fn, ms) { return window.setTimeout(fn, ms); }
-                                                                   : function (fn) { fn(); return null; };
-  var cancel = function () {
-    if (timer !== null && typeof window !== "undefined" && window.clearTimeout) { window.clearTimeout(timer); }
-    timer = null;
-  };
   function setOff(el, off) {
     var c = (el.className || "").replace(/\s*\bstep-off\b/g, "");
     el.className = off ? (c ? c + " step-off" : "step-off") : c;
@@ -144,33 +139,37 @@ FPA.steps = function (ids, titles) {
     for (var i = 1; i <= ids.length; i++) {
       dots += "<li class=\"" + (i === cur ? "dot-now" : (i <= max ? "dot-done" : "dot-todo")) + "\" title=\"" +
         titles[i - 1] + "\">" + (i <= max ? "●" : "○") + "</li>";
+      if (i >= 2) { $("go-" + i).hidden = i > max; }
     }
     $("step-dots").innerHTML = dots;
     $("step-count").textContent = cur + " / " + ids.length + "　" + titles[cur - 1];
     $("step-prev").disabled = cur === 1;
     $("step-next").hidden = cur >= max;
-    if (typeof window !== "undefined" && window.scrollTo) { window.scrollTo(0, 0); }
   }
   function go(n) {
-    cancel();
     cur = Math.max(1, Math.min(n, max));
     render();
+    if (typeof window !== "undefined" && window.scrollTo) { window.scrollTo(0, 0); }
   }
   $("step-prev").addEventListener("click", function () { go(cur - 1); });
   $("step-next").addEventListener("click", function () { go(cur + 1); });
+  for (var i = 2; i <= ids.length; i++) {
+    (function (n) { $("go-" + n).addEventListener("click", function () { go(n); }); }(i));
+  }
   render();
   return {
     go: go,
-    reach: function (n, delay) {
-      if (n > max) { max = Math.min(n, ids.length); }
-      if (delay === undefined) { render(); return; }
-      cancel();
-      $("step-next").hidden = false;
-      timer = later(function () { timer = null; go(n); }, delay);
-    },
+    reach: function (n) { if (n > max) { max = Math.min(n, ids.length); render(); } },
     current: function () { return cur; },
     reached: function () { return max; }
   };
+};
+
+/* 拉桿刻意鎖住時（例如已送出答案）：變灰並在旁邊寫原因；解鎖時拿掉 */
+FPA.lockRange = function (range, note, reason) {
+  range.disabled = !!reason;
+  note.textContent = reason || "";
+  note.hidden = !reason;
 };
 
 /* 依誤差倍數決定角色表情：happy（≤ 1.25 倍，接近）、near（≤ 2 倍）、far（其他，含猜 0） */

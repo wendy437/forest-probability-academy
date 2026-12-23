@@ -31,6 +31,7 @@
   <!-- ① 事件＋前測（包在劇情裡）＋陪橘探長巡邏 -->
   <section class="panel step-panel" id="play" aria-labelledby="play-title">
     <h2 id="play-title" class="visually-hidden">陪橘探長巡邏</h2>
+    <p class="done-hint" id="done-hint" hidden>你已經完成這一關。可以重新玩一次，或 <button class="link-btn" id="jump-btn" type="button">直接看結果 →</button></p>
     <div class="talk">
       <img id="play-fox" class="bob" src="assets/img/fox.png" alt="狐狸橘探長的表情">
       <div class="bubble" aria-live="polite">
@@ -53,6 +54,7 @@
       <p class="big-num"><span id="pre-val">50</span> %</p>
       <input id="pre-range" type="range" min="1" max="100" step="1" value="50">
       <p class="range-ends"><span>1 %</span><span>100 %</span></p>
+      <p class="lock-note" id="pre-lock" hidden></p>
       <button class="btn" id="pre-btn" type="button">就這樣，去巡邏！</button>
       <p class="pending" id="pre-msg" aria-live="polite"></p>
     </div>
@@ -81,6 +83,7 @@
         </div>
       </details>
     </div>
+    <p class="step-go"><button class="btn btn-big" id="go-2" type="button" hidden>下一步 →</button></p>
   </section>
 
   <div id="after-pre" hidden>
@@ -143,6 +146,7 @@
           <p class="pending">網頁用瀏覽器的亂數，每次結果會略有不同；可重現的正式結果請看最下面的 R 模擬。</p>
         </details>
       </div>
+      <p class="step-go"><button class="btn btn-big" id="go-3" type="button" hidden>下一步 →</button></p>
     </section>
 
     <div id="after-reveal" hidden>
@@ -161,12 +165,14 @@
           <p class="big-num"><span id="post-val">50</span> %</p>
           <input id="post-range" type="range" min="1" max="100" step="1" value="50">
           <p class="range-ends"><span>1 %</span><span>100 %</span></p>
+          <p class="lock-note" id="post-lock" hidden></p>
           <button class="btn" id="post-btn" type="button">決定！</button>
         </div>
         <div class="talk talk-small" id="post-result" aria-live="polite" hidden>
           <img id="post-owl" class="bob" src="assets/img/owl_teacher.png" alt="呼呼老師">
           <div class="bubble"><p id="post-msg"></p></div>
         </div>
+        <p class="step-go"><button class="btn btn-big" id="go-4" type="button" hidden>下一步 →</button></p>
       </section>
 
       <!-- ④ 過關 -->
@@ -179,10 +185,10 @@
         </div>
         <p class="story-only story-link">橘探長學會了：響一次先別急著抓人。等警報連響兩次，才在樹叢後找到偷吃蜂蜜的浣熊。明天的森林慶典，終於可以開始了！</p>
         <p class="input-row">
-          <button class="btn btn-secondary" id="why-btn" type="button">想知道為什麼？</button>
           <a class="btn" href="summary.htm">前往森林慶典！</a>
           <a class="btn btn-secondary" href="game.htm">回關卡選單</a>
         </p>
+        <p class="step-go"><button class="btn btn-big" id="go-5" type="button" hidden>下一步 →</button></p>
       </section>
 
       <!-- ⑤ 解釋放最後 -->

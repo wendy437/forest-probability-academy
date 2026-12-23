@@ -78,6 +78,8 @@ REPRO_CODE_GLOBS = ["R/*.R", "R/tools/*.R", "R/renv.lock", "R/forest_probability
                     "python/*.py", "python/forest_prob/*.py", "python/requirements.txt",
                     "python/tests/*.py", "python/tests/pending_links.txt",
                     "python/tests/js/*.js", "python/tests/fixtures/*", "pytest.ini"]
+# 開發用、需要本機 Edge 的真瀏覽器測試（用本機除錯連線操作瀏覽器）不放進網站成果包，只留在 repo
+REPRO_CODE_SKIP = {"python/tests/js/browser_sliders.js"}
 REPRO_DATA_GLOBS = ["R/output/*.csv", "R/output/session_info.txt", "python/output/cross_validation.csv"]
 SVG_INSERTS = {"ai_workflow": "docs/img/ai_workflow.svg", "pipeline": "docs/img/pipeline.svg"}
 VERSION_PLACEHOLDER = ('<p id="build-version" class="pending">開發版：交件版本標籤與 commit SHA '
@@ -191,6 +193,8 @@ def copy_repro():
         for src in _matches(globs):
             rel = src.relative_to(REPO_ROOT).as_posix()
             if tracked is not None and rel not in tracked:
+                continue
+            if rel in REPRO_CODE_SKIP:
                 continue
             target = f"repro/{sub}/" + (rel if keep_tree else src.name)
             (SITE_ROOT / target).parent.mkdir(parents=True, exist_ok=True)

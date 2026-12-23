@@ -54,6 +54,9 @@
 | T46 | 整理公開內容後：全部 pytest，含新增 `test_requirements_checklist_not_published`（網站沒有對照表頁面與本地連結）、`test_homepage_has_no_internal_todo_text` | 410 passed、1 skipped（影片尚未放入）；網站文件頁 29 → 28 頁 | 通過 |
 | T47 | 對話紀錄網頁的連結：轉網頁時相對路徑找不到就改用 repo 根目錄路徑；檢查 `site/docs/transcripts/*.htm` 中指向 `docs/transcripts/docs/`、`docs/transcripts/R/`、`docs/transcripts/python/` 的連結 | 修正前 38 個（stage0 18、stage1 20），修正後 0 個；連結文字未改 | 通過 |
 | T48 | vibe coding 第 3 輪（一次一個步驟）：新增 `steps_smoke.js`（四關的步驟顯示、進度、自動換頁、上一步／下一步、回訪）；原有四關冒煙測試；全部 pytest；四關修改前後 `<details>` 數量與 id 比對；無頭 Edge 截圖與自動換頁人工檢視 | node 印出 OK；411 passed、1 skipped（影片尚未放入）；`<details>` 數量相同、id 沒有減少 | 通過 |
+| T49 | 本人試玩後的調整：`steps_smoke.js` 改寫為「全新瀏覽器」與「四關都玩過」兩種狀態 × 四關（進關都是第 1 步、每一步要按「下一步 →」才換頁、上一步／下一步不跳錯頁、每個拉桿沒被鎖且數值與旁邊數字一致、作答後鎖住並寫原因、「直接看結果」才到第 4 步）；四關冒煙測試的回訪部分同步改寫 | 五支 node 腳本都印出 OK | 通過 |
+| T50 | 真瀏覽器拉桿測試 `browser_sliders.js`（無頭 Edge＋除錯介面，真的滑鼠、鍵盤、觸控事件）：兩種狀態 × 四關 17 個拉桿，每個檢查沒被蓋住（中心點最上層是拉桿本身）、滑鼠拖曳、點軌道、方向鍵、觸控拖曳都讓數值改變且旁邊數字一致；完成第 1 步等 3.5 秒仍不換頁；送出後與第 1 關 n = 3 的 k 拉桿變灰並寫原因 | `checked 34 sliders`、OK（此腳本只留在 repo，不放進網站成果包 `site/repro/`，因為它用本機除錯連線操作瀏覽器，會被「網站不可發出網路請求」檢查擋下） | 通過 |
+| T51 | 全部 pytest（含新增 `test_all_sliders_in_real_browser`） | 412 passed、1 skipped（影片尚未放入） | 通過 |
 
 ## 執行紀錄
 

@@ -175,12 +175,17 @@ video { display: block; width: 100%; height: auto; background: #000; border-radi
 .big-orange { color: var(--orange); }
 .big-line { font-size: 1.2rem; font-weight: bold; color: var(--forest); }
 .range-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
-input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer;
+  touch-action: pan-y; margin: 0; position: relative; z-index: 1; }   /* pan-y：手機上左右拖拉桿、上下捲頁面 */
 input[type="range"]::-webkit-slider-runnable-track { height: 12px; background: #d8e6dc; border-radius: 6px; }
 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -11px; border-radius: 50%; background: var(--forest); border: 4px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
 input[type="range"]::-moz-range-track { height: 12px; background: #d8e6dc; border-radius: 6px; }
 input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: var(--forest); border: 4px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
-input[type="range"]:disabled { cursor: default; opacity: 0.6; }
+input[type="range"]:disabled { cursor: not-allowed; opacity: 0.45; filter: grayscale(1); }
+input[type="range"]:disabled::-webkit-slider-thumb { background: #9e9e9e; }
+input[type="range"]:disabled::-moz-range-thumb { background: #9e9e9e; }
+.lock-note { color: #6b6b6b; font-size: 0.9rem; margin: 0 0 0.5rem; }
+.lock-note::before { content: "🔒 "; }
 select { min-height: 44px; font-size: 1.05rem; padding: 0.2rem 0.5rem; border: 2px solid #999; border-radius: 8px; background: #fff; }
 .rbars { margin: 0.6rem 0; }
 .rbar { display: grid; grid-template-columns: 3em 1fr 4.5em; align-items: center; gap: 0.5rem; margin: 0.4rem 0; }
@@ -273,7 +278,7 @@ details.more[open] { padding-bottom: 0.8rem; }
 @media (max-width: 520px) { .festival-cast img { width: 64px; } .talk > img.alarm-ring { width: 36px; } .talk > img { width: 72px; } }
 /* 一次一個步驟（vibe coding 第 3 輪） */
 .step-off { display: none !important; }
-.stepper { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+.stepper { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
   background: var(--cream); padding: 0.5rem 0; margin: 0.4rem 0 0.6rem; border-bottom: 2px solid #e6e0d2; }
 .step-dots { display: flex; gap: 0.35rem; list-style: none; margin: 0; padding: 0; font-size: 1.2rem; line-height: 1; }
 .step-dots .dot-now { color: var(--orange); transform: scale(1.25); }
@@ -286,6 +291,11 @@ details.more[open] { padding-bottom: 0.8rem; }
 #step-next { background: var(--forest); color: #fff; }
 .step-panel { animation: fpa-pop-in-step 0.35s ease-out; }
 @keyframes fpa-pop-in-step { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.step-go { text-align: center; margin: 1.2rem 0 0.2rem; }
+.step-go .btn { min-width: 12em; }
+.done-hint { background: #fff7e0; border: 2px solid #e0a526; border-radius: var(--radius); padding: 0.5rem 0.9rem; margin: 0 0 0.6rem; }
+.link-btn { background: none; border: none; padding: 0.3rem 0.2rem; min-height: 44px; color: var(--forest); font: inherit; font-weight: bold;
+  text-decoration: underline; cursor: pointer; }
 /* 系統設定「減少動態效果」：全部關閉 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
