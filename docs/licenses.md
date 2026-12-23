@@ -25,7 +25,7 @@
 
 ## 引用文獻
 
-（待本人查核後確認，見 `todo_for_me.md`）
+（待本人查核後確認）
 
 - Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. *Science, 185*(4157), 1124–1131.
 - Gigerenzer, G., & Hoffrage, U. (1995). How to improve Bayesian reasoning without instruction: Frequency formats. *Psychological Review, 102*(4), 684–704.

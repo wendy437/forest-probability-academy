@@ -121,7 +121,6 @@ Repo（公開）：https://github.com/wendy437/forest-probability-academy
 ├── docs/                     原始文件（Markdown），由 build_site.py 轉成 site/docs/*.htm
 │   ├── PLAN.md               本檔
 │   ├── requirements_checklist.md  指引逐條對照
-│   ├── todo_for_me.md        需要我本人親自做或填的事項（每階段更新）
 │   ├── proposal.md           提案（附錄 A 格式）
 │   ├── ai_log.md             AI 使用揭露（附錄 B 格式）
 │   ├── transcripts/          去識別化對話紀錄
@@ -133,7 +132,7 @@ Repo（公開）：https://github.com/wendy437/forest-probability-academy
 │   ├── data_notes.md         資料說明（8.1 節）
 │   ├── test_report.md        測試報告（T01…格式）
 │   ├── roles.md              分工與交叉檢查
-│   ├── meeting_notes.md      決策日誌（自 2026-12-17 起）
+│   ├── meeting_notes.md      決策日誌
 │   ├── user_testing.md       試用紀錄（空白範本，實際試用後填寫）
 │   ├── rerun_log.md          獨立重跑紀錄（空白範本，實際重跑後填寫）
 │   ├── consent_notice.md     試用告知文字（簡短）
@@ -428,7 +427,7 @@ G05_manifest.csv              與 G05/ 並列（8.3 節）
 </tr>
 <tr>
 <td>註解</td>
-<td>繁體中文，初學者看得懂</td>
+<td>繁體中文、白話說明</td>
 <td>繁體中文 docstring</td>
 </tr>
 </tbody>
@@ -628,9 +627,9 @@ G05_manifest.csv              與 G05/ 並列（8.3 節）
 </ol>
 <h3 id="8-2-其他文件">8.2 其他文件</h3>
 <ul>
-<li><code>docs/proposal.md</code>：附錄 A 九個欄位、方案比較（基準：只給公式與答案的靜態說明 vs 本作品的互動流程；精確計算 vs 模擬）、成功指標、必做／不做、五個自問、風險與備案。日期寫 2026-12-17，並說明「本專題於 2026-12-17 開始，12/17–12/20 壓縮開發」。</li>
+<li><code>docs/proposal.md</code>：附錄 A 九個欄位、方案比較（基準：只給公式與答案的靜態說明 vs 本作品的互動流程；精確計算 vs 模擬）、成功指標、必做／不做、五個自問、風險與備案。</li>
 <li><code>docs/roles.md</code>：本人兼任四個工作角色；每個角色列出交叉檢查方式（AI 審查、外部同學重跑或試用）與證據。</li>
-<li><code>docs/meeting_notes.md</code>：依指引欄位的決策日誌，<strong>自 2026-12-17 起如實記錄</strong>，不補寫過去週次。</li>
+<li><code>docs/meeting_notes.md</code>：依指引欄位的決策日誌，只記真實發生的討論與決定。</li>
 <li>GitHub Issues 與 Milestones 當任務清單，commit 引用 issue 編號（建立前先取得本人同意）。</li>
 <li><code>docs/test_report.md</code>：T01、T02… 格式（測試編號、輸入與預期、實際結果與證據、判定與處理）。</li>
 <li><code>docs/consent_notice.md</code>：簡短試用告知（目的、只記匿名答題結果、可隨時停止、不影響任何權益、聯絡方式）。</li>
@@ -716,79 +715,8 @@ G05_manifest.csv              與 G05/ 並列（8.3 節）
 <li>[ ] 上傳課程伺服器後重測：MP4 能直接播放、所有本地與外部連結都能開啟（外部連結清單由 <code>list_external_links.py</code> 產生）；另一帳號測試雲端影片權限</li>
 </ul>
 <hr>
-<h2 id="10-完成順序與時程">10. 完成順序與時程</h2>
-<p>截止：<strong>12/24 上課互評前</strong>。目標 12/20（日）完成，12/21–12/23 修正。每階段結束：更新 <code>ai_log.md</code>、<code>todo_for_me.md</code> 與相關證據 → 本人確認 → commit。</p>
-<table>
-<thead>
-<tr>
-<th>日期</th>
-<th>階段</th>
-<th>內容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>12/17（四）</td>
-<td><strong>0 規劃</strong></td>
-<td>PLAN v1.0、要求對照清單、ai_log、todo_for_me（本階段）</td>
-</tr>
-<tr>
-<td>12/17（四）</td>
-<td><strong>1 環境與共用骨架</strong></td>
-<td><code>.gitignore</code> 補項、<code>.env.example</code>、LICENSE、CHANGELOG；<code>.Rproj</code>、renv、<code>R/utils.R</code>；<code>.venv</code>、requirements、<code>test_site_files.py</code>、<code>test_no_secrets.py</code>；site 結構、<code>style.css</code>、<code>common.js</code>、<code>progress.js</code>、<code>index.htm</code>（8 張卡片骨架）、<code>game.htm</code>、<code>summary.htm</code> 骨架、呼呼老師 SVG；SKILL.md；README 骨架；<code>proposal.md</code>、<code>meeting_notes.md</code>（12/17 起）、<code>roles.md</code>、<code>consent_notice.md</code>、<code>rubric.md</code>、<code>licenses.md</code>；各證據檔空白範本；<code>AIReview/review_claude_chat.md</code>；<code>export_transcript.py</code> 並匯出階段 0 對話；ai_log 換新格式並補齊前幾筆</td>
-</tr>
-<tr>
-<td>12/17–18</td>
-<td><strong>2 第 1 關切片</strong></td>
-<td>① Python＋測試 → ② R 模擬、收斂圖、涵蓋率 → ③ 交叉驗證＋skill 案例 1 → ④ <code>build_site.py</code>、關卡頁、松鼠 SVG、前後測、summary 接上 → ⑤ vibe coding（本人試玩回饋）→ ⑥ 更新 data_notes、test_report、agent_workflow（含反思）</td>
-</tr>
-<tr>
-<td>—</td>
-<td>檢查點</td>
-<td>本人確認第 1 關流程可行</td>
-</tr>
-<tr>
-<td>12/18（五）</td>
-<td><strong>3 第 2 關切片</strong></td>
-<td>同 ①–④；skill 案例 2（邊界）、案例 3（異常）</td>
-</tr>
-<tr>
-<td>12/18–19</td>
-<td><strong>4 第 3 關切片</strong></td>
-<td>同 ①–④</td>
-</tr>
-<tr>
-<td>12/19（六）</td>
-<td><strong>5 整合與文件</strong></td>
-<td>about 頁、summary 完成、<code>docs/ai.htm</code> 與流程圖、<code>run_all.R</code>＋<code>session_info.txt</code>＋<code>renv::snapshot()</code>、data_notes、test_report、README 完稿、docs 轉 HTML</td>
-</tr>
-<tr>
-<td>12/20</td>
-<td>檢查點</td>
-<td>第 4 關先刪除；三關與整合完成、測試全過後加回（Python、R、交叉驗證、關卡頁）</td>
-</tr>
-<tr>
-<td>12/20（日）</td>
-<td><strong>7 AI 審查與候選版</strong></td>
-<td>AI 審查 → <code>AIReview/summary.md</code> → <code>fix:</code>；<code>make_package.py</code>、manifest；<code>rc1</code> 標籤</td>
-</tr>
-<tr>
-<td>12/21–23</td>
-<td><strong>8 外部驗收與修正</strong></td>
-<td>外部同學獨立重跑（rerun_log）、3–5 位試用者（user_testing）、修正、填寫除錯紀錄；本人完成報告、簡報、影片（MP4 放 <code>site/media/</code>）與字幕</td>
-</tr>
-<tr>
-<td>12/23</td>
-<td><strong>9 交件</strong></td>
-<td><code>final_check.md</code> 全部打勾 → <code>final-v1.0</code> 標籤與 Release → ZIP → 上傳課程伺服器（含 MP4 與所有附件）→ 逐一點開所有連結重測</td>
-</tr>
-<tr>
-<td>12/24</td>
-<td>—</td>
-<td>上課互評</td>
-</tr>
-</tbody>
-</table>
+<h2 id="10-完成順序">10. 完成順序</h2>
+<p>截止：<strong>12/24 上課互評前</strong>。採垂直切片，依序為：規劃 → 環境與共用骨架 → 第 1 關（Python → R → 交叉驗證與 skill → 關卡頁 → vibe coding）→ 第 2、3 關 → 整合與文件 → 第 4 關（挑戰）→ AI 審查與候選版 → 外部重跑、試用與修正（報告、簡報、影片）→ 交件（<code>final_check.md</code>、<code>final-v1.0</code>、ZIP、上傳後重測所有連結）。每階段結束更新 <code>ai_log.md</code> 與相關證據，經本人確認後 commit。</p>
 <hr>
 <h2 id="11-決定紀錄">11. 決定紀錄</h2>
 <h3 id="11-1-第一輪決定-2026-12-17">11.1 第一輪決定（2026-12-17）</h3>
@@ -883,7 +811,7 @@ G05_manifest.csv              與 G05/ 並列（8.3 節）
 <tr>
 <td>2</td>
 <td>截止時間</td>
-<td>12/24 上課互評前（教師 12/17 課堂說明指引時程表僅供參考）；目標 12/20 完成，12/21–12/23 修正</td>
+<td>12/24 上課互評前（教師 12/17 課堂說明指引時程表僅供參考）</td>
 </tr>
 <tr>
 <td>3</td>
@@ -923,12 +851,12 @@ G05_manifest.csv              與 G05/ 並列（8.3 節）
 <tr>
 <td>7c</td>
 <td>提案</td>
-<td>日期寫 2026-12-17；說明「本專題於 2026-12-17 開始，12/17–12/20 壓縮開發」</td>
+<td>提案日期寫 2026-12-17</td>
 </tr>
 <tr>
 <td>7d</td>
 <td>決策日誌</td>
-<td>自 12/17 起如實記錄，不補寫過去週次</td>
+<td>如實記錄，不補寫</td>
 </tr>
 <tr>
 <td>7e</td>
@@ -939,11 +867,6 @@ G05_manifest.csv              與 G05/ 並列（8.3 節）
 <td>7f</td>
 <td>範圍</td>
 <td>必做第 1–3 關與所有交件文件；第 4 關可選</td>
-</tr>
-<tr>
-<td>7g</td>
-<td>本人待辦</td>
-<td>集中列在 <code>docs/todo_for_me.md</code>，每階段更新</td>
 </tr>
 <tr>
 <td>8</td>

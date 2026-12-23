@@ -14,7 +14,7 @@
 5. 把程式與資料複製到 site/repro/code/、site/repro/data/（成果包內就能看到，不必連 GitHub）。
 6. 把 docs/ 等 Markdown 文件轉成 site/docs/*.htm（forest_prob.docs_html：白名單過濾、
    改寫連結、套用頁面樣板），並產生文件總覽 docs/index.htm 與重現說明 repro/reproduce.htm。
-   docs/todo_for_me.md 是本人的內部待辦清單，不轉成網頁。
+   本人的內部清單（PRIVATE_DOCS）與課程要求對照表（docs/requirements_checklist.md）不轉成網頁。
 """
 import datetime
 import hashlib
@@ -44,7 +44,6 @@ REPRO_OUT = SITE_ROOT / "repro"
 DOC_PAGES = [
     ("docs/proposal.md", "docs/proposal.htm", "專題規劃"),
     ("docs/PLAN.md", "docs/plan.htm", "專題規劃"),
-    ("docs/requirements_checklist.md", "docs/requirements_checklist.htm", "專題規劃"),
     ("docs/rubric.md", "docs/rubric.htm", "專題規劃"),
     ("docs/roles.md", "docs/roles.htm", "合作歷程"),
     ("docs/meeting_notes.md", "docs/meeting_notes.htm", "合作歷程"),
@@ -72,7 +71,7 @@ DOC_PAGES = [
     ("docs/licenses.md", "docs/licenses.htm", "公開與引用"),
 ]
 DOC_GROUPS = ["專題規劃", "合作歷程", "程式與資料", "AI 協作", "試用", "公開與引用"]
-PRIVATE_DOCS = {"docs/todo_for_me.md"}   # 本人的內部待辦清單，不轉成網頁
+PRIVATE_DOCS = {"docs/todo_for_me.md", "docs/requirements_checklist.md"}   # 本人內部使用，不轉成網頁
 
 # 複製進成果包的程式（repo 路徑樣式）與資料
 REPRO_CODE_GLOBS = ["R/*.R", "R/tools/*.R", "R/renv.lock", "R/forest_probability.Rproj",

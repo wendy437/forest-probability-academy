@@ -112,6 +112,22 @@ def test_private_todo_not_published():
             assert href.startswith("http") or "todo_for_me" not in href, (page.name, href)
 
 
+def test_requirements_checklist_not_published():
+    """課程要求對照表只留在 repo（docs/requirements_checklist.md），不放上網站。"""
+    assert (build_site.REPO_ROOT / "docs" / "requirements_checklist.md").exists()
+    assert not list(SITE.rglob("requirements_checklist*"))
+    assert "docs/requirements_checklist.md" not in {src for src, _, _ in build_site.DOC_PAGES}
+    for page in SITE.rglob("*.htm"):
+        for href in re.findall(r'href="([^"]+)"', page.read_text(encoding="utf-8")):
+            assert href.startswith("http") or "requirements_checklist" not in href, (page.name, href)
+
+
+def test_homepage_has_no_internal_todo_text():
+    text = (SITE / "index.htm").read_text(encoding="utf-8")
+    assert "todo_for_me" not in text and "待辦" not in text
+    assert "決策日誌（自" not in text
+
+
 def test_generated_docs_have_no_scripts_or_leftover_tokens():
     for page in list((SITE / "docs").rglob("*.htm")) + [SITE / "repro" / "reproduce.htm"]:
         text = page.read_text(encoding="utf-8")

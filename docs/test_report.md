@@ -51,6 +51,7 @@
 | T43 | 全部 pytest（vibe coding 第 2 輪第 1 關後） | 409 passed、1 skipped（影片尚未放入） | 通過 |
 | T44 | vibe coding 第 2 輪套用到第 2–4 關與總結頁：`level2_smoke.js`～`level4_smoke.js` 新流程（事件＋前測一個動作、自動玩、模擬即揭曉、小圖示、R 證據在收合區、原防呆與邊界保留、解釋 ≤ 3 句、過關點擊數 = 3、回訪、跳過劇情；總結頁慶典全部完成／完成 1 關／沒有紀錄）；剛進關、手機寬 500、完成狀態、總結頁兩種狀態截圖人工檢視 | node 四關與 about 都印出 OK；截圖發現第 4 關回訪時警報器仍顯示、手機寬度警報器擠壓對話框，修正後重截正常 | 通過 |
 | T45 | 全部 pytest（vibe coding 第 2 輪第 2–4 關與總結頁後） | 409 passed、1 skipped（影片尚未放入） | 通過 |
+| T46 | 整理公開內容後：全部 pytest，含新增 `test_requirements_checklist_not_published`（網站沒有對照表頁面與本地連結）、`test_homepage_has_no_internal_todo_text` | 410 passed、1 skipped（影片尚未放入）；網站文件頁 29 → 28 頁 | 通過 |
 
 ## 執行紀錄
 
@@ -620,3 +621,12 @@ SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
 ```
 
 第一次執行時 1 項失敗（已修正後重跑）：`test_page_encoding_and_meta[level2_birthday.htm]`（客人與蛋糕圖示 `alt=""`）。修正方式：補上「客人兔子」「生日蛋糕」等 alt 文字；測試本身沒有修改。
+
+### 2026-12-23 整理公開內容後：pytest（`python -m pytest -q -rs`）
+
+```
+SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
+410 passed, 1 skipped in 39.80s
+```
+
+項目數 409 → 410：新增 2 項測試；`requirements_checklist.htm` 不再產生，逐頁的編碼測試少 1 項。

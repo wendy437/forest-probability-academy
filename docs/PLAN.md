@@ -73,7 +73,6 @@ forest-probability-academy/
 ├── docs/                     原始文件（Markdown），由 build_site.py 轉成 site/docs/*.htm
 │   ├── PLAN.md               本檔
 │   ├── requirements_checklist.md  指引逐條對照
-│   ├── todo_for_me.md        需要我本人親自做或填的事項（每階段更新）
 │   ├── proposal.md           提案（附錄 A 格式）
 │   ├── ai_log.md             AI 使用揭露（附錄 B 格式）
 │   ├── transcripts/          去識別化對話紀錄
@@ -85,7 +84,7 @@ forest-probability-academy/
 │   ├── data_notes.md         資料說明（8.1 節）
 │   ├── test_report.md        測試報告（T01…格式）
 │   ├── roles.md              分工與交叉檢查
-│   ├── meeting_notes.md      決策日誌（自 2026-12-17 起）
+│   ├── meeting_notes.md      決策日誌
 │   ├── user_testing.md       試用紀錄（空白範本，實際試用後填寫）
 │   ├── rerun_log.md          獨立重跑紀錄（空白範本，實際重跑後填寫）
 │   ├── consent_notice.md     試用告知文字（簡短）
@@ -269,7 +268,7 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 | 輸出 | `R/output/*.csv`、`R/figures/*.png`、`session_info.txt` | `cross_validation.csv`、`site/assets/js/results_data.js`、`site/docs/*.htm`、`dist/` |
 | 環境 | renv | 虛擬環境 `.venv`（不進 git）＋ `requirements.txt` |
 | 檢查 | `stopifnot()` | pytest |
-| 註解 | 繁體中文，初學者看得懂 | 繁體中文 docstring |
+| 註解 | 繁體中文、白話說明 | 繁體中文 docstring |
 
 **銜接流程**：`run_all.R` → `R/output/*.csv`、`R/figures/*.png` → `cross_validate.py` → `cross_validation.csv` → `build_site.py` → `site/` → `make_package.py` → `dist/G05/`、`G05_manifest.csv`、ZIP。README 與 about 頁附流程圖。
 
@@ -391,9 +390,9 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 7. **限制**：模型假設（均勻、獨立、忽略閏年、條件獨立）、蒙地卡羅誤差、試用樣本小且非隨機。
 
 ### 8.2 其他文件
-- `docs/proposal.md`：附錄 A 九個欄位、方案比較（基準：只給公式與答案的靜態說明 vs 本作品的互動流程；精確計算 vs 模擬）、成功指標、必做／不做、五個自問、風險與備案。日期寫 2026-12-17，並說明「本專題於 2026-12-17 開始，12/17–12/20 壓縮開發」。
+- `docs/proposal.md`：附錄 A 九個欄位、方案比較（基準：只給公式與答案的靜態說明 vs 本作品的互動流程；精確計算 vs 模擬）、成功指標、必做／不做、五個自問、風險與備案。
 - `docs/roles.md`：本人兼任四個工作角色；每個角色列出交叉檢查方式（AI 審查、外部同學重跑或試用）與證據。
-- `docs/meeting_notes.md`：依指引欄位的決策日誌，**自 2026-12-17 起如實記錄**，不補寫過去週次。
+- `docs/meeting_notes.md`：依指引欄位的決策日誌，只記真實發生的討論與決定。
 - GitHub Issues 與 Milestones 當任務清單，commit 引用 issue 編號（建立前先取得本人同意）。
 - `docs/test_report.md`：T01、T02… 格式（測試編號、輸入與預期、實際結果與證據、判定與處理）。
 - `docs/consent_notice.md`：簡短試用告知（目的、只記匿名答題結果、可隨時停止、不影響任何權益、聯絡方式）。
@@ -487,24 +486,9 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 
 ---
 
-## 10. 完成順序與時程
+## 10. 完成順序
 
-截止：**12/24 上課互評前**。目標 12/20（日）完成，12/21–12/23 修正。每階段結束：更新 `ai_log.md`、`todo_for_me.md` 與相關證據 → 本人確認 → commit。
-
-| 日期 | 階段 | 內容 |
-|---|---|---|
-| 12/17（四） | **0 規劃** | PLAN v1.0、要求對照清單、ai_log、todo_for_me（本階段） |
-| 12/17（四） | **1 環境與共用骨架** | `.gitignore` 補項、`.env.example`、LICENSE、CHANGELOG；`.Rproj`、renv、`R/utils.R`；`.venv`、requirements、`test_site_files.py`、`test_no_secrets.py`；site 結構、`style.css`、`common.js`、`progress.js`、`index.htm`（8 張卡片骨架）、`game.htm`、`summary.htm` 骨架、呼呼老師 SVG；SKILL.md；README 骨架；`proposal.md`、`meeting_notes.md`（12/17 起）、`roles.md`、`consent_notice.md`、`rubric.md`、`licenses.md`；各證據檔空白範本；`AIReview/review_claude_chat.md`；`export_transcript.py` 並匯出階段 0 對話；ai_log 換新格式並補齊前幾筆 |
-| 12/17–18 | **2 第 1 關切片** | ① Python＋測試 → ② R 模擬、收斂圖、涵蓋率 → ③ 交叉驗證＋skill 案例 1 → ④ `build_site.py`、關卡頁、松鼠 SVG、前後測、summary 接上 → ⑤ vibe coding（本人試玩回饋）→ ⑥ 更新 data_notes、test_report、agent_workflow（含反思） |
-| — | 檢查點 | 本人確認第 1 關流程可行 |
-| 12/18（五） | **3 第 2 關切片** | 同 ①–④；skill 案例 2（邊界）、案例 3（異常） |
-| 12/18–19 | **4 第 3 關切片** | 同 ①–④ |
-| 12/19（六） | **5 整合與文件** | about 頁、summary 完成、`docs/ai.htm` 與流程圖、`run_all.R`＋`session_info.txt`＋`renv::snapshot()`、data_notes、test_report、README 完稿、docs 轉 HTML |
-| 12/20 | 檢查點 | 第 4 關先刪除；三關與整合完成、測試全過後加回（Python、R、交叉驗證、關卡頁） |
-| 12/20（日） | **7 AI 審查與候選版** | AI 審查 → `AIReview/summary.md` → `fix:`；`make_package.py`、manifest；`rc1` 標籤 |
-| 12/21–23 | **8 外部驗收與修正** | 外部同學獨立重跑（rerun_log）、3–5 位試用者（user_testing）、修正、填寫除錯紀錄；本人完成報告、簡報、影片（MP4 放 `site/media/`）與字幕 |
-| 12/23 | **9 交件** | `final_check.md` 全部打勾 → `final-v1.0` 標籤與 Release → ZIP → 上傳課程伺服器（含 MP4 與所有附件）→ 逐一點開所有連結重測 |
-| 12/24 | — | 上課互評 |
+截止：**12/24 上課互評前**。採垂直切片，依序為：規劃 → 環境與共用骨架 → 第 1 關（Python → R → 交叉驗證與 skill → 關卡頁 → vibe coding）→ 第 2、3 關 → 整合與文件 → 第 4 關（挑戰）→ AI 審查與候選版 → 外部重跑、試用與修正（報告、簡報、影片）→ 交件（`final_check.md`、`final-v1.0`、ZIP、上傳後重測所有連結）。每階段結束更新 `ai_log.md` 與相關證據，經本人確認後 commit。
 
 ---
 
@@ -535,7 +519,7 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 | # | 事項 | 決定 |
 |---|---|---|
 | 1 | repo 公開 | 是（Public） |
-| 2 | 截止時間 | 12/24 上課互評前（教師 12/17 課堂說明指引時程表僅供參考）；目標 12/20 完成，12/21–12/23 修正 |
+| 2 | 截止時間 | 12/24 上課互評前（教師 12/17 課堂說明指引時程表僅供參考） |
 | 3 | 網頁樣版 | 教師未規定設計，自行設計，但包含指引規定的 8 個區塊 |
 | 4 | 公開署名 | 許伃萱 |
 | 5 | AI 工具 | Claude Code 使用 Claude 訂閱方案（付費），未使用外部 API；另列 Claude 對話（claude.ai），用途為題目發想、多顧問討論、規劃審查 |
@@ -543,11 +527,10 @@ level, scenario, n, k, d, n_sim, estimate, se, ci_low, ci_high, theory, seed
 | 7 | 修訂建議 G-01～G-21 | 全部採納，並做以下調整 |
 | 7a | 首頁 | 作品介紹＋「開始遊戲」在最上方，8 個區塊用簡短卡片，細節連到內頁；評分對照表放 docs 內頁，首頁頁尾連結 |
 | 7b | 學習成效 | 每關加變化題做前後測；試用紀錄只做描述；告知文字簡短 |
-| 7c | 提案 | 日期寫 2026-12-17；說明「本專題於 2026-12-17 開始，12/17–12/20 壓縮開發」 |
-| 7d | 決策日誌 | 自 12/17 起如實記錄，不補寫過去週次 |
+| 7c | 提案 | 提案日期寫 2026-12-17 |
+| 7d | 決策日誌 | 如實記錄，不補寫 |
 | 7e | 紀錄原則 | 只寫真實發生的事；未發生的先留空白範本 |
 | 7f | 範圍 | 必做第 1–3 關與所有交件文件；第 4 關可選 |
-| 7g | 本人待辦 | 集中列在 `docs/todo_for_me.md`，每階段更新 |
 | 8 | skill 名稱 | sim-validation |
 | 9 | ZIP 與 manifest | 依指引：`115-1_StatSoft_G07_Final_v1.zip`、`G07_manifest.csv` |
 | 10 | Claude 對話 | 模型 Claude Fable 5.2；Claude 訂閱方案（付費），未使用外部 API |

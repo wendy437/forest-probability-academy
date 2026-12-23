@@ -302,6 +302,12 @@
 <td>409 passed、1 skipped（影片尚未放入）</td>
 <td>通過</td>
 </tr>
+<tr>
+<td>T46</td>
+<td>整理公開內容後：全部 pytest，含新增 <code>test_requirements_checklist_not_published</code>（網站沒有對照表頁面與本地連結）、<code>test_homepage_has_no_internal_todo_text</code></td>
+<td>410 passed、1 skipped（影片尚未放入）；網站文件頁 29 → 28 頁</td>
+<td>通過</td>
+</tr>
 </tbody>
 </table>
 <h2 id="執行紀錄">執行紀錄</h2>
@@ -785,6 +791,11 @@ ZIP：dist/115-1_StatSoft_G05_Final_v1.zip（5.31 MB），解壓核對 SHA-256 �
 409 passed, 1 skipped in 36.03s
 </code></pre>
 <p>第一次執行時 1 項失敗（已修正後重跑）：<code>test_page_encoding_and_meta[level2_birthday.htm]</code>（客人與蛋糕圖示 <code>alt=""</code>）。修正方式：補上「客人兔子」「生日蛋糕」等 alt 文字；測試本身沒有修改。</p>
+<h3 id="2026-12-23-整理公開內容後-pytest-python--m-pytest--q--rs">2026-12-23 整理公開內容後：pytest（<code>python -m pytest -q -rs</code>）</h3>
+<pre><code>SKIPPED [1] python\tests\test_site_files.py:222: 開發期間影片尚未放入
+410 passed, 1 skipped in 39.80s
+</code></pre>
+<p>項目數 409 → 410：新增 2 項測試；<code>requirements_checklist.htm</code> 不再產生，逐頁的編碼測試少 1 項。</p>
 </main>
 
 <footer class="site-footer">
